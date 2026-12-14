@@ -12,7 +12,7 @@ import { EmojiModifier } from './logic/emojiModifier.js';
 import { EmojiSelectionService } from './services/emojiSelectionService.js';
 import { EmojiViewRenderer } from './view/emojiViewRenderer.js';
 import { ensureEmojiSearchProviderRegistered } from './integrations/emojiSearchProvider.js';
-import { getSkinnableCharSet } from './logic/emojiDataCache.js';
+import { getEmojiMetadata } from './logic/emojiDataCache.js';
 import { EmojiSettings, EmojiUI } from './constants/emojiConstants.js';
 
 /**
@@ -72,7 +72,12 @@ export const EmojiTabContent = GObject.registerClass(
          * @private
          */
         async _setup(extension, settings) {
-            this._skinToneableBaseChars = await getSkinnableCharSet(extension.path);
+            const { skinnableChars, categoryNames } = await getEmojiMetadata();
+            if (!this._settings) {
+                return;
+            }
+
+            this._skinToneableBaseChars = skinnableChars;
             this._viewRenderer = new EmojiViewRenderer(this);
             this._loadAndApplyCustomSkinToneSettings();
 
@@ -84,7 +89,7 @@ export const EmojiTabContent = GObject.registerClass(
                 targetItemWidth: EmojiUI.TARGET_ITEM_WIDTH,
                 limitItemsPerRowKey: EmojiSettings.GRID_LIMIT_COLUMNS_KEY,
                 maxItemsPerRowKey: EmojiSettings.GRID_MAX_COLUMNS_KEY,
-                categoryPropertyName: 'category',
+                categoryPropertyName: 'categorySlug',
                 enableTabScrolling: false,
                 sortCategories: false,
                 createSignalPayload: (itemData) => ({
@@ -95,7 +100,7 @@ export const EmojiTabContent = GObject.registerClass(
                 }),
                 searchFilterFn: (item, searchText) => this._viewRenderer.searchFilter(item, searchText),
                 renderGridItemFn: (itemData) => this._viewRenderer.renderGridItem(itemData),
-                renderCategoryButtonFn: (categoryId) => this._viewRenderer.renderCategoryButton(categoryId),
+                renderCategoryButtonFn: (categorySlug) => this._viewRenderer.renderCategoryButton(categorySlug, categoryNames.get(categorySlug)),
             };
 
             this._viewer = new CategorizedItemViewer(extension, settings, config);

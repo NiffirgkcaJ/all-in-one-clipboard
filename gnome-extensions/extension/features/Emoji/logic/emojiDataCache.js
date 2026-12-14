@@ -12,20 +12,14 @@ const VS16_CHAR = '\uFE0F';
 // State
 // ========================================================================
 
-let _skinnableCharSetCache = null;
 let _cachePromise = null;
 
 /**
- * A singleton cache for the pre-processed set of skinnable emoji characters.
- * This performs the expensive task of parsing the emojis.json file only once.
+ * Loads the skin tone support and localized category names shared by the Emoji tab.
  *
- * @returns {Promise<Set<string>>} A promise that resolves to the Set of skinnable characters.
+ * @returns {Promise<{skinnableChars: Set<string>, categoryNames: Map<string, string>}>} The cached emoji metadata.
  */
-export function getSkinnableCharSet() {
-    if (_skinnableCharSetCache) {
-        return Promise.resolve(_skinnableCharSetCache);
-    }
-
+export function getEmojiMetadata() {
     if (_cachePromise) {
         return _cachePromise;
     }
@@ -39,19 +33,20 @@ export function getSkinnableCharSet() {
             const emojiData = parser.parse(rawData);
 
             const skinnableChars = new Set();
+            const categoryNames = new Map();
             for (const item of emojiData) {
+                categoryNames.set(item.categorySlug, item.category);
                 if (item.skinToneSupport && !item.char.includes(ZWJ_CHAR)) {
                     const baseChar = item.char.endsWith(VS16_CHAR) ? item.char.slice(0, -1) : item.char;
                     skinnableChars.add(baseChar);
                 }
             }
 
-            _skinnableCharSetCache = skinnableChars;
-            return _skinnableCharSetCache;
+            return { skinnableChars, categoryNames };
         } catch (e) {
-            Logger.error(`Failed to build skinnable character set cache: ${e.message}`);
+            Logger.error(`Failed to load emoji metadata: ${e.message}`);
             _cachePromise = null;
-            return new Set();
+            return { skinnableChars: new Set(), categoryNames: new Map() };
         }
     })();
 
@@ -59,11 +54,10 @@ export function getSkinnableCharSet() {
 }
 
 /**
- * Resets the singleton cache.
+ * Clears the cached emoji metadata.
  * This should be called from the main extension's disable() method.
  * It ensures a clean state on extension reload, which is crucial for development.
  */
-export function destroySkinnableCharSetCache() {
-    _skinnableCharSetCache = null;
+export function destroyEmojiMetadataCache() {
     _cachePromise = null;
 }

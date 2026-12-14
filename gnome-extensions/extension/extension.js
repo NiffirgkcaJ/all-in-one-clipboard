@@ -22,7 +22,7 @@ import { resetGifSearchProvider } from './features/GIF/integrations/gifSearchPro
 import { resetKaomojiSearchProvider } from './features/Kaomoji/integrations/kaomojiSearchProvider.js';
 import { resetSymbolsSearchProvider } from './features/Symbols/integrations/symbolsSearchProvider.js';
 import { destroyGifCacheManager, getGifCacheManager } from './features/GIF/logic/gifCacheManager.js';
-import { destroySkinnableCharSetCache, getSkinnableCharSet } from './features/Emoji/logic/emojiDataCache.js';
+import { destroyEmojiMetadataCache, getEmojiMetadata } from './features/Emoji/logic/emojiDataCache.js';
 
 /**
  * The main extension class, responsible for the enable and disable lifecycle.
@@ -194,7 +194,7 @@ export default class AllInOneClipboardExtension extends Extension {
         initStorage(this.uuid);
 
         getGifCacheManager(this.uuid, this._settings).runCleanupImmediately();
-        getSkinnableCharSet(this.path);
+        getEmojiMetadata();
         getAutoPaster();
 
         this._settingsSignalIds = [];
@@ -266,7 +266,7 @@ export default class AllInOneClipboardExtension extends Extension {
 
         destroyAutoPaster();
         destroyGifCacheManager();
-        destroySkinnableCharSetCache();
+        destroyEmojiMetadataCache();
 
         if (this._indicator) {
             this._indicator.destroy();

@@ -5,7 +5,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { createStaticIcon } from '../../../shared/utilities/utilityIcon.js';
 
 import { EmojiModifier } from '../logic/emojiModifier.js';
-import { EmojiCategoryIcons, EmojiUI } from '../constants/emojiConstants.js';
+import { EmojiUI } from '../constants/emojiConstants.js';
 
 // ========================================================================
 // Internal Helpers
@@ -97,20 +97,12 @@ export class EmojiViewRenderer {
     /**
      * Renders a category tab button.
      *
-     * @param {string} categoryId The name of the category.
+     * @param {string} categorySlug The category identifier from emojis.json.
+     * @param {string} categoryName The display name of the category.
      * @returns {St.Button} The configured button for the category tab bar.
      */
-    renderCategoryButton(categoryId) {
-        const lower = categoryId.toLowerCase();
-        let iconFile = 'emoji-objects-symbolic.svg';
-
-        for (const m of EmojiCategoryIcons) {
-            if (m.keywords.some((k) => lower.includes(k))) {
-                iconFile = m.iconFile;
-                break;
-            }
-        }
-
+    renderCategoryButton(categorySlug, categoryName) {
+        const iconFile = `emoji-tab-${categorySlug}-symbolic.svg`;
         const iconWidget = createStaticIcon({ icon: iconFile, iconSize: EmojiUI.CATEGORY_ICON_SIZE }, { styleClass: 'emoji-category-icon' });
 
         const button = new St.Button({
@@ -121,7 +113,7 @@ export class EmojiViewRenderer {
             x_align: Clutter.ActorAlign.CENTER,
         });
 
-        button.tooltip_text = _(categoryId);
+        button.tooltip_text = _(categoryName);
         return button;
     }
 }
