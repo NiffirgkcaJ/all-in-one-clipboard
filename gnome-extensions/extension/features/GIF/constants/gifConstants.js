@@ -52,7 +52,7 @@ export const GifIcons = {
         iconSize: 16,
     },
     BACK_BUTTON: {
-        icon: 'utility-backwards-symbolic.svg',
+        icon: 'utility-navigation-backward-symbolic.svg',
         iconSize: 16,
     },
     INFO: {

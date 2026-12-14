@@ -10,6 +10,7 @@ import { addPreferenceExclusions } from './shared/preferences/preferenceGroupExc
 import { addPreferenceGeneral } from './shared/preferences/preferenceGroupGeneral.js';
 import { addPreferenceGridLayout } from './shared/preferences/preferenceGroupGridLayout.js';
 import { addPreferenceKeyboardShortcuts } from './shared/preferences/preferenceGroupKeyboardShortcuts.js';
+import { addPreferenceMultiSelection } from './shared/preferences/preferenceGroupMultiSelection.js';
 import { addPreferenceRecentItems } from './shared/preferences/preferenceGroupRecentItems.js';
 import { addPreferenceSettingsManagement } from './shared/preferences/preferenceGroupSettingsManagement.js';
 import { addPreferenceTabManagement } from './shared/preferences/preferenceGroupTabManagement.js';
@@ -88,6 +89,7 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
         window.add(featuresPage);
 
         addPreferenceAutoPaste({ page: featuresPage, settings });
+        addPreferenceMultiSelection({ page: featuresPage, settings });
         addPreferenceRecentItems({ page: featuresPage, settings });
         addPreferenceRecentlyUsedSettings({ page: featuresPage, settings, window });
         addPreferenceEmojiSettings({ page: featuresPage, settings });

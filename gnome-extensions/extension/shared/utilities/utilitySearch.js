@@ -9,7 +9,7 @@ import { createLogo, createStaticIcon } from './utilityIcon.js';
 
 const SearchIcons = {
     CLEAR: {
-        icon: 'utility-clear-symbolic.svg',
+        icon: 'utility-action-clear-symbolic.svg',
         iconSize: 16,
     },
 };
@@ -107,6 +107,17 @@ export const SearchComponent = GObject.registerClass(
             });
             this._clearButtonWrapper.add_child(this._clearButton);
             this.actor.add_child(this._clearButtonWrapper);
+            this._actionButtons = [this._clearButton];
+        }
+
+        /**
+         * Gets the search actions available for keyboard navigation.
+         *
+         * @returns {St.Button[]} The visible, focusable buttons in display order.
+         * @private
+         */
+        _getVisibleActions() {
+            return this._actionButtons.filter((button) => button.visible && button.can_focus);
         }
 
         /**
@@ -124,26 +135,36 @@ export const SearchComponent = GObject.registerClass(
         }
 
         /**
-         * Handle key press events for the clear button.
+         * Handle key press events for the buttons after the search entry.
          *
+         * @param {St.Button} actor The focused search action.
          * @param {Clutter.Event} event The key event.
          * @returns {number} Clutter.EVENT_STOP or Clutter.EVENT_PROPAGATE.
          * @private
          */
-        _handleClearButtonKeyPress(event) {
-            if (FocusUtils.isKey(event, 'Right')) {
-                return Clutter.EVENT_STOP;
-            }
-
+        _handleActionKeyPress(actor, event) {
+            const buttons = this._getVisibleActions();
+            const currentIndex = buttons.indexOf(actor);
             const tabNav = FocusUtils.getTabNavigation(event);
-            if (FocusUtils.isKey(event, 'Left') || tabNav.isBackward) {
-                this._entry.grab_key_focus();
-                this._clutterText.set_cursor_position(-1);
+
+            if (FocusUtils.isKey(event, 'Right') || tabNav.isForward) {
+                const nextButton = buttons[currentIndex + 1];
+                if (nextButton) {
+                    nextButton.grab_key_focus();
+                } else if (tabNav.isForward) {
+                    return this._handleTabNavigation(false);
+                }
                 return Clutter.EVENT_STOP;
             }
 
-            if (tabNav.isForward) {
-                return this._handleTabNavigation(false);
+            if (FocusUtils.isKey(event, 'Left') || tabNav.isBackward) {
+                if (currentIndex > 0) {
+                    buttons[currentIndex - 1].grab_key_focus();
+                } else {
+                    this._entry.grab_key_focus();
+                    this._clutterText.set_cursor_position(-1);
+                }
+                return Clutter.EVENT_STOP;
             }
 
             if (FocusUtils.isKey(event, 'Down')) {
@@ -230,9 +251,7 @@ export const SearchComponent = GObject.registerClass(
             } else if (FocusUtils.isKey(event, 'Right')) {
                 const isAtEnd = cursorPosition === -1 || cursorPosition >= text.length;
                 if (isAtEnd) {
-                    if (this._clearButton.visible) {
-                        this._clearButton.grab_key_focus();
-                    }
+                    this._getVisibleActions()[0]?.grab_key_focus();
                     return Clutter.EVENT_STOP;
                 }
             }
@@ -241,7 +260,7 @@ export const SearchComponent = GObject.registerClass(
         }
 
         /**
-         * Handle key press events on the search entry to allow escaping with arrow keys and tab cycling.
+         * Handle keyboard navigation in the search entry and its action buttons.
          *
          * @param {Clutter.Actor} actor The source actor.
          * @param {Clutter.Event} [event] The key event.
@@ -249,16 +268,17 @@ export const SearchComponent = GObject.registerClass(
          * @private
          */
         _onKeyPress(actor, event) {
-            if (actor === this._clearButton) {
-                return this._handleClearButtonKeyPress(event);
+            if (actor !== this._entry) {
+                return this._handleActionKeyPress(actor, event);
             }
 
             const keyEvent = event ?? Clutter.get_current_event();
             const tabNav = FocusUtils.getTabNavigation(keyEvent);
 
             if (tabNav.isTab) {
-                if (tabNav.isForward && this._clearButton.visible) {
-                    this._clearButton.grab_key_focus();
+                const firstButton = this._getVisibleActions()[0];
+                if (tabNav.isForward && firstButton) {
+                    firstButton.grab_key_focus();
                     return Clutter.EVENT_STOP;
                 }
                 return this._handleTabNavigation(tabNav.isBackward);
@@ -274,6 +294,17 @@ export const SearchComponent = GObject.registerClass(
             }
 
             return Clutter.EVENT_PROPAGATE;
+        }
+
+        /**
+         * Adds an action button after the clear button in the search bar.
+         *
+         * @param {St.Button} button The action button to add.
+         */
+        addAction(button) {
+            this._actionButtons.push(button);
+            this.actor.add_child(button);
+            button.connect('key-press-event', (actor, event) => this._onKeyPress(actor, event));
         }
 
         /**
@@ -376,6 +407,21 @@ export const SearchComponent = GObject.registerClass(
         }
 
         /**
+         * Focuses the last available action or the search entry if no actions are visible.
+         *
+         * @returns {boolean} True if focus was grabbed or scheduled.
+         */
+        focusLastControl() {
+            const lastButton = this._getVisibleActions().at(-1);
+            if (!lastButton) {
+                return this.grabFocus();
+            }
+
+            lastButton.grab_key_focus();
+            return true;
+        }
+
+        /**
          * Sets the keyboard focus to the search entry.
          *
          * @returns {boolean} True if focus was grabbed or scheduled.
@@ -432,6 +478,7 @@ export const SearchComponent = GObject.registerClass(
             this._clutterText = null;
             this._entry = null;
             this._clearButton = null;
+            this._actionButtons = [];
             this.actor = null;
             this._onSearchChangedCallback = null;
             this._onNavigateDown = null;

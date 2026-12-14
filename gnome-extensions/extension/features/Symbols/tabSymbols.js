@@ -3,15 +3,13 @@ import GObject from 'gi://GObject';
 import St from 'gi://St';
 
 import { CategorizedItemViewer } from '../../shared/utilities/utilityCategorizedItemViewer.js';
-import { IOJson } from '../../shared/utilities/utilityIO.js';
-import { Logger } from '../../shared/utilities/utilityLogger.js';
 import { FileItem, ResourceItem } from '../../shared/constants/storagePaths.js';
 
 import { ensureSymbolsSearchProviderRegistered } from './integrations/symbolsSearchProvider.js';
 import { SymbolsJsonParser } from './parsers/symbolsJsonParser.js';
 import { SymbolsSelectionService } from './services/symbolsSelectionService.js';
 import { SymbolsViewRenderer } from './view/symbolsViewRenderer.js';
-import { SymbolsSettings, SymbolsUI } from './constants/symbolsConstants.js';
+import { SymbolsMultiSelection, SymbolsSettings, SymbolsUI } from './constants/symbolsConstants.js';
 
 /**
  * SymbolsTabContent
@@ -65,6 +63,11 @@ export const SymbolsTabContent = GObject.registerClass(
                 categoryPropertyName: 'category',
                 enableTabScrolling: true,
                 sortCategories: false,
+                multiSelection: {
+                    ...SymbolsMultiSelection,
+                    getText: ({ symbol }) => symbol,
+                    onSubmit: (text) => this._selectionService.handleSelection(text, extension._indicator.menu),
+                },
                 // Ensure the payload is consistent for both old and new item formats.
                 createSignalPayload: (itemData) => ({
                     symbol: itemData.symbol || itemData.char || itemData.value || '',
@@ -77,63 +80,11 @@ export const SymbolsTabContent = GObject.registerClass(
 
             this._viewer = new CategorizedItemViewer(extension, settings, config);
             this.set_child(this._viewer);
-
-            this._viewer.connect('item-selected', (source, jsonPayload) => {
-                this._onItemSelected(jsonPayload, extension);
-            });
-        }
-
-        // ========================================================================
-        // Signal Handlers and Callbacks
-        // ========================================================================
-
-        /**
-         * Handles the 'item-selected' signal from the viewer.
-         * Copies the selected symbol string to the clipboard.
-         *
-         * @param {string} jsonPayload The JSON string payload from the signal.
-         * @param {Extension} extension The main extension instance.
-         * @private
-         */
-        async _onItemSelected(jsonPayload, extension) {
-            try {
-                const data = IOJson.parseText(jsonPayload);
-                const symbolToCopy = data.symbol;
-                if (!symbolToCopy) return;
-
-                await this._selectionService.handleSelection(symbolToCopy, extension._indicator.menu);
-            } catch (e) {
-                Logger.error('Error in symbols item selection', e);
-            }
         }
 
         // ========================================================================
         // Public Methods
         // ========================================================================
-
-        /**
-         * Called by the parent when this tab is selected.
-         */
-        onTabSelected() {
-            this.emit('set-main-tab-bar-visibility', false);
-            this._viewer.onSelected();
-        }
-
-        /**
-         * Applies an externally provided search query to this tab.
-         *
-         * @param {string} query Query text.
-         */
-        async applyExternalSearch(query) {
-            this._viewer.applyExternalSearch(query, { focus: false });
-        }
-
-        /**
-         * Clears externally provided search state.
-         */
-        async clearExternalSearch() {
-            this._viewer.clearExternalSearch({ focus: false });
-        }
 
         /**
          * Focuses the top-most content element when navigating from the main tab bar.
@@ -151,6 +102,37 @@ export const SymbolsTabContent = GObject.registerClass(
          */
         focusBottomContent() {
             return this._viewer.focusBottomContent();
+        }
+
+        /**
+         * Called by the parent when this tab is selected.
+         */
+        onTabSelected() {
+            this.emit('set-main-tab-bar-visibility', false);
+            this._viewer.onSelected();
+        }
+
+        /**
+         * Clears the current selection when the user switches tabs.
+         */
+        onTabDeselected() {
+            this._viewer.onDeselected();
+        }
+
+        /**
+         * Applies an externally provided search query to this tab.
+         *
+         * @param {string} query Query text.
+         */
+        async applyExternalSearch(query) {
+            this._viewer.applyExternalSearch(query, { focus: false });
+        }
+
+        /**
+         * Clears externally provided search state.
+         */
+        async clearExternalSearch() {
+            this._viewer.clearExternalSearch({ focus: false });
         }
 
         /**

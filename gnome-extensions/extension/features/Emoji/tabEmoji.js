@@ -3,7 +3,6 @@ import GObject from 'gi://GObject';
 import St from 'gi://St';
 
 import { CategorizedItemViewer } from '../../shared/utilities/utilityCategorizedItemViewer.js';
-import { IOJson } from '../../shared/utilities/utilityIO.js';
 import { Logger } from '../../shared/utilities/utilityLogger.js';
 import { FileItem, ResourceItem } from '../../shared/constants/storagePaths.js';
 
@@ -13,7 +12,7 @@ import { EmojiSelectionService } from './services/emojiSelectionService.js';
 import { EmojiViewRenderer } from './view/emojiViewRenderer.js';
 import { ensureEmojiSearchProviderRegistered } from './integrations/emojiSearchProvider.js';
 import { getEmojiMetadata } from './logic/emojiDataCache.js';
-import { EmojiSettings, EmojiUI } from './constants/emojiConstants.js';
+import { EmojiMultiSelection, EmojiSettings, EmojiUI } from './constants/emojiConstants.js';
 
 /**
  * EmojiTabContent
@@ -92,6 +91,11 @@ export const EmojiTabContent = GObject.registerClass(
                 categoryPropertyName: 'categorySlug',
                 enableTabScrolling: false,
                 sortCategories: false,
+                multiSelection: {
+                    ...EmojiMultiSelection,
+                    getText: ({ char, value }) => char || value,
+                    onSubmit: (text) => this._selectionService.handleSelection(text, extension._indicator.menu),
+                },
                 createSignalPayload: (itemData) => ({
                     char: itemData.char || '',
                     value: itemData.value || '',
@@ -106,10 +110,6 @@ export const EmojiTabContent = GObject.registerClass(
             this._viewer = new CategorizedItemViewer(extension, settings, config);
             this.set_child(this._viewer);
 
-            this._viewer.connect('item-selected', (source, jsonPayload) => {
-                this._onItemSelected(jsonPayload, extension);
-            });
-
             const skinToneKeys = [EmojiSettings.ENABLE_CUSTOM_SKIN_TONES_KEY, EmojiSettings.CUSTOM_SKIN_TONE_PRIMARY_KEY, EmojiSettings.CUSTOM_SKIN_TONE_SECONDARY_KEY];
             skinToneKeys.forEach((key) => {
                 const signalId = settings.connect(`changed::${key}`, () => this._onSkinToneSettingsChanged());
@@ -120,28 +120,6 @@ export const EmojiTabContent = GObject.registerClass(
         // ========================================================================
         // Signal Handlers and Callbacks
         // ========================================================================
-
-        /**
-         * Handles the 'item-selected' signal from the viewer.
-         * Determines the correct emoji character, with or without skin tone, and copies it to the clipboard.
-         *
-         * @param {string} jsonPayload The JSON string payload from the signal.
-         * @param {Extension} extension The main extension instance.
-         * @private
-         */
-        async _onItemSelected(jsonPayload, extension) {
-            const data = IOJson.parseText(jsonPayload);
-            const originalChar = data.char || data.value;
-            let charToCopy;
-
-            if (this._viewer._activeCategory === '##RECENTS##') {
-                charToCopy = originalChar;
-            } else {
-                charToCopy = this._getModifiedChar({ ...data, char: originalChar });
-            }
-
-            await this._selectionService.handleSelection(charToCopy, extension._indicator.menu);
-        }
 
         /**
          * Handles changes in skin tone related GSettings.
@@ -190,6 +168,24 @@ export const EmojiTabContent = GObject.registerClass(
         // ========================================================================
 
         /**
+         * Focuses the top-most content element when navigating from the main tab bar.
+         *
+         * @returns {boolean} True if an element was focused.
+         */
+        focusTopContent() {
+            return this._viewer ? this._viewer.focusTopContent() : false;
+        }
+
+        /**
+         * Focuses the bottom-most content element when navigating backward from the main tab bar.
+         *
+         * @returns {boolean} True if an element was focused.
+         */
+        focusBottomContent() {
+            return this._viewer ? this._viewer.focusBottomContent() : false;
+        }
+
+        /**
          * Called by the parent when this tab is selected.
          */
         onTabSelected() {
@@ -205,6 +201,15 @@ export const EmojiTabContent = GObject.registerClass(
                         }
                     })
                     .catch((e) => Logger.error(e));
+            }
+        }
+
+        /**
+         * Clears the current selection when the user switches tabs.
+         */
+        onTabDeselected() {
+            if (this._viewer) {
+                this._viewer.onDeselected();
             }
         }
 
@@ -228,24 +233,6 @@ export const EmojiTabContent = GObject.registerClass(
             if (this._viewer) {
                 this._viewer.clearExternalSearch({ focus: false });
             }
-        }
-
-        /**
-         * Focuses the top-most content element when navigating from the main tab bar.
-         *
-         * @returns {boolean} True if an element was focused.
-         */
-        focusTopContent() {
-            return this._viewer ? this._viewer.focusTopContent() : false;
-        }
-
-        /**
-         * Focuses the bottom-most content element when navigating backward from the main tab bar.
-         *
-         * @returns {boolean} True if an element was focused.
-         */
-        focusBottomContent() {
-            return this._viewer ? this._viewer.focusBottomContent() : false;
         }
 
         /**

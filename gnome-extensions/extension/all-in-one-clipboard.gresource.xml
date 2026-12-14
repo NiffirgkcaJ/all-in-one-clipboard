@@ -62,6 +62,7 @@
         <file compressed="true">assets/icons/ui/clipboard-view-grid-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/clipboard-view-list-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/clipboard-warning-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/emoji-multiple-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/emoji-tab-activities-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/emoji-tab-animals_nature-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/emoji-tab-flags-symbolic.svg</file>
@@ -73,14 +74,18 @@
         <file compressed="true">assets/icons/ui/emoji-tab-travel_places-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/gif-information-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/gif-missing-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/kaomoji-multiple-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/main-clipboard-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/main-emoji-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/main-gif-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/main-kaomoji-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/main-symbols-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/recently_used-settings-symbolic.svg</file>
-        <file compressed="true">assets/icons/ui/utility-backwards-symbolic.svg</file>
-        <file compressed="true">assets/icons/ui/utility-clear-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/symbols-multiple-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/utility-action-clear-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/utility-action-delete-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/utility-navigation-backward-symbolic.svg</file>
+        <file compressed="true">assets/icons/ui/utility-navigation-forward-symbolic.svg</file>
         <file compressed="true">assets/icons/ui/utility-recents-symbolic.svg</file>
 
         <!-- Country Flags -->

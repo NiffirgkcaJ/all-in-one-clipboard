@@ -8,6 +8,17 @@ export const EmojiSettings = {
     GRID_MAX_COLUMNS_KEY: 'emoji-grid-max-columns',
 };
 
+// Multi-Selection Configuration
+export const EmojiMultiSelection = {
+    enabledKey: 'enable-multi-selection-emoji',
+    modeKey: 'multi-selection-mode-emoji',
+    autoPasteKey: 'auto-paste-emoji',
+    toggleIcon: {
+        icon: 'emoji-multiple-symbolic.svg',
+        iconSize: 18,
+    },
+};
+
 // Provider Configuration
 export const EmojiProvider = {
     SEARCH_PROVIDER_ID: 'emoji',

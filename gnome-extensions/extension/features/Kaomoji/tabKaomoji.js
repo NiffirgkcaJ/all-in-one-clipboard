@@ -3,15 +3,13 @@ import GObject from 'gi://GObject';
 import St from 'gi://St';
 
 import { CategorizedItemViewer } from '../../shared/utilities/utilityCategorizedItemViewer.js';
-import { IOJson } from '../../shared/utilities/utilityIO.js';
-import { Logger } from '../../shared/utilities/utilityLogger.js';
 import { FileItem, ResourceItem } from '../../shared/constants/storagePaths.js';
 
 import { ensureKaomojiSearchProviderRegistered } from './integrations/kaomojiSearchProvider.js';
 import { KaomojiJsonParser } from './parsers/kaomojiJsonParser.js';
 import { KaomojiSelectionService } from './services/kaomojiSelectionService.js';
 import { KaomojiViewRenderer } from './view/kaomojiViewRenderer.js';
-import { KaomojiSettings, KaomojiUI } from './constants/kaomojiConstants.js';
+import { KaomojiMultiSelection, KaomojiSettings, KaomojiUI } from './constants/kaomojiConstants.js';
 
 /**
  * KaomojiTabContent
@@ -65,6 +63,11 @@ export const KaomojiTabContent = GObject.registerClass(
                 categoryPropertyName: 'greaterCategory',
                 enableTabScrolling: true,
                 sortCategories: false,
+                multiSelection: {
+                    ...KaomojiMultiSelection,
+                    getText: ({ kaomoji }) => kaomoji,
+                    onSubmit: (text) => this._selectionService.handleSelection(text, extension._indicator.menu),
+                },
                 // Ensure the payload is consistent for both old and new item formats.
                 createSignalPayload: (itemData) => ({
                     kaomoji: itemData.kaomoji || itemData.char || itemData.value || '',
@@ -77,63 +80,11 @@ export const KaomojiTabContent = GObject.registerClass(
 
             this._viewer = new CategorizedItemViewer(extension, settings, config);
             this.set_child(this._viewer);
-
-            this._viewer.connect('item-selected', (source, jsonPayload) => {
-                this._onItemSelected(jsonPayload, extension);
-            });
-        }
-
-        // ========================================================================
-        // Signal Handlers and Callbacks
-        // ========================================================================
-
-        /**
-         * Handles the 'item-selected' signal from the viewer.
-         * Copies the selected kaomoji string to the clipboard.
-         *
-         * @param {string} jsonPayload The JSON string payload from the signal.
-         * @param {Extension} extension The main extension instance.
-         * @private
-         */
-        async _onItemSelected(jsonPayload, extension) {
-            try {
-                const data = IOJson.parseText(jsonPayload);
-                const kaomojiToCopy = data.kaomoji;
-                if (!kaomojiToCopy) return;
-
-                await this._selectionService.handleSelection(kaomojiToCopy, extension._indicator.menu);
-            } catch (e) {
-                Logger.error('Error in kaomoji item selection', e);
-            }
         }
 
         // ========================================================================
         // Public Methods
         // ========================================================================
-
-        /**
-         * Called by the parent when this tab is selected.
-         */
-        onTabSelected() {
-            this.emit('set-main-tab-bar-visibility', false);
-            this._viewer.onSelected();
-        }
-
-        /**
-         * Applies an externally provided search query to this tab.
-         *
-         * @param {string} query Query text.
-         */
-        async applyExternalSearch(query) {
-            this._viewer.applyExternalSearch(query, { focus: false });
-        }
-
-        /**
-         * Clears externally provided search state.
-         */
-        async clearExternalSearch() {
-            this._viewer.clearExternalSearch({ focus: false });
-        }
 
         /**
          * Focuses the top-most content element when navigating from the main tab bar.
@@ -151,6 +102,37 @@ export const KaomojiTabContent = GObject.registerClass(
          */
         focusBottomContent() {
             return this._viewer.focusBottomContent();
+        }
+
+        /**
+         * Called by the parent when this tab is selected.
+         */
+        onTabSelected() {
+            this.emit('set-main-tab-bar-visibility', false);
+            this._viewer.onSelected();
+        }
+
+        /**
+         * Clears the current selection when the user switches tabs.
+         */
+        onTabDeselected() {
+            this._viewer.onDeselected();
+        }
+
+        /**
+         * Applies an externally provided search query to this tab.
+         *
+         * @param {string} query Query text.
+         */
+        async applyExternalSearch(query) {
+            this._viewer.applyExternalSearch(query, { focus: false });
+        }
+
+        /**
+         * Clears externally provided search state.
+         */
+        async clearExternalSearch() {
+            this._viewer.clearExternalSearch({ focus: false });
         }
 
         /**

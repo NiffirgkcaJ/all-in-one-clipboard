@@ -6,6 +6,7 @@ import { ensureActorVisibleInScrollView } from 'resource:///org/gnome/shell/misc
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { MenuNavigationService } from '../services/serviceNavigation.js';
+import { CompositionBar } from './utilityCompositionBar.js';
 import { createStaticIcon } from './utilityIcon.js';
 import { Debouncer } from './utilityDebouncer.js';
 import { eventMatchesShortcut } from './utilityShortcutMatcher.js';
@@ -27,7 +28,7 @@ const ViewerIcons = {
         iconSize: 16,
     },
     BACK_BUTTON: {
-        icon: 'utility-backwards-symbolic.svg',
+        icon: 'utility-navigation-backward-symbolic.svg',
         iconSize: 16,
     },
 };
@@ -48,6 +49,13 @@ const ViewerIcons = {
  * @property {Function} renderGridItemFn A function that returns an St.Button widget for a grid item.
  * @property {Function} renderCategoryButtonFn A function that returns an St.Button for a category tab.
  * @property {Function} createSignalPayload A function that returns a simple object to be emitted in the item-selected signal.
+ * @property {Object} [multiSelection] The configuration for the optional composition bar.
+ * @property {string} multiSelection.enabledKey The GSettings key for enabling multi-selection.
+ * @property {string} multiSelection.modeKey The GSettings key for the activation mode.
+ * @property {string} multiSelection.autoPasteKey The GSettings key for the feature's auto-paste setting.
+ * @property {Object} multiSelection.toggleIcon The icon configuration for the activation button.
+ * @property {Function} multiSelection.getText A function that extracts the displayed text from the selection payload.
+ * @property {Function} multiSelection.onSubmit A function that copies or pastes the selected text.
  */
 
 /**
@@ -277,7 +285,7 @@ export const CategorizedItemViewer = GObject.registerClass(
             this.set_reactive(true);
 
             this._searchComponent = new SearchComponent((searchText) => this._onSearchTextChanged(searchText), {
-                onNavigateDown: () => this._focusFirstGridItem(),
+                onNavigateDown: () => this._focusFirstGridItem() || this._compositionBar?.focusControl(),
                 onNavigateUp: () => {
                     if (this._focusActiveCategory()) {
                         return true;
@@ -299,6 +307,9 @@ export const CategorizedItemViewer = GObject.registerClass(
                     if (this._focusFirstGridItem()) {
                         return true;
                     }
+                    if (this._compositionBar?.focusControl()) {
+                        return true;
+                    }
                     return MenuNavigationService.focusTabBar('first');
                 },
             });
@@ -314,6 +325,28 @@ export const CategorizedItemViewer = GObject.registerClass(
             this._contentArea.set_reactive(true);
             this._contentArea.connect('key-press-event', this._onGridKeyPress.bind(this));
             this.add_child(this._contentArea);
+
+            const multiSelection = this._config.multiSelection;
+            if (multiSelection) {
+                this._compositionBar = new CompositionBar(this._settings, this, multiSelection);
+                this.add_child(this._compositionBar);
+
+                this.connect('item-selected', (_viewer, jsonPayload) => {
+                    const text = multiSelection.getText(IOJson.parseText(jsonPayload));
+                    if (text) {
+                        this._compositionBar.select(text);
+                    }
+                });
+            }
+        }
+
+        /**
+         * Adds an action button to the search bar.
+         *
+         * @param {St.Button} button The action button to add.
+         */
+        addSearchAction(button) {
+            this._searchComponent.addAction(button);
         }
 
         /**
@@ -468,6 +501,9 @@ export const CategorizedItemViewer = GObject.registerClass(
                         if (MenuNavigationService.focusTabBar('last')) {
                             return Clutter.EVENT_STOP;
                         }
+                        if (this._compositionBar?.focusControl(true)) {
+                            return Clutter.EVENT_STOP;
+                        }
                         this._focusLastGridItem();
                         return Clutter.EVENT_STOP;
                     },
@@ -496,8 +532,15 @@ export const CategorizedItemViewer = GObject.registerClass(
             return FocusUtils.handleGridNavigation(event, this._gridAllButtons, currentIndex, this._currentItemsPerRow || this._config.itemsPerRow || 1, {
                 wrapTab: false,
                 onBoundary: (side) => {
-                    if (side === 'up' || side === 'backward') {
+                    if (side === 'backward') {
+                        this._searchComponent.focusLastControl();
+                        return Clutter.EVENT_STOP;
+                    }
+                    if (side === 'up') {
                         this._searchComponent.grabFocus();
+                        return Clutter.EVENT_STOP;
+                    }
+                    if ((side === 'down' || side === 'forward') && this._compositionBar?.focusControl()) {
                         return Clutter.EVENT_STOP;
                     }
                     if (side === 'forward') {
@@ -566,11 +609,29 @@ export const CategorizedItemViewer = GObject.registerClass(
          * @returns {boolean} True if an element was focused.
          */
         focusBottomContent() {
+            return this._compositionBar?.focusControl(true) || this.focusBeforeComposition();
+        }
+
+        /**
+         * Focuses the last grid item or the search entry when the grid is empty.
+         *
+         * @returns {boolean} True if an element was focused.
+         */
+        focusBeforeComposition() {
             return FocusUtils.tryFocusChain([() => this._focusLastGridItem(), () => this._searchComponent && this._searchComponent.grabFocus()]);
         }
 
         /**
-         * Public method called by the parent when this view becomes visible.
+         * Focuses the first visible main tab or the top of the viewer when the tab bar is unavailable.
+         *
+         * @returns {boolean} True if an element was focused.
+         */
+        focusAfterComposition() {
+            return FocusUtils.tryFocusChain([() => MenuNavigationService.focusTabBar('first'), () => this.focusTopContent()]);
+        }
+
+        /**
+         * Focuses the search entry and updates the tab scroll policy when the view becomes visible.
          */
         onSelected() {
             if (this._searchComponent) {
@@ -581,6 +642,13 @@ export const CategorizedItemViewer = GObject.registerClass(
                 this._tabScrollPolicyState = null;
                 this._tabScrollPolicyDebouncer.trigger();
             }
+        }
+
+        /**
+         * Clears the current selection when the user switches tabs and preserves the search text.
+         */
+        onDeselected() {
+            this._compositionBar?.reset();
         }
 
         /**
@@ -625,9 +693,10 @@ export const CategorizedItemViewer = GObject.registerClass(
         }
 
         /**
-         * Public method called by the parent when the main menu is closed.
+         * Clears the selection and search text when the main menu closes.
          */
         onMenuClosed() {
+            this.onDeselected();
             if (this._searchComponent) {
                 this._searchComponent.clearSearch();
             }
@@ -955,10 +1024,23 @@ export const CategorizedItemViewer = GObject.registerClass(
         }
 
         /**
+         * Cancels the pending scroll before focus changes or the grid is destroyed.
+         *
+         * @private
+         */
+        _cancelItemFocusScroll() {
+            if (this._itemFocusIdleId) {
+                GLib.source_remove(this._itemFocusIdleId);
+                this._itemFocusIdleId = 0;
+            }
+        }
+
+        /**
          * Renders the grid of items based on the currently filtered data.
          * @private
          */
         _renderGrid() {
+            this._cancelItemFocusScroll();
             this._contentArea.destroy_all_children();
             this._gridAllButtons = [];
             this._renderSession = {};
@@ -1046,13 +1128,10 @@ export const CategorizedItemViewer = GObject.registerClass(
                 });
 
                 itemButton.connect('key-focus-in', () => {
-                    if (this._itemFocusIdleId) {
-                        GLib.source_remove(this._itemFocusIdleId);
-                        this._itemFocusIdleId = 0;
-                    }
+                    this._cancelItemFocusScroll();
                     this._itemFocusIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
-                        ensureActorVisibleInScrollView(scrollView, itemButton);
                         this._itemFocusIdleId = 0;
+                        ensureActorVisibleInScrollView(scrollView, itemButton);
                         return GLib.SOURCE_REMOVE;
                     });
                 });
@@ -1080,6 +1159,7 @@ export const CategorizedItemViewer = GObject.registerClass(
          * @private
          */
         _renderErrorState(errorMessage) {
+            this._cancelItemFocusScroll();
             this._contentArea.destroy_all_children();
             this._contentArea.add_child(
                 new St.Bin({
@@ -1120,14 +1200,12 @@ export const CategorizedItemViewer = GObject.registerClass(
                 GLib.source_remove(this._layoutIdleId);
                 this._layoutIdleId = 0;
             }
-            if (this._itemFocusIdleId) {
-                GLib.source_remove(this._itemFocusIdleId);
-                this._itemFocusIdleId = 0;
-            }
             if (this._renderIdleId) {
                 GLib.source_remove(this._renderIdleId);
                 this._renderIdleId = 0;
             }
+
+            this._cancelItemFocusScroll();
         }
 
         /**

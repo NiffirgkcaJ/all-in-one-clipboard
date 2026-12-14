@@ -238,6 +238,50 @@
             <description>Automatically paste items from clipboard history when selected (requires master toggle).</description>
         </key>
 
+        <!-- Multi-Selection Settings -->
+        <key name="enable-multi-selection-emoji" type="b">
+            <default>true</default>
+            <summary>Enable Multi-Selection for Emoji</summary>
+            <description>When enabled, allows multiple items to be selected in the Emoji tab before copying or pasting.</description>
+        </key>
+        <key name="multi-selection-mode-emoji" type="s">
+            <default>'manual'</default>
+            <choices>
+                <choice value='manual'/>
+                <choice value='automatic'/>
+            </choices>
+            <summary>Emoji Multi-Selection Activation Mode</summary>
+            <description>Choose whether to activate multi-selection in the Emoji tab manually or automatically.</description>
+        </key>
+        <key name="enable-multi-selection-kaomoji" type="b">
+            <default>true</default>
+            <summary>Enable Multi-Selection for Kaomoji</summary>
+            <description>When enabled, allows multiple items to be selected in the Kaomoji tab before copying or pasting.</description>
+        </key>
+        <key name="multi-selection-mode-kaomoji" type="s">
+            <default>'manual'</default>
+            <choices>
+                <choice value='manual'/>
+                <choice value='automatic'/>
+            </choices>
+            <summary>Kaomoji Multi-Selection Activation Mode</summary>
+            <description>Choose whether to activate multi-selection in the Kaomoji tab manually or automatically.</description>
+        </key>
+        <key name="enable-multi-selection-symbols" type="b">
+            <default>true</default>
+            <summary>Enable Multi-Selection for Symbols</summary>
+            <description>When enabled, allows multiple items to be selected in the Symbols tab before copying or pasting.</description>
+        </key>
+        <key name="multi-selection-mode-symbols" type="s">
+            <default>'manual'</default>
+            <choices>
+                <choice value='manual'/>
+                <choice value='automatic'/>
+            </choices>
+            <summary>Symbols Multi-Selection Activation Mode</summary>
+            <description>Choose whether to activate multi-selection in the Symbols tab manually or automatically.</description>
+        </key>
+
         <!-- Recent Items Limits -->
         <key name="emoji-recents-max-items" type="i">
             <default>50</default>

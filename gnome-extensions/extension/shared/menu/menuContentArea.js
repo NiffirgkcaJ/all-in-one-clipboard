@@ -306,6 +306,10 @@ export const MenuContentArea = GObject.registerClass(
                 return;
             }
 
+            if (typeof actor.onTabDeselected === 'function') {
+                actor.onTabDeselected();
+            }
+
             this._disconnectTabSignals(actor);
 
             if (this._isCachedTabActor(actor)) {

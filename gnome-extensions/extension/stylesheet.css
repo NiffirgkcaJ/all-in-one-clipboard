@@ -76,6 +76,20 @@
     background-color: rgba(128, 128, 128, 0.3);
 }
 
+/* --- Composition Specific UI --- */
+.aio-clipboard-container .aio-composition-bar {
+    margin-bottom: 0;
+}
+
+.aio-clipboard-container .aio-composition-field {
+    background-color: rgba(128, 128, 128, 0.26);
+    padding: 0 10px;
+}
+
+.aio-clipboard-container .aio-composition-preview {
+    font-size: 1.45em;
+}
+
 /* --- Recently Used Tab Specific UI --- */
 .aio-clipboard-container .recently-used-tab-content {
     background: transparent;

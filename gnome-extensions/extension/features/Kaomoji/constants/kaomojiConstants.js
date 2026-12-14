@@ -5,6 +5,17 @@ export const KaomojiSettings = {
     GRID_MAX_COLUMNS_KEY: 'kaomoji-grid-max-columns',
 };
 
+// Multi-Selection Configuration
+export const KaomojiMultiSelection = {
+    enabledKey: 'enable-multi-selection-kaomoji',
+    modeKey: 'multi-selection-mode-kaomoji',
+    autoPasteKey: 'auto-paste-kaomoji',
+    toggleIcon: {
+        icon: 'kaomoji-multiple-symbolic.svg',
+        iconSize: 18,
+    },
+};
+
 // Provider Configuration
 export const KaomojiProvider = {
     SEARCH_PROVIDER_ID: 'kaomoji',
