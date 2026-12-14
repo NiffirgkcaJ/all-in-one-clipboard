@@ -1,33 +1,39 @@
 import { Logger } from '../utilities/utilityLogger.js';
-import { getMenuOrder } from './menuOrder.js';
 
-let menuRegistry = null;
-let menuOrderRegistry = null;
-let initializeMenuRegistryPromise = null;
+const menuRegistry = new Map();
 
 // ========================================================================
 // Internal Loaders
 // ========================================================================
 
 /**
- * Loads a section definition module and returns the configured export.
+ * Loads the menu definition for a canonical tab ID.
+ * Feature directories preserve capitalization while module names start with a lowercase word.
  *
- * @param {object} orderEntry Order entry with module metadata.
+ * @param {string} sectionId Canonical tab ID from the schema.
  * @returns {Promise<object|null>} Section definition or null.
  */
-async function loadMenuDefinition(orderEntry) {
-    if (!orderEntry || !orderEntry.modulePath || !orderEntry.exportName) {
+async function loadMenuDefinition(sectionId) {
+    if (!/^[A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*$/.test(sectionId)) {
+        Logger.warn(`Ignoring invalid menu section ID '${sectionId}'.`);
         return null;
     }
 
-    const { id: sectionId, modulePath, exportName } = orderEntry;
+    const [firstWord, ...remainingWords] = sectionId.split(' ');
+    const directory = sectionId.replaceAll(' ', '');
+    const moduleName = firstWord.toLowerCase() + remainingWords.join('');
+    const exportName = `MenuDefinition${moduleName[0].toUpperCase()}${moduleName.slice(1)}`;
 
     try {
-        const module = await import(modulePath);
-        return module && module[exportName] ? module[exportName] : null;
+        const module = await import(`../../features/${directory}/integrations/${moduleName}MenuDefinition.js`);
+        const definition = module[exportName];
+        if (definition?.id !== sectionId) {
+            Logger.warn(`Expected '${exportName}' with ID '${sectionId}' in '${moduleName}MenuDefinition.js'.`);
+            return null;
+        }
+        return definition;
     } catch (e) {
-        const message = e && e.message ? e.message : String(e);
-        Logger.error(`Failed to load main menu definition '${sectionId}': ${message}`);
+        Logger.error(`Failed to load main menu definition '${sectionId}': ${e.message}`);
         return null;
     }
 }
@@ -37,107 +43,21 @@ async function loadMenuDefinition(orderEntry) {
 // ========================================================================
 
 /**
- * Registers a single section definition by ID.
+ * Registers menu sections in schema order regardless of the user's display order.
  *
- * @param {object} sectionDefinition Section definition object.
+ * @param {Gio.Settings} settings Extension settings.
+ * @returns {Promise<void>} Resolves when registration completes.
  */
-export function registerMenuSection(sectionDefinition) {
-    if (!sectionDefinition || !sectionDefinition.id) {
-        return;
-    }
+export async function initializeMenuRegistry(settings) {
+    const sectionIds = settings.settings_schema.get_key('tab-order').get_default_value().get_strv();
+    const definitions = await Promise.all(sectionIds.map(loadMenuDefinition));
 
-    if (!menuRegistry) {
-        menuRegistry = new Map();
-    }
-    menuRegistry.set(sectionDefinition.id, sectionDefinition);
-}
-
-/**
- * Registers multiple section definitions.
- *
- * @param {Array<object>} sectionDefinitions Section definitions to register.
- */
-export function registerMenuSections(sectionDefinitions = []) {
-    sectionDefinitions.forEach((sectionDefinition) => {
-        registerMenuSection(sectionDefinition);
-    });
-}
-
-/**
- * Sets the section order used for registry initialization.
- *
- * @param {Array<object>} sectionEntries Ordered section entries.
- */
-export function registerMenuOrder(sectionEntries = []) {
-    initializeMenuRegistryPromise = null;
-
-    if (!menuOrderRegistry) {
-        menuOrderRegistry = [];
-    } else {
-        menuOrderRegistry.length = 0;
-    }
-
-    sectionEntries.forEach((entry) => {
-        if (!entry || typeof entry !== 'object') {
-            return;
+    menuRegistry.clear();
+    for (const definition of definitions) {
+        if (definition) {
+            menuRegistry.set(definition.id, definition);
         }
-
-        const hasValidId = typeof entry.id === 'string' && entry.id.length > 0;
-        const hasValidModulePath = typeof entry.modulePath === 'string' && entry.modulePath.length > 0;
-        const hasValidExportName = typeof entry.exportName === 'string' && entry.exportName.length > 0;
-
-        if (!hasValidId || !hasValidModulePath || !hasValidExportName) {
-            const sectionId = hasValidId ? entry.id : '<unknown>';
-            Logger.warn(`Ignoring invalid menu order entry '${sectionId}'. Required fields: id, modulePath, exportName.`);
-            return;
-        }
-
-        menuOrderRegistry.push({ ...entry });
-    });
-}
-
-/**
- * Initializes the registry and loads all ordered section definitions.
- *
- * @returns {Promise<void>} Resolves when initialization completes.
- */
-export async function initializeMenuRegistry() {
-    if (initializeMenuRegistryPromise) {
-        return initializeMenuRegistryPromise;
     }
-
-    initializeMenuRegistryPromise = (async () => {
-        registerMenuOrder(getMenuOrder());
-
-        if (!menuRegistry) {
-            menuRegistry = new Map();
-        } else {
-            menuRegistry.clear();
-        }
-
-        if (!menuOrderRegistry || menuOrderRegistry.length === 0) {
-            Logger.warn('Menu registry initialized without any registered order entries.');
-            return;
-        }
-
-        const sectionDefinitions = await Promise.all(
-            menuOrderRegistry.map(async (orderEntry) => {
-                const sectionDefinition = await loadMenuDefinition(orderEntry);
-                if (!sectionDefinition) {
-                    return null;
-                }
-
-                return {
-                    ...sectionDefinition,
-                    ...orderEntry,
-                    id: sectionDefinition.id,
-                };
-            }),
-        );
-        registerMenuSections(sectionDefinitions.filter(Boolean));
-    })();
-
-    return initializeMenuRegistryPromise;
 }
 
 // ========================================================================
@@ -151,7 +71,7 @@ export async function initializeMenuRegistry() {
  * @returns {object|null} Section definition or null.
  */
 export function getMenuSectionById(sectionId) {
-    if (!menuRegistry || !sectionId) {
+    if (!sectionId) {
         return null;
     }
 
@@ -176,7 +96,7 @@ export function getMenuSectionById(sectionId) {
  * @returns {Array<object>} Ordered section definitions.
  */
 export function getMenuOrderedSections() {
-    return menuOrderRegistry ? menuOrderRegistry.map((entry) => getMenuSectionById(entry.id)).filter(Boolean) : [];
+    return Array.from(menuRegistry.values());
 }
 
 /**
@@ -190,21 +110,13 @@ export function resolveMenuSection(identifier) {
         return null;
     }
 
-    const sections = getMenuOrderedSections();
-    const cleanKey = identifier.replace(/\s+/g, '').toLowerCase();
-
-    const byId = sections.find((section) => section.id && section.id.replace(/\s+/g, '').toLowerCase() === cleanKey);
+    const byId = getMenuSectionById(identifier);
     if (byId) {
         return byId;
     }
 
     const lowerIdentifier = identifier.toLowerCase();
-    const byName = sections.find((section) => typeof section.name === 'function' && section.name().toLowerCase() === lowerIdentifier);
-    if (byName) {
-        return byName;
-    }
-
-    return null;
+    return getMenuOrderedSections().find((section) => typeof section.name === 'function' && section.name().toLowerCase() === lowerIdentifier) ?? null;
 }
 
 /**

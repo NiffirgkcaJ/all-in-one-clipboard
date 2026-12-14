@@ -234,7 +234,7 @@ export default class AllInOneClipboardExtension extends Extension {
             this._clipboardManager.runGarbageCollection();
         }
 
-        await initializeMenuRegistry();
+        await initializeMenuRegistry(this._settings);
         if (!this._settings) {
             return;
         }
