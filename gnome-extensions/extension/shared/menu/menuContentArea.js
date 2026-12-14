@@ -409,12 +409,16 @@ export const MenuContentArea = GObject.registerClass(
             if (this._currentTabActor) {
                 this._disconnectTabSignals(this._currentTabActor);
             }
-            this._tabActors.clear();
-            this._tabLoadPromises.clear();
+
+            // Preserve each tab's JavaScript cleanup.
             if (this._tabWrapper) {
-                this._tabWrapper.destroy_all_children();
+                for (const actor of this._tabWrapper.get_children()) {
+                    actor.destroy();
+                }
             }
 
+            this._tabActors.clear();
+            this._tabLoadPromises.clear();
             this._currentTabActor = null;
             this._activeTabName = null;
         }
