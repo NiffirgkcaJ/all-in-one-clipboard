@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-11-27 03:47+0000\n"
+"POT-Creation-Date: 2026-12-14 15:57+0000\n"
 "PO-Revision-Date: 2026-11-02 11:42+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1004,7 +1004,7 @@ msgstr ""
 
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:188
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:197
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:788
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:857
 msgid "Recents"
 msgstr "Récents"
 
@@ -1023,7 +1023,7 @@ msgid "Kaomoji"
 msgstr "Kaomoji"
 
 #: gnome-extensions/extension/features/RecentlyUsed/constants/recentlyUsedConstants.js:40
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:995
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1077
 msgid "No recent items yet."
 msgstr "Aucun élément récent pour l'instant."
 
@@ -1398,16 +1398,16 @@ msgstr "Limite globale de lignes pour la liste et la grille lorsque les limites 
 msgid "Symbols"
 msgstr "Symboles"
 
-#: gnome-extensions/extension/prefs.js:73
+#: gnome-extensions/extension/prefs.js:74
 #: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:18
 msgid "General"
 msgstr "Général"
 
-#: gnome-extensions/extension/prefs.js:85
+#: gnome-extensions/extension/prefs.js:86
 msgid "Features"
 msgstr "Fonctionnalités"
 
-#: gnome-extensions/extension/prefs.js:99
+#: gnome-extensions/extension/prefs.js:101
 msgid "Advanced"
 msgstr "Avancé"
 
@@ -1819,6 +1819,42 @@ msgstr "Épingler l'élément"
 msgid "Delete Item"
 msgstr "Supprimer l'élément"
 
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:33
+msgid "Multi-Selection Settings"
+msgstr "Paramètres de sélection multiple"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:34
+msgid "Configure how multiple items are selected before copying or pasting."
+msgstr "Configurez la manière dont plusieurs éléments sont sélectionnés avant de copier ou de coller."
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:39
+msgid "Manual"
+msgstr "Manuel"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:40
+msgid "Automatic"
+msgstr "Automatique"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:57
+msgid "Activation Mode"
+msgstr "Mode d'activation"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:71
+msgid "Each selected item is copied or pasted immediately."
+msgstr "Chaque élément sélectionné est copié ou collé immédiatement."
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:73
+msgid "Multi-selection is activated automatically."
+msgstr "La sélection multiple est activée automatiquement."
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:75
+msgid "Multi-selection is activated manually."
+msgstr "La sélection multiple est activée manuellement."
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:77
+msgid "Unknown activation mode."
+msgstr "Mode d'activation inconnu."
+
 #: gnome-extensions/extension/shared/preferences/preferenceGroupRecentItems.js:17
 msgid "Recent Items Limits"
 msgstr "Limites des éléments récents"
@@ -2010,21 +2046,41 @@ msgstr "Utilisez les boutons pour réorganiser les onglets dans la barre princip
 msgid "Restore the original tab order."
 msgstr "Rétablir l'ordre d'origine des onglets."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:89
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:97
 msgid "Component configuration is invalid. Check logs."
 msgstr "La configuration des composants n'est pas valide. Vérifiez les journaux."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:713
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:782
 msgid "Error loading data. Check logs."
 msgstr "Erreur de chargement des données. Vérifiez les journaux."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:993
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1075
 msgid "No items available."
 msgstr "Aucun élément disponible."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:994
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1076
 msgid "No items match your search."
 msgstr "Aucun élément ne correspond à votre recherche."
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:85
+msgid "Select Multiple"
+msgstr "Sélectionnez plusieurs"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:90
+msgid "Remove last item"
+msgstr "Supprimer le dernier élément"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:91
+msgid "Clear selection"
+msgstr "Effacer la sélection"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:160
+msgid "Paste selection"
+msgstr "Coller la sélection"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:160
+msgid "Copy selection"
+msgstr "Copier la sélection"
 
 #: gnome-extensions/extension/assets/data/emoji/emojis.json
 msgid "Smileys & Emotion"

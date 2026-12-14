@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-11-27 03:47+0000\n"
+"POT-Creation-Date: 2026-12-14 15:57+0000\n"
 "PO-Revision-Date: 2026-11-02 11:42+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1004,7 +1004,7 @@ msgstr ""
 
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:188
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:197
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:788
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:857
 msgid "Recents"
 msgstr "最近使用した項目"
 
@@ -1023,7 +1023,7 @@ msgid "Kaomoji"
 msgstr "顔文字"
 
 #: gnome-extensions/extension/features/RecentlyUsed/constants/recentlyUsedConstants.js:40
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:995
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1077
 msgid "No recent items yet."
 msgstr "最近使用した項目はまだありません。"
 
@@ -1398,16 +1398,16 @@ msgstr "ビューごとのカスタムウィンドウ制限が無効な場合の
 msgid "Symbols"
 msgstr "記号"
 
-#: gnome-extensions/extension/prefs.js:73
+#: gnome-extensions/extension/prefs.js:74
 #: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:18
 msgid "General"
 msgstr "一般"
 
-#: gnome-extensions/extension/prefs.js:85
+#: gnome-extensions/extension/prefs.js:86
 msgid "Features"
 msgstr "機能"
 
-#: gnome-extensions/extension/prefs.js:99
+#: gnome-extensions/extension/prefs.js:101
 msgid "Advanced"
 msgstr "高度"
 
@@ -1819,6 +1819,42 @@ msgstr "項目をピン留め"
 msgid "Delete Item"
 msgstr "項目を削除"
 
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:33
+msgid "Multi-Selection Settings"
+msgstr "複数選択の設定"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:34
+msgid "Configure how multiple items are selected before copying or pasting."
+msgstr "コピーまたは貼り付ける前に、複数の項目を選択する方法を構成します。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:39
+msgid "Manual"
+msgstr "マニュアル"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:40
+msgid "Automatic"
+msgstr "自動"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:57
+msgid "Activation Mode"
+msgstr "アクティベーションモード"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:71
+msgid "Each selected item is copied or pasted immediately."
+msgstr "選択した各項目はすぐにコピーまたは貼り付けられます。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:73
+msgid "Multi-selection is activated automatically."
+msgstr "複数選択は自動的に有効になります。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:75
+msgid "Multi-selection is activated manually."
+msgstr "複数選択は手動で有効になります。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:77
+msgid "Unknown activation mode."
+msgstr "不明なアクティベーション モードです。"
+
 #: gnome-extensions/extension/shared/preferences/preferenceGroupRecentItems.js:17
 msgid "Recent Items Limits"
 msgstr "最近使用した項目の上限"
@@ -2010,21 +2046,41 @@ msgstr "ボタンを使用してメインバーのタブの順序を変更しま
 msgid "Restore the original tab order."
 msgstr "元のタブの順序を復元します。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:89
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:97
 msgid "Component configuration is invalid. Check logs."
 msgstr "コンポーネントの設定が無効です。ログを確認してください。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:713
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:782
 msgid "Error loading data. Check logs."
 msgstr "データの読み込み中にエラーが発生しました。ログを確認してください。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:993
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1075
 msgid "No items available."
 msgstr "利用可能な項目はありません。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:994
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1076
 msgid "No items match your search."
 msgstr "検索に一致する項目はありません。"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:85
+msgid "Select Multiple"
+msgstr "複数選択"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:90
+msgid "Remove last item"
+msgstr "最後の項目を削除"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:91
+msgid "Clear selection"
+msgstr "選択をクリア"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:160
+msgid "Paste selection"
+msgstr "選択範囲を貼り付け"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:160
+msgid "Copy selection"
+msgstr "選択範囲をコピー"
 
 #: gnome-extensions/extension/assets/data/emoji/emojis.json
 msgid "Smileys & Emotion"

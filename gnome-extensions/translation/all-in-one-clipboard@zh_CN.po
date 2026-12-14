@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-11-27 03:47+0000\n"
+"POT-Creation-Date: 2026-12-14 15:57+0000\n"
 "PO-Revision-Date: 2026-06-26 15:50+0800\n"
 "Last-Translator: adinlead <adinlead@sina.cn>\n"
 "Language-Team: <i18n-zh@googlegroups.com>\n"
@@ -998,7 +998,7 @@ msgstr ""
 
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:188
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:197
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:788
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:857
 msgid "Recents"
 msgstr "最近"
 
@@ -1017,7 +1017,7 @@ msgid "Kaomoji"
 msgstr "颜文字"
 
 #: gnome-extensions/extension/features/RecentlyUsed/constants/recentlyUsedConstants.js:40
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:995
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1077
 msgid "No recent items yet."
 msgstr "暂无最近项目。"
 
@@ -1392,16 +1392,16 @@ msgstr "自定义视图窗口限制禁用时的列表和网格全局行数上限
 msgid "Symbols"
 msgstr "符号"
 
-#: gnome-extensions/extension/prefs.js:73
+#: gnome-extensions/extension/prefs.js:74
 #: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:18
 msgid "General"
 msgstr "常规"
 
-#: gnome-extensions/extension/prefs.js:85
+#: gnome-extensions/extension/prefs.js:86
 msgid "Features"
 msgstr "功能"
 
-#: gnome-extensions/extension/prefs.js:99
+#: gnome-extensions/extension/prefs.js:101
 msgid "Advanced"
 msgstr "高级"
 
@@ -1813,6 +1813,42 @@ msgstr "固定项目"
 msgid "Delete Item"
 msgstr "删除项目"
 
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:33
+msgid "Multi-Selection Settings"
+msgstr "多选设置"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:34
+msgid "Configure how multiple items are selected before copying or pasting."
+msgstr "配置在复制或粘贴之前如何选择多个项目。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:39
+msgid "Manual"
+msgstr "手动的"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:40
+msgid "Automatic"
+msgstr "自动的"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:57
+msgid "Activation Mode"
+msgstr "激活模式"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:71
+msgid "Each selected item is copied or pasted immediately."
+msgstr "每个选定的项目都会立即复制或粘贴。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:73
+msgid "Multi-selection is activated automatically."
+msgstr "多重选择会自动激活。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:75
+msgid "Multi-selection is activated manually."
+msgstr "多重选择是手动激活的。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:77
+msgid "Unknown activation mode."
+msgstr "未知的激活模式。"
+
 #: gnome-extensions/extension/shared/preferences/preferenceGroupRecentItems.js:17
 msgid "Recent Items Limits"
 msgstr "最近项目限制"
@@ -2004,21 +2040,41 @@ msgstr "使用按钮重新排列主栏中的标签页顺序。"
 msgid "Restore the original tab order."
 msgstr "恢复原始标签页顺序。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:89
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:97
 msgid "Component configuration is invalid. Check logs."
 msgstr "组件配置无效。请检查日志。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:713
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:782
 msgid "Error loading data. Check logs."
 msgstr "数据加载错误。请检查日志。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:993
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1075
 msgid "No items available."
 msgstr "无可用项目。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:994
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1076
 msgid "No items match your search."
 msgstr "没有项目匹配您的搜索。"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:85
+msgid "Select Multiple"
+msgstr "选择多个"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:90
+msgid "Remove last item"
+msgstr "删除最后一项"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:91
+msgid "Clear selection"
+msgstr "清除选择"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:160
+msgid "Paste selection"
+msgstr "粘贴选择"
+
+#: gnome-extensions/extension/shared/utilities/utilityCompositionBar.js:160
+msgid "Copy selection"
+msgstr "复制选择"
 
 #: gnome-extensions/extension/assets/data/emoji/emojis.json
 msgid "Smileys & Emotion"
