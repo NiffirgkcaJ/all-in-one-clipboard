@@ -42,7 +42,7 @@ export class ClipboardCopyService {
      * @private
      */
     static _isAutoPasteEnabled(settings) {
-        return Boolean(settings && settings.get_boolean('enable-auto-paste') && settings.get_boolean('auto-paste-clipboard'));
+        return settings.get_boolean('enable-auto-paste') && settings.get_boolean('auto-paste-clipboard');
     }
 
     // ========================================================================
@@ -54,12 +54,12 @@ export class ClipboardCopyService {
      *
      * @param {Object} item Clipboard item.
      * @param {ClipboardManager} manager Clipboard manager instance.
-     * @param {Object} [options] Execution options.
+     * @param {Object} options Execution options.
      * @param {Gio.Settings} options.settings Extension settings.
      * @param {Object} [options.menu] Extension menu.
      * @returns {Promise<boolean>} True if successful.
      */
-    async copySingleItem(item, manager, options = {}) {
+    async copySingleItem(item, manager, options) {
         const autoPasteEnabled = ClipboardCopyService._isAutoPasteEnabled(options.settings);
 
         if (autoPasteEnabled) {
@@ -90,19 +90,21 @@ export class ClipboardCopyService {
      *
      * @param {Array<string>} selectedIds List of selected item IDs.
      * @param {ClipboardManager} manager Clipboard manager.
-     * @param {Object} [options] Options containing settings and menu.
+     * @param {Object} options Execution options.
+     * @param {Gio.Settings} options.settings Extension settings.
+     * @param {Object} [options.menu] Extension menu.
      * @returns {Promise<boolean>} True if successful.
      */
-    async copyMultipleItems(selectedIds, manager, options = {}) {
+    async copyMultipleItems(selectedIds, manager, options) {
         try {
-            const selectedItems = ClipboardCopyService._resolveSelectedItems(selectedIds, manager, options);
+            const selectedItems = ClipboardCopyService._resolveSelectedItems(selectedIds, manager, options.settings);
             if (selectedItems.length === 0) {
                 return false;
             }
 
             const stringItems = selectedItems.filter((item) => manager.getCopyMode(item) === 'string');
             const autoPasteEnabled = ClipboardCopyService._isAutoPasteEnabled(options.settings);
-            const delimiter = ClipboardCopyService._resolveDelimiter(options);
+            const delimiter = ClipboardCopyService._resolveDelimiter(options.settings);
 
             const textContents = new Map();
             await Promise.all(
@@ -206,10 +208,11 @@ export class ClipboardCopyService {
      * @param {Map<string, string>} textContents Map of text contents.
      * @param {string} delimiter Delimiter string.
      * @param {ClipboardManager} manager Clipboard manager.
-     * @param {Object} [options] Execution options.
+     * @param {Object} options Execution options.
+     * @param {Gio.Settings} options.settings Extension settings.
      * @private
      */
-    static async _copyMultipleCopyOnly(selectedItems, textContents, delimiter, manager, options = {}) {
+    static async _copyMultipleCopyOnly(selectedItems, textContents, delimiter, manager, options) {
         if (selectedItems.length > 0) {
             const firstType = selectedItems[0].type;
             const allSameType = selectedItems.every((item) => item.type === firstType);
@@ -237,11 +240,14 @@ export class ClipboardCopyService {
      * Run a queue of copy/paste actions sequentially with a delay.
      *
      * @param {Array<{execute: Function, pasteShortcut: string}>} queue List of copy step operations.
-     * @param {Object} [options] Options containing settings and menu.
+     * @param {Object} options Execution options.
+     * @param {Gio.Settings} options.settings Extension settings.
+     * @param {Object} [options.menu] Extension menu.
+     * @param {string} [options.pasteShortcut] Default paste shortcut for queue steps.
      * @returns {Promise<boolean>} True if all steps completed.
      * @private
      */
-    async _runPasteQueue(queue, options = {}) {
+    async _runPasteQueue(queue, options) {
         if (queue.length === 0) return true;
 
         const runStep = async (index) => {
@@ -303,44 +309,39 @@ export class ClipboardCopyService {
     }
 
     /**
-     * Resolve and sort selected items.
+     * Resolve selected items in selection or chronological order.
      *
      * @param {Array<string>} selectedIds Selected item IDs.
      * @param {ClipboardManager} manager Clipboard manager.
-     * @param {Object} [options] Options containing settings.
-     * @returns {Array<Object>} Sorted selected items.
+     * @param {Gio.Settings} settings Extension settings.
+     * @returns {Array<Object>} Selected items in the configured order.
      * @private
      */
-    static _resolveSelectedItems(selectedIds, manager, options = {}) {
+    static _resolveSelectedItems(selectedIds, manager, settings) {
         const allItems = [...manager.getHistoryItems(), ...manager.getPinnedItems()];
         const selectedItems = selectedIds.map((id) => allItems.find((item) => item.id === id)).filter(Boolean);
 
-        const settings = options.settings;
-        const orderMode = settings ? settings.get_string('clipboard-merge-selection-order') || 'selection' : 'selection';
-        if (orderMode === 'selection') {
-            selectedItems.sort((a, b) => selectedIds.indexOf(a.id) - selectedIds.indexOf(b.id));
-        } else {
+        if (settings.get_string('clipboard-merge-selection-order') === 'chronological') {
             selectedItems.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
         }
+
         return selectedItems;
     }
 
     /**
      * Resolve the string delimiter to use.
      *
-     * @param {Object} [options] Options containing settings.
+     * @param {Gio.Settings} settings Extension settings.
      * @returns {string} Resolved delimiter string.
      * @private
      */
-    static _resolveDelimiter(options = {}) {
-        const settings = options.settings;
-        if (!settings) return '\n';
-
-        const delimiterType = settings.get_string('clipboard-merge-selection-delimiter-type') || 'newline';
+    static _resolveDelimiter(settings) {
+        const delimiterType = settings.get_string('clipboard-merge-selection-delimiter-type');
         if (delimiterType === 'custom') {
-            return settings.get_string('clipboard-merge-selection-delimiter-custom') || '';
+            return settings.get_string('clipboard-merge-selection-delimiter-custom');
         }
-        return DELIMITER_MAP.get(delimiterType) || '\n';
+
+        return DELIMITER_MAP.get(delimiterType);
     }
 
     /**

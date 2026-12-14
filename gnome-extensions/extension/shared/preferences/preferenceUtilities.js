@@ -64,6 +64,51 @@ export function presentSubpage(sourceWidget, subpage, window = null) {
 }
 
 // ========================================================================
+// Preference Rows
+// ========================================================================
+
+/**
+ * Creates a combo row bound to a string setting by option ID.
+ *
+ * @param {Object} params Configuration parameters.
+ * @param {import('gi://Gio').Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window that owns the row.
+ * @param {string} params.key The settings key.
+ * @param {string} params.title The row title.
+ * @param {string} params.subtitle The row subtitle.
+ * @param {Array<{id: string, label: string}>} params.options Setting values and their translated labels.
+ * @returns {Adw.ComboRow} The bound combo row.
+ */
+export function createStringComboRow({ settings, window, key, title, subtitle, options }) {
+    const row = new Adw.ComboRow({
+        title,
+        subtitle,
+        model: new Gtk.StringList({ strings: options.map((option) => option.label) }),
+    });
+
+    const syncFromSettings = () => {
+        const value = settings.get_string(key);
+        const index = options.findIndex((option) => option.id === value);
+        if (index !== -1 && row.selected !== index) {
+            row.selected = index;
+        }
+    };
+
+    const settingsSignalId = settings.connect(`changed::${key}`, syncFromSettings);
+    syncFromSettings();
+
+    row.connect('notify::selected', () => {
+        const option = options[row.selected];
+        if (option && settings.get_string(key) !== option.id) {
+            settings.set_string(key, option.id);
+        }
+    });
+    window.connect('unrealize', () => settings.disconnect(settingsSignalId));
+
+    return row;
+}
+
+// ========================================================================
 // Schema and Icon Utilities
 // ========================================================================
 

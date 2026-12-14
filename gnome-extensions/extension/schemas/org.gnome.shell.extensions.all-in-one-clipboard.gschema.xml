@@ -696,6 +696,10 @@
         </key>
         <key name="clipboard-layout-mode" type="s">
             <default>'list'</default>
+            <choices>
+                <choice value='list'/>
+                <choice value='grid'/>
+            </choices>
             <summary>Clipboard Layout Mode</summary>
             <description>Display mode for clipboard history items. Can be 'list' (compact rows) or 'grid' (masonry cards).</description>
         </key>

@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
+import { createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { addClipboardContentPrefs } from './clipboardContentPrefs.js';
 import { addClipboardListViewSizingPrefs } from './clipboardListViewSizingPrefs.js';
@@ -92,35 +92,22 @@ export function addPreferenceClipboardSettings({ page, settings, window }) {
     mergeSelectionExpander.connect('notify::sensitive', syncExpandedState);
 
     // Delimiter
-    const delimiterTypes = [
-        { id: 'newline', label: _('Newline') },
-        { id: 'double-newline', label: _('Double Newline') },
-        { id: 'space', label: _('Space') },
-        { id: 'comma', label: _('Comma') },
-        { id: 'tab', label: _('Tab') },
-        { id: 'custom', label: _('Custom') },
-    ];
-
-    const delimiterRow = new Adw.ComboRow({
+    const delimiterRow = createStringComboRow({
+        settings,
+        window,
+        key: 'clipboard-merge-selection-delimiter-type',
         title: _('Delimiter'),
         subtitle: _('Delimiter used to separate text items when merging.'),
-        model: new Gtk.StringList({ strings: delimiterTypes.map((d) => d.label) }),
+        options: [
+            { id: 'newline', label: _('Newline') },
+            { id: 'double-newline', label: _('Double Newline') },
+            { id: 'space', label: _('Space') },
+            { id: 'comma', label: _('Comma') },
+            { id: 'tab', label: _('Tab') },
+            { id: 'custom', label: _('Custom') },
+        ],
     });
     mergeSelectionExpander.add_row(delimiterRow);
-
-    const currentDelimiterType = settings.get_string('clipboard-merge-selection-delimiter-type') || 'newline';
-    const initialDelimiterIndex = delimiterTypes.findIndex((d) => d.id === currentDelimiterType);
-    delimiterRow.set_selected(initialDelimiterIndex > -1 ? initialDelimiterIndex : 0);
-
-    delimiterRow.connect('notify::selected', () => {
-        const index = delimiterRow.get_selected();
-        if (index >= 0 && index < delimiterTypes.length) {
-            const newType = delimiterTypes[index].id;
-            if (settings.get_string('clipboard-merge-selection-delimiter-type') !== newType) {
-                settings.set_string('clipboard-merge-selection-delimiter-type', newType);
-            }
-        }
-    });
 
     // Custom Delimiter
     const customDelimiterRow = new Adw.EntryRow({
@@ -130,93 +117,42 @@ export function addPreferenceClipboardSettings({ page, settings, window }) {
     settings.bind('clipboard-merge-selection-delimiter-custom', customDelimiterRow, 'text', Gio.SettingsBindFlags.DEFAULT);
 
     const updateCustomVisibility = () => {
-        const isCustom = settings.get_string('clipboard-merge-selection-delimiter-type') === 'custom';
-        customDelimiterRow.set_visible(isCustom);
+        customDelimiterRow.visible = settings.get_string('clipboard-merge-selection-delimiter-type') === 'custom';
     };
 
-    settings.connect('changed::clipboard-merge-selection-delimiter-type', () => {
-        const newType = settings.get_string('clipboard-merge-selection-delimiter-type');
-        const newIndex = delimiterTypes.findIndex((d) => d.id === newType);
-        if (newIndex > -1 && delimiterRow.get_selected() !== newIndex) {
-            delimiterRow.set_selected(newIndex);
-        }
-        updateCustomVisibility();
-    });
-
+    delimiterRow.connect('notify::selected', updateCustomVisibility);
     updateCustomVisibility();
 
     // Insertion Order
-    const orderModes = [
-        { id: 'selection', label: _('Selection Order') },
-        { id: 'chronological', label: _('Chronological Order') },
-    ];
-
-    const orderRow = new Adw.ComboRow({
+    const orderRow = createStringComboRow({
+        settings,
+        window,
+        key: 'clipboard-merge-selection-order',
         title: _('Insertion Order'),
         subtitle: _('Order of items when merging selection.'),
-        model: new Gtk.StringList({ strings: orderModes.map((o) => o.label) }),
+        options: [
+            { id: 'selection', label: _('Selection Order') },
+            { id: 'chronological', label: _('Chronological Order') },
+        ],
     });
     mergeSelectionExpander.add_row(orderRow);
-
-    const currentOrder = settings.get_string('clipboard-merge-selection-order') || 'selection';
-    const initialOrderIndex = orderModes.findIndex((o) => o.id === currentOrder);
-    orderRow.set_selected(initialOrderIndex > -1 ? initialOrderIndex : 0);
-
-    orderRow.connect('notify::selected', () => {
-        const index = orderRow.get_selected();
-        if (index >= 0 && index < orderModes.length) {
-            const newOrder = orderModes[index].id;
-            if (settings.get_string('clipboard-merge-selection-order') !== newOrder) {
-                settings.set_string('clipboard-merge-selection-order', newOrder);
-            }
-        }
-    });
-
-    settings.connect('changed::clipboard-merge-selection-order', () => {
-        const newOrder = settings.get_string('clipboard-merge-selection-order');
-        const newIndex = orderModes.findIndex((o) => o.id === newOrder);
-        if (newIndex > -1 && orderRow.get_selected() !== newIndex) {
-            orderRow.set_selected(newIndex);
-        }
-    });
 
     // Content Settings
     addClipboardContentPrefs({ group, settings, window });
 
     // Clipboard Layout Mode
-    const layoutModes = [
-        { id: 'list', label: _('List') },
-        { id: 'grid', label: _('Grid') },
-    ];
-
-    const layoutRow = new Adw.ComboRow({
+    const layoutRow = createStringComboRow({
+        settings,
+        window,
+        key: 'clipboard-layout-mode',
         title: _('Clipboard Layout'),
         subtitle: _('Display clipboard history as a list or a grid.'),
-        model: new Gtk.StringList({ strings: layoutModes.map((m) => m.label) }),
+        options: [
+            { id: 'list', label: _('List') },
+            { id: 'grid', label: _('Grid') },
+        ],
     });
     group.add(layoutRow);
-
-    const currentLayout = settings.get_string('clipboard-layout-mode') || 'list';
-    const initialLayoutIndex = layoutModes.findIndex((m) => m.id === currentLayout);
-    layoutRow.set_selected(initialLayoutIndex > -1 ? initialLayoutIndex : 0);
-
-    layoutRow.connect('notify::selected', () => {
-        const index = layoutRow.get_selected();
-        if (index >= 0 && index < layoutModes.length) {
-            const newMode = layoutModes[index].id;
-            if (settings.get_string('clipboard-layout-mode') !== newMode) {
-                settings.set_string('clipboard-layout-mode', newMode);
-            }
-        }
-    });
-
-    settings.connect('changed::clipboard-layout-mode', () => {
-        const newMode = settings.get_string('clipboard-layout-mode');
-        const newIndex = layoutModes.findIndex((m) => m.id === newMode);
-        if (newIndex > -1 && layoutRow.get_selected() !== newIndex) {
-            layoutRow.set_selected(newIndex);
-        }
-    });
 
     // List View Sizing
     addClipboardListViewSizingPrefs({ group, settings, window });

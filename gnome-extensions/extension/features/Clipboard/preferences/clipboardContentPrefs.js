@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { createNavigationPage, getRangeFromSchema, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
+import { createNavigationPage, createStringComboRow, getRangeFromSchema, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
 
 // ========================================================================
 // Content Preferences Subpage
@@ -110,40 +110,19 @@ export function addClipboardContentPrefs({ group, settings, window }) {
     resourceExpander.add_row(captureResourceRow);
     settings.bind('clipboard-resource-capture', captureResourceRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
-    const resourceFormatModes = [
-        { id: 'resource', label: _('Files and Folders') },
-        { id: 'path', label: _('File Paths') },
-        { id: 'uri', label: _('URI Links') },
-    ];
-
-    const resourceFormatRow = new Adw.ComboRow({
+    const resourceFormatRow = createStringComboRow({
+        settings,
+        window,
+        key: 'clipboard-resource-default-format',
         title: _('Default Format'),
         subtitle: _('Default format for resource items.'),
-        model: new Gtk.StringList({ strings: resourceFormatModes.map((f) => f.label) }),
+        options: [
+            { id: 'resource', label: _('Files and Folders') },
+            { id: 'path', label: _('File Paths') },
+            { id: 'uri', label: _('URI Links') },
+        ],
     });
     resourceExpander.add_row(resourceFormatRow);
-
-    const currentResourceFormat = settings.get_string('clipboard-resource-default-format') || 'resource';
-    const initialResourceFormatIndex = resourceFormatModes.findIndex((f) => f.id === currentResourceFormat);
-    resourceFormatRow.set_selected(initialResourceFormatIndex > -1 ? initialResourceFormatIndex : 0);
-
-    resourceFormatRow.connect('notify::selected', () => {
-        const index = resourceFormatRow.get_selected();
-        if (index >= 0 && index < resourceFormatModes.length) {
-            const newFormat = resourceFormatModes[index].id;
-            if (settings.get_string('clipboard-resource-default-format') !== newFormat) {
-                settings.set_string('clipboard-resource-default-format', newFormat);
-            }
-        }
-    });
-
-    settings.connect('changed::clipboard-resource-default-format', () => {
-        const newFormat = settings.get_string('clipboard-resource-default-format');
-        const newIndex = resourceFormatModes.findIndex((f) => f.id === newFormat);
-        if (newIndex > -1 && resourceFormatRow.get_selected() !== newIndex) {
-            resourceFormatRow.set_selected(newIndex);
-        }
-    });
 
     // Button Settings
     const resourceButtonsRow = new Adw.ActionRow({
@@ -348,39 +327,18 @@ export function addClipboardContentPrefs({ group, settings, window }) {
     linkExpander.add_row(linkLimitRow);
     settings.bind(linkLimitKey, linkLimitRow.adjustment, 'value', Gio.SettingsBindFlags.DEFAULT);
 
-    const linkActionModes = [
-        { id: 'paste', label: _('Paste Link') },
-        { id: 'launch', label: _('Launch Link') },
-    ];
-
-    const linkActionRow = new Adw.ComboRow({
+    const linkActionRow = createStringComboRow({
+        settings,
+        window,
+        key: 'clipboard-link-default-action',
         title: _('Default Action'),
         subtitle: _('Default action for link items.'),
-        model: new Gtk.StringList({ strings: linkActionModes.map((a) => a.label) }),
+        options: [
+            { id: 'paste', label: _('Paste Link') },
+            { id: 'launch', label: _('Launch Link') },
+        ],
     });
     linkExpander.add_row(linkActionRow);
-
-    const currentLinkAction = settings.get_string('clipboard-link-default-action') || 'paste';
-    const initialLinkActionIndex = linkActionModes.findIndex((a) => a.id === currentLinkAction);
-    linkActionRow.set_selected(initialLinkActionIndex > -1 ? initialLinkActionIndex : 0);
-
-    linkActionRow.connect('notify::selected', () => {
-        const index = linkActionRow.get_selected();
-        if (index >= 0 && index < linkActionModes.length) {
-            const newAction = linkActionModes[index].id;
-            if (settings.get_string('clipboard-link-default-action') !== newAction) {
-                settings.set_string('clipboard-link-default-action', newAction);
-            }
-        }
-    });
-
-    settings.connect('changed::clipboard-link-default-action', () => {
-        const newAction = settings.get_string('clipboard-link-default-action');
-        const newIndex = linkActionModes.findIndex((a) => a.id === newAction);
-        if (newIndex > -1 && linkActionRow.get_selected() !== newIndex) {
-            linkActionRow.set_selected(newIndex);
-        }
-    });
 
     const linkActionButtonRow = new Adw.SwitchRow({
         title: _('Action Button'),
@@ -544,39 +502,18 @@ export function addClipboardContentPrefs({ group, settings, window }) {
     });
     contentGroup.add(htmlExpander);
 
-    const htmlFormatModes = [
-        { id: 'rich', label: _('Rich HTML') },
-        { id: 'plain', label: _('Plain Text') },
-    ];
-
-    const htmlFormatRow = new Adw.ComboRow({
+    const htmlFormatRow = createStringComboRow({
+        settings,
+        window,
+        key: 'clipboard-html-default-format',
         title: _('Default Format'),
         subtitle: _('Default format for HTML items.'),
-        model: new Gtk.StringList({ strings: htmlFormatModes.map((f) => f.label) }),
+        options: [
+            { id: 'rich', label: _('Rich HTML') },
+            { id: 'plain', label: _('Plain Text') },
+        ],
     });
     htmlExpander.add_row(htmlFormatRow);
-
-    const currentHtmlFormat = settings.get_string('clipboard-html-default-format') || 'rich';
-    const initialHtmlFormatIndex = htmlFormatModes.findIndex((f) => f.id === currentHtmlFormat);
-    htmlFormatRow.set_selected(initialHtmlFormatIndex > -1 ? initialHtmlFormatIndex : 0);
-
-    htmlFormatRow.connect('notify::selected', () => {
-        const index = htmlFormatRow.get_selected();
-        if (index >= 0 && index < htmlFormatModes.length) {
-            const newFormat = htmlFormatModes[index].id;
-            if (settings.get_string('clipboard-html-default-format') !== newFormat) {
-                settings.set_string('clipboard-html-default-format', newFormat);
-            }
-        }
-    });
-
-    settings.connect('changed::clipboard-html-default-format', () => {
-        const newFormat = settings.get_string('clipboard-html-default-format');
-        const newIndex = htmlFormatModes.findIndex((f) => f.id === newFormat);
-        if (newIndex > -1 && htmlFormatRow.get_selected() !== newIndex) {
-            htmlFormatRow.set_selected(newIndex);
-        }
-    });
 
     // Button Settings
     const htmlButtonsRow = new Adw.ActionRow({

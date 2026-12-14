@@ -117,7 +117,7 @@ export const ClipboardActionBar = GObject.registerClass(
             this.add_child(actionButtonsBox);
 
             // Layout Toggle
-            const layoutMode = this._settings.get_string('clipboard-layout-mode') || 'list';
+            const layoutMode = this._settings.get_string('clipboard-layout-mode');
             this._layoutToggleButton = createDynamicIconButton(
                 {
                     list: ClipboardIcons.LAYOUT_LIST || 'view-list-symbolic',

@@ -52,7 +52,7 @@ export const ClipboardTabContent = GObject.registerClass(
             this._manager = manager;
             ensureClipboardSearchProviderRegistered();
 
-            this._layoutMode = this._settings.get_string('clipboard-layout-mode') || 'list';
+            this._layoutMode = this._settings.get_string('clipboard-layout-mode');
             this._hasRenderedOnce = false;
             this._deferredRedrawPending = false;
             this._redrawIdleId = 0;
@@ -154,7 +154,7 @@ export const ClipboardTabContent = GObject.registerClass(
                 },
                 'changed::clipboard-layout-mode',
                 () => {
-                    this._applyLayoutMode(this._settings.get_string('clipboard-layout-mode') || 'list');
+                    this._applyLayoutMode(this._settings.get_string('clipboard-layout-mode'));
                 },
                 'changed::clipboard-show-action-bar',
                 () => this._scheduleRedraw(),
