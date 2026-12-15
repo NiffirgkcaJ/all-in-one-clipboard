@@ -142,7 +142,7 @@ export function addPreferenceTabManagement({ page, settings }) {
     };
 
     const handleSettingsChange = () => {
-        if (!settings.get_boolean('always-show-main-tab') && recentsKey) {
+        if (!settings.get_boolean('always-show-main-tab') && recentsKey && !settings.get_boolean(recentsKey)) {
             settings.set_boolean(recentsKey, true);
         }
         updateTabToggleSensitivity();
