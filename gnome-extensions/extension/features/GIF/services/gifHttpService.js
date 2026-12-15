@@ -25,17 +25,19 @@ export class GifHttpError extends Error {
 /**
  * GifHttpService
  *
- * The unified HTTP layer for the GIF module.
- * Owns the single Soup.Session and provides JSON fetching with retry logic for transient errors.
+ * Shares one HTTP session across GIF requests and tracks each retry independently.
  */
 export class GifHttpService {
     // ========================================================================
     // Initialization
     // ========================================================================
 
+    /**
+     * Creates the shared HTTP session and tracks pending retries.
+     */
     constructor() {
         this._httpSession = new Soup.Session();
-        this._retryTimeoutId = 0;
+        this._pendingRetries = new Map();
     }
 
     // ========================================================================
@@ -43,8 +45,8 @@ export class GifHttpService {
     // ========================================================================
 
     /**
-     * Returns the raw Soup.Session for consumers that need direct access.
-     * @returns {Soup.Session}
+     * Returns the HTTP session shared by GIF requests.
+     * @returns {Soup.Session} The shared HTTP session.
      */
     getSession() {
         return this._httpSession;
@@ -54,7 +56,7 @@ export class GifHttpService {
      * Fetches JSON from a URL with automatic retry on transient errors.
      * @param {string} url The URL to fetch.
      * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
-     * @returns {Promise<Object>} Parsed JSON response.
+     * @returns {Promise<object>} Parsed JSON response.
      */
     async fetchJson(url, cancellable = null) {
         return this._fetchWithRetry(url, cancellable, 0);
@@ -65,12 +67,11 @@ export class GifHttpService {
     // ========================================================================
 
     /**
-     * Recursive retry wrapper for HTTP requests.
-     * Retries on 5xx and transient network errors with exponential backoff.
+     * Retries server and transient network errors with exponential backoff.
      * @param {string} url The URL to fetch.
      * @param {Gio.Cancellable|null} cancellable Optional cancellable.
-     * @param {number} attempt Current attempt with 0-index.
-     * @returns {Promise<Object>} Parsed JSON response.
+     * @param {number} attempt Zero-based attempt number.
+     * @returns {Promise<object>} Parsed JSON response.
      * @private
      */
     async _fetchWithRetry(url, cancellable, attempt) {
@@ -93,27 +94,63 @@ export class GifHttpService {
 
             if (!isRetryable || attempt >= maxRetries) throw e;
 
-            const delay = baseDelayMs * Math.pow(2, attempt);
-            await new Promise((r) => {
-                if (this._retryTimeoutId) {
-                    GLib.source_remove(this._retryTimeoutId);
-                }
-                this._retryTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
-                    r();
-                    this._retryTimeoutId = 0;
-                    return GLib.SOURCE_REMOVE;
-                });
-            });
-
+            await this._scheduleRetry(baseDelayMs * Math.pow(2, attempt), cancellable);
             return this._fetchWithRetry(url, cancellable, attempt + 1);
         }
+    }
+
+    /**
+     * Schedules a retry for one request.
+     * @param {number} delay Retry delay in milliseconds.
+     * @param {Gio.Cancellable|null} cancellable Request cancellation token.
+     * @returns {Promise<void>} Resolves when the request can retry.
+     * @private
+     */
+    async _scheduleRetry(delay, cancellable) {
+        if (!this._httpSession) {
+            throw new GLib.Error(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED, 'GIF session closed.');
+        }
+
+        let cancelSignalId = 0;
+
+        try {
+            await new Promise((resolve, reject) => {
+                const timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+                    this._pendingRetries.delete(timeoutId);
+                    resolve();
+                    return GLib.SOURCE_REMOVE;
+                });
+
+                this._pendingRetries.set(timeoutId, reject);
+                if (cancellable) {
+                    cancelSignalId = cancellable.connect(() => this._cancelRetry(timeoutId));
+                }
+            });
+        } finally {
+            // Disconnecting inside the cancellation callback would deadlock.
+            if (cancelSignalId) cancellable.disconnect(cancelSignalId);
+        }
+    }
+
+    /**
+     * Removes a pending timeout and rejects the request waiting for it.
+     * @param {number} timeoutId Retry timeout source ID.
+     * @private
+     */
+    _cancelRetry(timeoutId) {
+        const reject = this._pendingRetries.get(timeoutId);
+        if (!reject) return;
+
+        GLib.Source.remove(timeoutId);
+        this._pendingRetries.delete(timeoutId);
+        reject(new GLib.Error(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED, 'GIF request cancelled.'));
     }
 
     /**
      * Executes a single HTTP GET request and parses the JSON response.
      * @param {string} url The URL to fetch.
      * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
-     * @returns {Promise<Object>} Parsed JSON response.
+     * @returns {Promise<object>} Parsed JSON response.
      * @private
      */
     async _fetchOnce(url, cancellable = null) {
@@ -152,12 +189,11 @@ export class GifHttpService {
     // ========================================================================
 
     /**
-     * Clean up resources and abort any pending requests.
+     * Cancels pending retries and aborts the HTTP session.
      */
     destroy() {
-        if (this._retryTimeoutId) {
-            GLib.source_remove(this._retryTimeoutId);
-            this._retryTimeoutId = 0;
+        for (const timeoutId of this._pendingRetries.keys()) {
+            this._cancelRetry(timeoutId);
         }
 
         if (this._httpSession) {

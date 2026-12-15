@@ -8,9 +8,8 @@ import { GifSettings, GifUI } from '../constants/gifConstants.js';
 /**
  * GifRuntimeService
  *
- * The main orchestrator for the GIF module lifecycle.
- * It manages initialization, category switching between trending and categories, provider branding, and online or offline mode.
- * It delegates search operations to GifSearchService and selection to GifSelectionService.
+ * Coordinates GIF categories, provider branding, and online and offline modes.
+ * Delegates searches to GifSearchService and selections to GifSelectionService.
  */
 export class GifRuntimeService {
     // ========================================================================
@@ -25,7 +24,7 @@ export class GifRuntimeService {
      * @param {SearchComponent} components.searchComponent The search component.
      * @param {St.BoxLayout} components.infoBar The info bar for offline mode.
      * @param {GifManager} components.gifManager The data manager.
-     * @param {GifFetchService} components.fetchService The data fetching bus.
+     * @param {GifFetchService} components.fetchService The data fetch service.
      * @param {GifSearchService} components.searchService The search service.
      * @param {GifSelectionService} components.selectionService The selection service.
      */
@@ -41,11 +40,8 @@ export class GifRuntimeService {
         this._searchService = components.searchService;
         this._selectionService = components.selectionService;
 
-        this._providerChangedSignalId = 0;
         this._provider = this._settings.get_string(GifSettings.PROVIDER_KEY);
-
-        this._setupConnections();
-        this._connectProviderChangedSignal();
+        this._connectSignals();
     }
 
     // ========================================================================
@@ -53,56 +49,88 @@ export class GifRuntimeService {
     // ========================================================================
 
     /**
-     * Bind core UI and Data signals.
+     * Connects provider, category, search, fetch, and content signals.
      * @private
      */
-    _setupConnections() {
-        // Category Changes
-        this._headerView.connect('category-changed', (header, categoryData) => {
-            const category = categoryData.get_properties ? Object.fromEntries(categoryData.list_properties().map((p) => [p.name, categoryData[p.name]])) : categoryData;
-            this._onCategoryChanged(category);
-        });
-
-        // Results from Trending and Category Fetches
+    _connectSignals() {
+        this._settings.connectObject(`changed::${GifSettings.PROVIDER_KEY}`, () => this._onProviderChanged(), this._contentView);
+        this._headerView.connectObject('category-changed', () => this._onCategoryChanged(), this._contentView);
+        this._searchService.connectObject('search-cleared', () => this._loadActiveCategory(), this._contentView);
         this._fetchService.connectObject(
             'results-loaded',
-            (emitter, data) => {
-                if (!this._searchService.isActive()) {
-                    this._onDataLoaded(data);
-                }
-            },
+            (emitter, data) => this._onResultsLoaded(data),
             'loading-state-changed',
-            (emitter, isLoading, isAppending) => this._onLoadingStateChange(isLoading, isAppending),
+            (emitter, isLoading, isAppend) => this._onLoadingStateChanged(isLoading, isAppend),
             'error-occurred',
-            (emitter, errorMsg) => this._contentView.showErrorState(errorMsg),
+            (emitter, message) => this._contentView.showErrorState(message),
             this._contentView,
         );
+        this._contentView.connectObject(
+            'item-activated',
+            (emitter, itemData) => this._selectionService.handleSelection(itemData),
+            'load-more',
+            () => this._onLoadMore(),
+            this._contentView,
+        );
+    }
 
-        // Item Selection
-        this._contentView.connect('item-activated', (emitter, itemData) => {
-            this._selectionService.handleSelection(itemData);
-        });
-
-        // Infinite Scroll
-        this._contentView.connect('load-more', () => {
-            const activeCat = this._headerView.getActiveCategory();
-            if (activeCat?.id === 'recents') return;
-
-            const sessionId = this._fetchService.getCurrentSession();
-            this._fetchService.fetchMore(sessionId);
-        });
+    /**
+     * Disconnects provider, category, search, fetch, and content signals.
+     * @private
+     */
+    _disconnectSignals() {
+        this._settings.disconnectObject(this._contentView);
+        this._headerView.disconnectObject(this._contentView);
+        this._searchService.disconnectObject(this._contentView);
+        this._fetchService.disconnectObject(this._contentView);
+        this._contentView.disconnectObject(this._contentView);
     }
 
     // ========================================================================
-    // Module Lifecycle
+    // Public API
     // ========================================================================
 
     /**
-     * Start the initial data load process.
+     * Loads provider branding, recents, and available categories.
+     * @returns {Promise<void>} Resolves when the initial load finishes.
      */
     async loadInitialData() {
         try {
-            await this._loadInitialDataInternal();
+            await this._gifManager.ensureReady();
+            if (!this._headerView) return;
+
+            this._updateProviderBranding();
+            this._headerView.clearCategories();
+
+            this._selectionService.initializeRecents(() => {
+                const category = this._headerView.getActiveCategory();
+                if (category?.id === 'recents') {
+                    this._displayRecents();
+                }
+            });
+            this._headerView.addRecentsButton();
+
+            if (this._provider === 'none') {
+                this._setOfflineMode();
+                return;
+            }
+
+            this._setOnlineMode();
+            this._headerView.addTrendingButton();
+
+            const trendingData = this._headerView.getCategoryData('trending');
+            if (trendingData) {
+                this._headerView.setActiveCategory(trendingData);
+            } else {
+                this._contentView.showInfoState(_('No categories available.'));
+            }
+
+            const categories = await this._fetchService.fetchCategories();
+            if (!this._headerView || !categories) return;
+
+            for (const category of categories) {
+                this._headerView.addCategoryButton(category);
+            }
         } catch (e) {
             if (!this._contentView) return;
 
@@ -111,20 +139,110 @@ export class GifRuntimeService {
     }
 
     /**
-     * Connect to the provider changed signal.
-     * @private
+     * Refreshes the provider or active category when the tab opens.
      */
-    _connectProviderChangedSignal() {
-        this._providerChangedSignalId = this._settings.connect(`changed::${GifSettings.PROVIDER_KEY}`, () => {
-            if (this._contentView.mapped) {
-                this._provider = this._settings.get_string(GifSettings.PROVIDER_KEY);
-                this.loadInitialData();
+    onTabSelected() {
+        const currentProvider = this._settings.get_string(GifSettings.PROVIDER_KEY);
+
+        if (this._provider !== currentProvider) {
+            this._provider = currentProvider;
+            this.loadInitialData();
+        } else {
+            const category = this._headerView.getActiveCategory();
+            if (category && !this._searchService.isActive()) {
+                this._headerView.setActiveCategory(category);
             }
-        });
+        }
+
+        this._focusSearchOrFirstItem();
+    }
+
+    /**
+     * Routes category shortcuts to the header.
+     * @param {Clutter.Event} event The key press event.
+     * @returns {number} Clutter event propagation flag.
+     */
+    handleGlobalEvent(event) {
+        if (this._headerView && this._headerView.handleGlobalCategoryCycle(event)) {
+            return Clutter.EVENT_STOP;
+        }
+        return Clutter.EVENT_PROPAGATE;
     }
 
     // ========================================================================
-    // Branding & Offline Logic
+    // Signal Handlers
+    // ========================================================================
+
+    /**
+     * Reloads the visible tab when the provider changes.
+     * @private
+     */
+    _onProviderChanged() {
+        if (!this._contentView.mapped) return;
+
+        this._provider = this._settings.get_string(GifSettings.PROVIDER_KEY);
+        this.loadInitialData();
+    }
+
+    /**
+     * Clears the search without restoring the previous category.
+     * @private
+     */
+    _onCategoryChanged() {
+        this._searchService.clearSearch({ restoreCategory: false });
+        this._loadActiveCategory();
+
+        if (this._contentView.mapped) {
+            this._focusSearchOrFirstItem();
+        }
+    }
+
+    /**
+     * Displays results for the active category.
+     * @param {object} data The loaded data.
+     * @private
+     */
+    _onResultsLoaded({ results, isAppend }) {
+        if (this._searchService.isActive()) return;
+
+        if (results.length > 0) {
+            this._contentView.renderGrid(results, !isAppend);
+        } else if (!isAppend) {
+            this._contentView.showInfoState(_('No trending GIFs found.'));
+        }
+    }
+
+    /**
+     * Updates the loading indicator for the requested page.
+     * @param {boolean} isLoading Whether data is loading.
+     * @param {boolean} isAppend Whether this is a pagination append.
+     * @private
+     */
+    _onLoadingStateChanged(isLoading, isAppend) {
+        if (isLoading) {
+            if (!isAppend) {
+                this._contentView.showLoadingState();
+            } else {
+                this._contentView.showSpinner(true);
+            }
+        } else {
+            this._contentView.showSpinner(false);
+        }
+    }
+
+    /**
+     * Fetches the next page for an online category or search.
+     * @private
+     */
+    _onLoadMore() {
+        const category = this._headerView.getActiveCategory();
+        if (category?.id === 'recents') return;
+
+        this._fetchService.fetchMore(this._fetchService.getCurrentSession());
+    }
+
+    // ========================================================================
+    // Internal Logic
     // ========================================================================
 
     /**
@@ -150,7 +268,7 @@ export class GifRuntimeService {
     }
 
     /**
-     * Set the UI to offline mode.
+     * Sets the UI to offline mode.
      * @private
      */
     _setOfflineMode() {
@@ -164,7 +282,7 @@ export class GifRuntimeService {
     }
 
     /**
-     * Set the UI to online mode.
+     * Sets the UI to online mode.
      * @private
      */
     _setOnlineMode() {
@@ -185,37 +303,8 @@ export class GifRuntimeService {
         }
     }
 
-    // ========================================================================
-    // Action Handlers
-    // ========================================================================
-
     /**
-     * Handle category changed event.
-     * @param {object} category The selected category data.
-     * @private
-     */
-    _onCategoryChanged(category) {
-        this._searchService.setClearingForCategory(true);
-        this._searchService.clearSearch();
-        this._searchService.setClearingForCategory(false);
-
-        const sessionId = this._fetchService.startNewSession();
-
-        if (category.id === 'recents') {
-            this._displayRecents();
-        } else if (category.id === 'trending') {
-            this._fetchService.fetchTrending(sessionId);
-        } else {
-            this._fetchService.fetchSearch(category.searchTerm, sessionId);
-        }
-
-        if (this._contentView.mapped) {
-            this._focusSearchOrFirstItem();
-        }
-    }
-
-    /**
-     * Focus search bar or grid content.
+     * Focuses the search field or the first available item.
      * @private
      */
     _focusSearchOrFirstItem() {
@@ -227,16 +316,33 @@ export class GifRuntimeService {
         }
     }
 
-    // ========================================================================
-    // Data Management
-    // ========================================================================
+    /**
+     * Loads the selected category after a category change or a cleared search.
+     * @private
+     */
+    _loadActiveCategory() {
+        const category = this._headerView.getActiveCategory();
+        if (!category) return;
+
+        if (category.id === 'recents') {
+            this._displayRecents();
+            return;
+        }
+
+        const session = this._fetchService.startSession();
+        if (category.id === 'trending') {
+            this._fetchService.fetchTrending(session);
+        } else {
+            this._fetchService.fetchSearch(category.searchTerm, session);
+        }
+    }
 
     /**
      * Displays recents from the selection service.
      * @private
      */
     _displayRecents() {
-        this._fetchService.cancelPendingRequests();
+        this._fetchService.cancelSession();
 
         const recents = this._selectionService.getRecents();
 
@@ -248,129 +354,24 @@ export class GifRuntimeService {
         }
     }
 
-    /**
-     * Internal load initial data logic.
-     * @private
-     */
-    async _loadInitialDataInternal() {
-        await this._gifManager.ensureReady();
-        if (!this._headerView) return;
-
-        this._updateProviderBranding();
-        this._headerView.clearCategories();
-
-        this._selectionService.initializeRecents(() => {
-            const activeCat = this._headerView.getActiveCategory();
-            if (activeCat?.id === 'recents') {
-                this._displayRecents();
-            }
-        });
-        this._headerView.addRecentsButton();
-
-        if (this._provider === 'none') {
-            this._setOfflineMode();
-            return;
-        }
-
-        this._setOnlineMode();
-        this._headerView.addTrendingButton();
-
-        const trendingData = this._headerView.getCategoryData('trending');
-        if (trendingData) {
-            this._headerView.setActiveCategory(trendingData);
-        } else {
-            this._contentView.showInfoState(_('No categories available.'));
-        }
-
-        const categories = await this._fetchService.fetchCategories();
-        if (!this._headerView || !categories) return;
-
-        for (const category of categories) {
-            this._headerView.addCategoryButton(category);
-        }
-    }
-
-    /**
-     * Callback for successful category fetches.
-     * @param {object} data The loaded data.
-     * @private
-     */
-    _onDataLoaded({ results, isAppend }) {
-        if (results.length > 0) {
-            this._contentView.renderGrid(results, !isAppend);
-        } else if (!isAppend) {
-            this._contentView.showInfoState(_('No trending GIFs found.'));
-        }
-    }
-
-    /**
-     * Callback for loading state changes.
-     * @param {boolean} isLoading Whether data is loading.
-     * @param {boolean} isAppending Whether this is a pagination append.
-     * @private
-     */
-    _onLoadingStateChange(isLoading, isAppending) {
-        if (isLoading) {
-            if (!isAppending) {
-                this._contentView.showLoadingState();
-            } else {
-                this._contentView.showSpinner(true);
-            }
-        } else {
-            this._contentView.showSpinner(false);
-        }
-    }
-
-    // ========================================================================
-    // Public API & External Integrations
-    // ========================================================================
-
-    /**
-     * Tab activation lifecycle.
-     */
-    onTabSelected() {
-        const currentProvider = this._settings.get_string(GifSettings.PROVIDER_KEY);
-
-        if (this._provider !== currentProvider) {
-            this._provider = currentProvider;
-            this.loadInitialData();
-        } else {
-            const activeCat = this._headerView.getActiveCategory();
-            if (activeCat && !this._searchService.isActive()) {
-                this._headerView.setActiveCategory(activeCat);
-            }
-        }
-
-        this._focusSearchOrFirstItem();
-    }
-
-    /**
-     * Global key event routing.
-     * @param {Clutter.Event} event The key press event.
-     * @returns {number} Clutter event propagation flag.
-     */
-    handleGlobalEvent(event) {
-        if (this._headerView && this._headerView.handleGlobalCategoryCycle(event)) {
-            return Clutter.EVENT_STOP;
-        }
-        return Clutter.EVENT_PROPAGATE;
-    }
-
     // ========================================================================
     // Lifecycle
     // ========================================================================
 
     /**
-     * Cleanup.
+     * Disconnects signals and releases the views and services.
      */
     destroy() {
-        if (this._providerChangedSignalId) {
-            this._settings.disconnect(this._providerChangedSignalId);
-            this._providerChangedSignalId = 0;
-        }
+        this._disconnectSignals();
 
-        this._fetchService.disconnectObject(this._contentView);
+        this._settings = null;
         this._headerView = null;
         this._contentView = null;
+        this._searchComponent = null;
+        this._infoBar = null;
+        this._gifManager = null;
+        this._fetchService = null;
+        this._searchService = null;
+        this._selectionService = null;
     }
 }

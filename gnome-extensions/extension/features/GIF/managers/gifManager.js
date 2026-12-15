@@ -8,8 +8,7 @@ import { GifSettings } from '../constants/gifConstants.js';
 /**
  * GifManager
  *
- * Handles GIF fetching via the active provider.
- * Uses dynamic GifProviderRegistry.
+ * Loads GIF providers from the registry and routes requests to the active provider.
  */
 export const GifManager = GObject.registerClass(
     class GifManager extends GObject.Object {
@@ -18,7 +17,7 @@ export const GifManager = GObject.registerClass(
         // ========================================================================
 
         /**
-         * Initialize the GIF manager.
+         * Initializes the GIF manager.
          * @param {Gio.Settings} settings Extension settings object.
          * @param {string} extensionUUID Extension UUID.
          * @param {string} extensionPath Path to extension root.
@@ -32,15 +31,11 @@ export const GifManager = GObject.registerClass(
             this._activeProvider = null;
 
             this._readyPromise = this._initialize();
-
-            this._providerChangedSignalId = this._settings.connect(`changed::${GifSettings.PROVIDER_KEY}`, () => {
-                this._readyPromise = this._readyPromise.then(() => this._loadActiveProvider()).catch((e) => Logger.warn(`Failed to reload GIF provider: ${e.message}`));
-            });
+            this._connectSignals();
         }
 
         /**
-         * Load provider definitions and activate the configured provider.
-         *
+         * Loads provider definitions and activates the configured provider.
          * @returns {Promise<void>} Resolves when the manager is ready.
          * @private
          */
@@ -54,80 +49,42 @@ export const GifManager = GObject.registerClass(
             this._loadActiveProvider();
         }
 
+        // ========================================================================
+        // Connections
+        // ========================================================================
+
         /**
-         * Loads the provider specified in settings.
+         * Connects the provider setting.
+         * @private
          */
-        _loadActiveProvider() {
-            const providerId = this._settings.get_string(GifSettings.PROVIDER_KEY);
-
-            if (this._activeProvider) {
-                this._activeProvider.destroy();
-                this._activeProvider = null;
-            }
-
-            if (providerId === 'none') {
-                this._activeProvider = null;
-                return;
-            }
-
-            this._activeProvider = this._registry.createProvider(providerId);
-
-            if (!this._activeProvider) {
-                Logger.warn(`Provider '${providerId}' not found in registry.`);
-            }
+        _connectSignals() {
+            this._settings.connectObject(`changed::${GifSettings.PROVIDER_KEY}`, () => this._onProviderChanged(), this);
         }
 
         /**
-         * Search for GIFs using the currently configured provider.
-         * @param {string} query The search term.
-         * @param {string|null} nextPos Pagination token.
-         * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
-         * @returns {Promise<{results: Array, nextPos: string|null}>} Search results.
+         * Disconnects the provider setting.
+         * @private
          */
-        async search(query, nextPos = null, cancellable = null) {
-            await this.ensureReady();
+        _disconnectSignals() {
+            this._settings.disconnectObject(this);
+        }
 
-            if (!this._activeProvider) return { results: [], nextPos: null };
+        // ========================================================================
+        // Public API
+        // ========================================================================
 
-            try {
-                const response = await this._activeProvider.search(query, nextPos, cancellable);
-                return {
-                    results: response.results,
-                    nextPos: response.next_offset,
-                };
-            } catch (e) {
-                Logger.error(`Search failed: ${e.message}`);
-                throw e;
-            }
+        /**
+         * Waits for the active provider to finish loading.
+         * @returns {Promise<void>} Resolves when provider definitions are available.
+         */
+        async ensureReady() {
+            await this._readyPromise;
         }
 
         /**
-         * Fetch trending GIFs.
-         * @param {string|null} nextPos Pagination token.
+         * Fetches GIF categories.
          * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
-         * @returns {Promise<{results: Array, nextPos: string|null}>} Trending results.
-         */
-        async getTrending(nextPos = null, cancellable = null) {
-            await this.ensureReady();
-
-            if (!this._activeProvider) return { results: [], nextPos: null };
-
-            try {
-                const response = await this._activeProvider.getTrending(nextPos, cancellable);
-                return {
-                    results: response.results,
-                    nextPos: response.next_offset,
-                };
-            } catch (e) {
-                Logger.error(`Trending failed: ${e.message}`);
-                throw e;
-            }
-        }
-
-        /**
-         * Fetch categories.
-         * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
-         * @returns {Promise<Array<{name: string, searchTerm: string}>>}
+         * @returns {Promise<Array<{name: string, searchTerm: string}>>} Available categories.
          */
         async getCategories(cancellable = null) {
             await this.ensureReady();
@@ -147,8 +104,59 @@ export const GifManager = GObject.registerClass(
         }
 
         /**
-         * Get the attribution configuration for the active provider.
-         * @returns {Object|null} Attribution object with search_icon, or null.
+         * Fetches trending GIFs.
+         * @param {string|number|null} [currentOffset=null] Offset for the requested page.
+         * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
+         * @returns {Promise<{results: Array, nextOffset: string|number|null}>} Trending results.
+         */
+        async getTrending(currentOffset = null, cancellable = null) {
+            await this.ensureReady();
+
+            if (!this._activeProvider) return { results: [], nextOffset: null };
+
+            try {
+                const response = await this._activeProvider.getTrending(currentOffset, cancellable);
+                return {
+                    results: response.results,
+                    nextOffset: response.next_offset,
+                };
+            } catch (e) {
+                if (!cancellable || !cancellable.is_cancelled()) {
+                    Logger.error(`Trending failed: ${e.message}`);
+                }
+                throw e;
+            }
+        }
+
+        /**
+         * Searches for GIFs with the active provider.
+         * @param {string} query The search term.
+         * @param {string|number|null} [currentOffset=null] Offset for the requested page.
+         * @param {Gio.Cancellable|null} [cancellable=null] Optional cancellable.
+         * @returns {Promise<{results: Array, nextOffset: string|number|null}>} Search results.
+         */
+        async search(query, currentOffset = null, cancellable = null) {
+            await this.ensureReady();
+
+            if (!this._activeProvider) return { results: [], nextOffset: null };
+
+            try {
+                const response = await this._activeProvider.search(query, currentOffset, cancellable);
+                return {
+                    results: response.results,
+                    nextOffset: response.next_offset,
+                };
+            } catch (e) {
+                if (!cancellable || !cancellable.is_cancelled()) {
+                    Logger.error(`Search failed: ${e.message}`);
+                }
+                throw e;
+            }
+        }
+
+        /**
+         * Gets the attribution configuration for the active provider.
+         * @returns {object|null} Attribution object with search_icon, or null.
          */
         getActiveProviderAttribution() {
             const providerId = this._settings.get_string(GifSettings.PROVIDER_KEY);
@@ -157,7 +165,7 @@ export const GifManager = GObject.registerClass(
         }
 
         /**
-         * Get the display name of the active provider.
+         * Gets the display name of the active provider.
          * @returns {string|null} Provider name or null.
          */
         getActiveProviderName() {
@@ -167,20 +175,56 @@ export const GifManager = GObject.registerClass(
         }
 
         /**
-         * Get list of available providers for the UI or Settings.
-         * @returns {Array<{id: string, name: string}>}
+         * Gets the available providers.
+         * @returns {Array<{id: string, name: string}>} Available providers.
          */
         getAvailableProviders() {
             return this._registry.getAvailableProviders();
         }
 
+        // ========================================================================
+        // Signal Handlers
+        // ========================================================================
+
         /**
-         * Wait for provider definitions to finish loading.
-         *
-         * @returns {Promise<void>} Resolves when provider definitions are available.
+         * Queues a provider reload after the pending load finishes.
+         * @private
          */
-        async ensureReady() {
-            await this._readyPromise;
+        _onProviderChanged() {
+            this._readyPromise = this._readyPromise.then(() => this._loadActiveProvider()).catch((e) => Logger.warn(`Failed to reload GIF provider: ${e.message}`));
+        }
+
+        // ========================================================================
+        // Internal Logic
+        // ========================================================================
+
+        /**
+         * Loads the provider specified in settings.
+         * @private
+         */
+        _loadActiveProvider() {
+            const providerId = this._settings.get_string(GifSettings.PROVIDER_KEY);
+
+            this._unloadActiveProvider();
+
+            if (providerId === 'none') return;
+
+            this._activeProvider = this._registry.createProvider(providerId);
+
+            if (!this._activeProvider) {
+                Logger.warn(`Provider '${providerId}' not found in registry.`);
+            }
+        }
+
+        /**
+         * Releases the active provider.
+         * @private
+         */
+        _unloadActiveProvider() {
+            if (this._activeProvider) {
+                this._activeProvider.destroy();
+                this._activeProvider = null;
+            }
         }
 
         // ========================================================================
@@ -188,18 +232,11 @@ export const GifManager = GObject.registerClass(
         // ========================================================================
 
         /**
-         * Clean up resources.
+         * Disconnects provider changes and releases the registry.
          */
         destroy() {
-            if (this._providerChangedSignalId) {
-                this._settings.disconnect(this._providerChangedSignalId);
-                this._providerChangedSignalId = 0;
-            }
-
-            if (this._activeProvider) {
-                this._activeProvider.destroy();
-                this._activeProvider = null;
-            }
+            this._disconnectSignals();
+            this._unloadActiveProvider();
 
             this._registry = null;
             this._settings = null;

@@ -7,11 +7,9 @@ import { Logger } from '../../../shared/utilities/utilityLogger.js';
 /**
  * GifFetchService
  *
- * A signal-driven data service that executes asynchronous calls to the GifManager.
- * Emits signals when data is loaded, errors occur, or loading state changes.
- * Acts as the central traffic controller for pagination and race conditions.
+ * Manages GIF requests and pagination for the active session.
  *
- * @fires results-loaded Emitted with results, append flag, query type, and query text.
+ * @fires results-loaded Emitted with results, the append flag, and the query text.
  * @fires error-occurred Emitted with the error message.
  * @fires loading-state-changed Emitted when a request starts or stops.
  */
@@ -34,62 +32,47 @@ export const GifFetchService = GObject.registerClass(
         constructor(gifManager) {
             super();
             this._gifManager = gifManager;
-            this._currentLoadingSession = null;
-            this._currentCancellable = null;
+            this._currentSession = null;
             this._isLoading = false;
-
-            // Pagination and Query State
-            this._currentNextPos = null;
-            this._currentQueryType = null; // 'trending' | 'search'
-            this._currentQueryText = null;
+            this._paginationQuery = null;
+            this._nextOffset = null;
         }
 
         // ========================================================================
-        // Request Management
+        // Public API
         // ========================================================================
 
         /**
-         * Cancels any active HTTP requests.
+         * Starts a session for a new search or category.
+         * @returns {Gio.Cancellable} The active session.
          */
-        cancelPendingRequests() {
-            if (this._currentCancellable) {
-                this._currentCancellable.cancel();
+        startSession() {
+            this.cancelSession();
+            this._currentSession = new Gio.Cancellable();
+            return this._currentSession;
+        }
+
+        /**
+         * Cancels the active session and clears its pagination state.
+         */
+        cancelSession() {
+            if (this._currentSession) {
+                this._currentSession.cancel();
+                this._currentSession = null;
             }
-            this._currentCancellable = new Gio.Cancellable();
-        }
 
-        /**
-         * Creates a new loading session to prevent race conditions.
-         * @returns {Symbol} The new session ID.
-         */
-        startNewSession() {
-            this.cancelPendingRequests();
             this._isLoading = false;
-            const sessionId = Symbol('loading-session');
-            this._currentLoadingSession = sessionId;
-            return sessionId;
+            this._paginationQuery = null;
+            this._nextOffset = null;
         }
 
         /**
-         * Returns the current active loading session ID.
-         * @returns {Symbol|null} The current session ID or null.
+         * Returns the session used for pagination.
+         * @returns {Gio.Cancellable|null} The active session or null.
          */
         getCurrentSession() {
-            return this._currentLoadingSession;
+            return this._currentSession;
         }
-
-        /**
-         * Validates if a given session is still the active session.
-         * @param {Symbol} sessionId The session ID to check.
-         * @returns {boolean} True if the session is valid.
-         */
-        isSessionValid(sessionId) {
-            return !sessionId || sessionId === this._currentLoadingSession;
-        }
-
-        // ========================================================================
-        // Public Fetch API
-        // ========================================================================
 
         /**
          * Fetches available categories from the provider.
@@ -106,84 +89,85 @@ export const GifFetchService = GObject.registerClass(
 
         /**
          * Fetches trending GIFs from the beginning.
-         * @param {Symbol|null} sessionId The session ID.
-         * @returns {Promise<void>}
+         * @param {Gio.Cancellable} session The active session.
+         * @returns {Promise<void>} Resolves when the request finishes.
          */
-        async fetchTrending(sessionId = null) {
-            this._currentQueryType = 'trending';
-            this._currentQueryText = null;
-            this._currentNextPos = null;
-            await this._performFetch(null, null, sessionId);
+        async fetchTrending(session) {
+            await this._performFetch(null, null, session);
         }
 
         /**
          * Fetches GIFs based on a new search query.
          * @param {string} query The search query.
-         * @param {Symbol|null} sessionId The session ID.
-         * @returns {Promise<void>}
+         * @param {Gio.Cancellable} session The active session.
+         * @returns {Promise<void>} Resolves when the request finishes.
          */
-        async fetchSearch(query, sessionId = null) {
-            this._currentQueryType = 'search';
-            this._currentQueryText = query;
-            this._currentNextPos = null;
-            await this._performFetch(query, null, sessionId);
+        async fetchSearch(query, session) {
+            await this._performFetch(query, null, session);
         }
 
         /**
-         * Fetches the next page of results for the current query type.
-         * @param {Symbol|null} sessionId The session ID.
-         * @returns {Promise<void>}
+         * Fetches the next page of trending or search results.
+         * @param {Gio.Cancellable|null} session The active session or null.
+         * @returns {Promise<void>} Resolves when the request finishes.
          */
-        async fetchMore(sessionId = null) {
-            if (this._isLoading || !this._currentNextPos) return;
+        async fetchMore(session) {
+            if (this._isLoading || !this._nextOffset) return;
 
-            if (this._currentQueryType === 'trending') {
-                await this._performFetch(null, this._currentNextPos, sessionId);
-            } else if (this._currentQueryType === 'search' && this._currentQueryText) {
-                await this._performFetch(this._currentQueryText, this._currentNextPos, sessionId);
-            }
+            await this._performFetch(this._paginationQuery, this._nextOffset, session);
         }
 
         // ========================================================================
-        // Internal Fetch Execution
+        // Internal Logic
         // ========================================================================
 
         /**
-         * Unified fetch execution for both trending and search.
-         * @param {string|null} query Search query, or null for trending.
-         * @param {string|null} nextPos Pagination offset.
-         * @param {Symbol|null} sessionId The session ID.
+         * Checks whether the request belongs to the active session.
+         * @param {Gio.Cancellable|null} session The request session.
+         * @returns {boolean} True if the session is active.
          * @private
          */
-        async _performFetch(query, nextPos, sessionId) {
-            if (!this.isSessionValid(sessionId)) return;
+        _isSessionValid(session) {
+            return session !== null && session === this._currentSession && !session.is_cancelled();
+        }
 
+        /**
+         * Fetches a page of trending or search results.
+         * @param {string|null} query Search query, or null for trending.
+         * @param {string|number|null} currentOffset Offset for the requested page.
+         * @param {Gio.Cancellable|null} session The active session or null.
+         * @returns {Promise<void>} Resolves when the request finishes.
+         * @private
+         */
+        async _performFetch(query, currentOffset, session) {
+            if (!this._isSessionValid(session)) return;
+
+            const isAppend = !!currentOffset;
             this._isLoading = true;
-            this.emit('loading-state-changed', true, !!nextPos);
+            this.emit('loading-state-changed', true, isAppend);
 
             try {
-                const apiCall = query ? this._gifManager.search(query, nextPos, this._currentCancellable) : this._gifManager.getTrending(nextPos, this._currentCancellable);
+                const request = query ? this._gifManager.search(query, currentOffset, session) : this._gifManager.getTrending(currentOffset, session);
+                const { results, nextOffset } = await request;
 
-                const { results, nextPos: newNextPos } = await apiCall;
+                if (!this._isSessionValid(session)) return;
 
-                if (!this.isSessionValid(sessionId)) return;
-
-                this._currentNextPos = newNextPos;
+                this._paginationQuery = query;
+                this._nextOffset = nextOffset;
                 this.emit('results-loaded', {
                     results,
-                    isAppend: !!nextPos,
-                    queryType: this._currentQueryType,
-                    queryText: query || null,
+                    isAppend,
+                    queryText: query,
                 });
             } catch (e) {
                 if (e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) return;
-                if (this.isSessionValid(sessionId)) {
+                if (this._isSessionValid(session)) {
                     this.emit('error-occurred', e.message);
                 }
             } finally {
-                if (this.isSessionValid(sessionId)) {
+                if (this._isSessionValid(session)) {
                     this._isLoading = false;
-                    this.emit('loading-state-changed', false, !!nextPos);
+                    this.emit('loading-state-changed', false, isAppend);
                 }
             }
         }
@@ -193,10 +177,11 @@ export const GifFetchService = GObject.registerClass(
         // ========================================================================
 
         /**
-         * Clean up resources.
+         * Cancels the active session and releases the manager.
          */
         destroy() {
-            this.cancelPendingRequests();
+            this.cancelSession();
+            this._gifManager = null;
         }
     },
 );

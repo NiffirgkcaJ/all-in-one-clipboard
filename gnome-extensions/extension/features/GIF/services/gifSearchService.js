@@ -7,10 +7,16 @@ import { GifUI } from '../constants/gifConstants.js';
 /**
  * GifSearchService
  *
- * A self-contained service that manages the search lifecycle.
- * It connects directly to the Search Bar UI and the Fetch Service, and handles the rendering of search results.
+ * Manages search input and displays results for the active GIF query.
+ *
+ * @fires search-cleared Emitted when the selected category should be restored.
  */
 export const GifSearchService = GObject.registerClass(
+    {
+        Signals: {
+            'search-cleared': {},
+        },
+    },
     class GifSearchService extends GObject.Object {
         // ========================================================================
         // Initialization
@@ -28,20 +34,37 @@ export const GifSearchService = GObject.registerClass(
             this._fetchService = fetchService;
             this._contentView = contentView;
 
-            this._currentSearchQuery = null;
-            this._isClearingForCategoryChange = false;
+            this._searchQuery = null;
             this._suppressSearchInput = false;
 
-            this._searchDebouncer = new Debouncer((query) => {
-                const sessionId = this._fetchService.startNewSession();
-                this._fetchService.fetchSearch(query, sessionId);
-            }, GifUI.SEARCH_DEBOUNCE_TIME_MS);
-
-            this._setupConnections();
+            this._searchDebouncer = new Debouncer((query) => this._performSearch(query), GifUI.SEARCH_DEBOUNCE_TIME_MS);
+            this._connectSignals();
         }
 
         // ========================================================================
-        // External API
+        // Connections
+        // ========================================================================
+
+        /**
+         * Connects search input and result signals.
+         * @private
+         */
+        _connectSignals() {
+            this._searchComponent.connectObject('search-changed', (emitter, searchText) => this._onSearchInputChanged(searchText), this);
+            this._fetchService.connectObject('results-loaded', (emitter, data) => this._onResultsLoaded(data), this);
+        }
+
+        /**
+         * Disconnects search input and result signals.
+         * @private
+         */
+        _disconnectSignals() {
+            this._searchComponent.disconnectObject(this);
+            this._fetchService.disconnectObject(this);
+        }
+
+        // ========================================================================
+        // Public API
         // ========================================================================
 
         /**
@@ -50,17 +73,12 @@ export const GifSearchService = GObject.registerClass(
          * @returns {Promise<boolean>} True if successful.
          */
         async applyExternalSearch(query) {
-            const searchWidget = this._searchComponent.getWidget();
-            if (!searchWidget?.visible) return false;
-
             const normalizedQuery = typeof query === 'string' ? query.trim() : '';
-            this._searchDebouncer.cancel();
-            this._suppressSearchInput = true;
-            this._searchComponent.setSearchText(normalizedQuery, { focus: false });
-            this._suppressSearchInput = false;
+            if (!normalizedQuery) return this.clearExternalSearch();
+            if (!this._searchComponent.getWidget().visible) return false;
 
-            await this.performExternalSearch(normalizedQuery);
-
+            this._setSearchQuery(normalizedQuery);
+            await this._performSearch(normalizedQuery);
             return true;
         }
 
@@ -69,8 +87,7 @@ export const GifSearchService = GObject.registerClass(
          * @returns {boolean} True if search was cleared.
          */
         clearExternalSearch() {
-            const searchWidget = this._searchComponent.getWidget();
-            if (!searchWidget?.visible) return false;
+            if (!this._searchComponent.getWidget().visible) return false;
 
             this.clearSearch();
             return true;
@@ -81,34 +98,34 @@ export const GifSearchService = GObject.registerClass(
          */
         onMenuClosed() {
             if (this.isActive()) {
-                this._searchComponent.clearSearch();
+                this.clearSearch({ restoreCategory: false });
             }
         }
 
-        // ========================================================================
-        // Connections
-        // ========================================================================
+        /**
+         * Clears pending input and cancels the active search.
+         * @param {object} [options] Search clearing options.
+         * @param {boolean} [options.restoreCategory=true] Restore the selected category unless switching categories or closing the menu.
+         */
+        clearSearch({ restoreCategory = true } = {}) {
+            const wasActive = this.isActive();
+            this._setSearchQuery('');
+            if (!wasActive) return;
+
+            this._fetchService.cancelSession();
+            if (restoreCategory) this.emit('search-cleared');
+        }
 
         /**
-         * Connect to UI and Data signals.
-         * @private
+         * Checks if search is currently active.
+         * @returns {boolean} True if search is active.
          */
-        _setupConnections() {
-            // User Input
-            this._searchComponent.connect('search-changed', (emitter, searchText) => {
-                this._onSearchInputChanged(searchText);
-            });
-
-            // Search Results
-            this._fetchService.connect('results-loaded', (emitter, data) => {
-                if (this.isActive() && data.queryText === this.getQuery()) {
-                    this._onSearchResultsLoaded(data);
-                }
-            });
+        isActive() {
+            return !!this._searchQuery;
         }
 
         // ========================================================================
-        // Input Handlers
+        // Signal Handlers
         // ========================================================================
 
         /**
@@ -117,26 +134,26 @@ export const GifSearchService = GObject.registerClass(
          * @private
          */
         _onSearchInputChanged(searchText) {
-            if (this._isClearingForCategoryChange || this._suppressSearchInput) {
-                return;
-            }
+            if (this._suppressSearchInput) return;
 
             const query = searchText.trim();
 
-            if (query.length >= 1) {
-                this._currentSearchQuery = query;
+            if (query) {
+                this._searchQuery = query;
                 this._searchDebouncer.trigger(query);
-            } else if (query.length === 0) {
+            } else {
                 this.clearSearch();
             }
         }
 
         /**
-         * Handles data results specifically for searches.
+         * Displays results for the active search.
          * @param {object} data The search result data.
          * @private
          */
-        _onSearchResultsLoaded({ results, isAppend, queryText }) {
+        _onResultsLoaded({ results, isAppend, queryText }) {
+            if (!this.isActive() || queryText !== this._searchQuery) return;
+
             if (results.length > 0) {
                 this._contentView.renderGrid(results, !isAppend);
             } else if (!isAppend) {
@@ -145,64 +162,32 @@ export const GifSearchService = GObject.registerClass(
         }
 
         // ========================================================================
-        // Search State
+        // Internal Logic
         // ========================================================================
 
         /**
-         * Triggers a search bypass for external queries.
-         * @param {string} query The search query.
+         * Updates the field without scheduling a second search.
+         * Stores the active query or null when the field is empty.
+         * @param {string} query The query to display.
+         * @private
          */
-        async performExternalSearch(query) {
-            const normalizedQuery = typeof query === 'string' ? query.trim() : '';
+        _setSearchQuery(query) {
             this._searchDebouncer.cancel();
-
-            if (normalizedQuery.length >= 1) {
-                this._currentSearchQuery = normalizedQuery;
-                const sessionId = this._fetchService.startNewSession();
-                await this._fetchService.fetchSearch(normalizedQuery, sessionId);
-                return;
-            }
-
-            this.clearSearch();
-        }
-
-        /**
-         * Clears the search state and updates the UI.
-         */
-        clearSearch() {
-            this._currentSearchQuery = null;
-            this._searchDebouncer.cancel();
-
-            // Bypass our own input handler while clearing the UI.
+            this._searchQuery = query || null;
             this._suppressSearchInput = true;
-            if (this._searchComponent.getSearchText() !== '') {
-                this._searchComponent.setSearchText('', { focus: false });
-            }
+            this._searchComponent.setSearchText(query);
             this._suppressSearchInput = false;
         }
 
         /**
-         * Checks if search is currently active.
-         * @returns {boolean} True if search is active.
+         * Starts a fetch session for a typed or external query.
+         * @param {string} query The search query.
+         * @returns {Promise<void>} Resolves when the request finishes.
+         * @private
          */
-        isActive() {
-            return !!this._currentSearchQuery;
-        }
-
-        /**
-         * Gets the active search query string.
-         * @returns {string|null} The active query or null.
-         */
-        getQuery() {
-            return this._currentSearchQuery;
-        }
-
-        /**
-         * Sets the clearing-for-category flag to suppress search input during category switches.
-         * @param {boolean} isClearing Whether a category change is in progress.
-         */
-        setClearingForCategory(isClearing) {
-            this._isClearingForCategoryChange = !!isClearing;
+        _performSearch(query) {
+            const session = this._fetchService.startSession();
+            return this._fetchService.fetchSearch(query, session);
         }
 
         // ========================================================================
@@ -210,13 +195,16 @@ export const GifSearchService = GObject.registerClass(
         // ========================================================================
 
         /**
-         * Clean up resources.
+         * Cancels pending input and disconnects search signals.
          */
         destroy() {
-            if (this._searchDebouncer) {
-                this._searchDebouncer.destroy();
-                this._searchDebouncer = null;
-            }
+            this._searchDebouncer.destroy();
+            this._disconnectSignals();
+
+            this._searchDebouncer = null;
+            this._searchComponent = null;
+            this._fetchService = null;
+            this._contentView = null;
         }
     },
 );
