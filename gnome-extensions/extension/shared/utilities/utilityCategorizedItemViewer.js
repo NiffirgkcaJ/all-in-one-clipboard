@@ -180,8 +180,8 @@ export const CategorizedItemViewer = GObject.registerClass(
             if (this._recentItemsManager._isLoaded) {
                 setupRender();
             } else {
-                const initialLoadSignalId = this._recentItemsManager.connect('recents-changed', () => {
-                    this._recentItemsManager.disconnect(initialLoadSignalId);
+                this._recentsChangedSignalId = this._recentItemsManager.connect('recents-changed', () => {
+                    this._recentItemsManager.disconnect(this._recentsChangedSignalId);
                     setupRender();
                 });
             }
@@ -731,6 +731,8 @@ export const CategorizedItemViewer = GObject.registerClass(
                 });
 
                 const contents = await IOResource.read(this._config.jsonPath);
+                if (!this._contentArea) return;
+
                 Logger.assert(contents, 'Failed to load resource contents', 'CategorizedItemViewer');
 
                 await new Promise((resolve) => {
@@ -777,6 +779,8 @@ export const CategorizedItemViewer = GObject.registerClass(
                     this.applyExternalSearch(pendingQuery, { focus: false });
                 }
             } catch (e) {
+                if (!this._contentArea) return;
+
                 Logger.error(`Critical error loading or parsing data in CategorizedItemViewer: ${e.message}`);
                 this._isContentLoaded = false;
                 this._renderErrorState(_('Error loading data. Check logs.'));
@@ -1265,6 +1269,8 @@ export const CategorizedItemViewer = GObject.registerClass(
                 this._categoryTabScrollView.destroy();
                 this._categoryTabScrollView = null;
             }
+            this._categoryTabBar = null;
+            this._contentArea = null;
         }
 
         /**

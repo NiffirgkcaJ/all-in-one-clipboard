@@ -64,19 +64,19 @@ export class GifRuntimeService {
         });
 
         // Results from Trending and Category Fetches
-        this._fetchService.connect('results-loaded', (emitter, data) => {
-            if (!this._searchService.isActive()) {
-                this._onDataLoaded(data);
-            }
-        });
-
-        this._fetchService.connect('loading-state-changed', (emitter, isLoading, isAppending) => {
-            this._onLoadingStateChange(isLoading, isAppending);
-        });
-
-        this._fetchService.connect('error-occurred', (emitter, errorMsg) => {
-            this._contentView.showErrorState(errorMsg);
-        });
+        this._fetchService.connectObject(
+            'results-loaded',
+            (emitter, data) => {
+                if (!this._searchService.isActive()) {
+                    this._onDataLoaded(data);
+                }
+            },
+            'loading-state-changed',
+            (emitter, isLoading, isAppending) => this._onLoadingStateChange(isLoading, isAppending),
+            'error-occurred',
+            (emitter, errorMsg) => this._contentView.showErrorState(errorMsg),
+            this._contentView,
+        );
 
         // Item Selection
         this._contentView.connect('item-activated', (emitter, itemData) => {
@@ -104,6 +104,8 @@ export class GifRuntimeService {
         try {
             await this._loadInitialDataInternal();
         } catch (e) {
+            if (!this._contentView) return;
+
             this._contentView.showErrorState(e.message);
         }
     }
@@ -116,7 +118,7 @@ export class GifRuntimeService {
         this._providerChangedSignalId = this._settings.connect(`changed::${GifSettings.PROVIDER_KEY}`, () => {
             if (this._contentView.mapped) {
                 this._provider = this._settings.get_string(GifSettings.PROVIDER_KEY);
-                this._loadInitialDataInternal().catch((e) => this._contentView.showErrorState(e.message));
+                this.loadInitialData();
             }
         });
     }
@@ -252,6 +254,7 @@ export class GifRuntimeService {
      */
     async _loadInitialDataInternal() {
         await this._gifManager.ensureReady();
+        if (!this._headerView) return;
 
         this._updateProviderBranding();
         this._headerView.clearCategories();
@@ -280,10 +283,10 @@ export class GifRuntimeService {
         }
 
         const categories = await this._fetchService.fetchCategories();
-        if (categories) {
-            for (const category of categories) {
-                this._headerView.addCategoryButton(category);
-            }
+        if (!this._headerView || !categories) return;
+
+        for (const category of categories) {
+            this._headerView.addCategoryButton(category);
         }
     }
 
@@ -330,7 +333,7 @@ export class GifRuntimeService {
 
         if (this._provider !== currentProvider) {
             this._provider = currentProvider;
-            this._loadInitialDataInternal().catch((e) => this._contentView.showErrorState(e.message));
+            this.loadInitialData();
         } else {
             const activeCat = this._headerView.getActiveCategory();
             if (activeCat && !this._searchService.isActive()) {
@@ -365,5 +368,9 @@ export class GifRuntimeService {
             this._settings.disconnect(this._providerChangedSignalId);
             this._providerChangedSignalId = 0;
         }
+
+        this._fetchService.disconnectObject(this._contentView);
+        this._headerView = null;
+        this._contentView = null;
     }
 }
