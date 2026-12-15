@@ -9,11 +9,12 @@ import { getRangeFromSchema } from './preferenceUtilities.js';
 /**
  * Adds the "General" preferences group to the page.
  *
- * @param {Object} params
+ * @param {Object} params Configuration parameters.
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {Gio.Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
-export function addPreferenceGeneral({ page, settings }) {
+export function addPreferenceGeneral({ page, settings, window }) {
     const group = new Adw.PreferencesGroup({
         title: _('General'),
         description: _('General settings for the extension.'),
@@ -115,11 +116,7 @@ export function addPreferenceGeneral({ page, settings }) {
 
     updatePositionFromSettings();
 
-    page.connect('unmap', () => {
-        if (settings && settingsSignalId > 0) {
-            settings.disconnect(settingsSignalId);
-        }
-    });
+    window.connect('unrealize', () => settings.disconnect(settingsSignalId));
 
     hideIconRow.bind_property('active', positionRow, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
 }

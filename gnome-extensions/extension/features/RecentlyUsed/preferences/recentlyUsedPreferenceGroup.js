@@ -28,18 +28,14 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     const signalIds = [];
     const debouncers = [];
-    page.connect('unmap', () => {
+    window.connect('unrealize', () => {
         debouncers.forEach((debouncer) => {
             debouncer.flush();
             debouncer.destroy();
         });
         debouncers.length = 0;
 
-        signalIds.forEach((id) => {
-            if (settings && id > 0) {
-                settings.disconnect(id);
-            }
-        });
+        signalIds.forEach((id) => settings.disconnect(id));
         signalIds.length = 0;
     });
 
@@ -315,11 +311,11 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     // Advanced Overrides
     addRecentlyUsedAdvancedOverridesPrefs({
-        preferencesPage: page,
         settings,
         window,
         group,
         signalIds,
+        debouncers,
         sectionDescriptors: getRecentlyUsedOrder(_),
         getRangeFromSchema: (key) => getRangeFromSchema(settings, key),
     });

@@ -14,28 +14,18 @@ import { RecentlyUsedPolicySettingKeys, RecentlyUsedPolicySettings, RecentlyUsed
  *
  * Navigation starts from the Main Page, continues to Advanced Section Overrides, then opens Definition Detail.
  *
- * @param {Adw.PreferencesPage} [options.preferencesPage] Parent preferences page.
+ * @param {Object} options Configuration parameters.
  * @param {Gio.Settings} options.settings Extension settings instance.
  * @param {Adw.PreferencesWindow} options.window Preferences window instance.
  * @param {Adw.PreferencesGroup} options.group Parent group where the row is added.
  * @param {Array<number>} options.signalIds Collector array for settings signal IDs.
+ * @param {Array<Debouncer>} options.debouncers Debouncers flushed and destroyed by the parent group.
  * @param {Array<object>} [options.sectionDescriptors] Section descriptors list.
  * @param {Function} options.getRangeFromSchema Function returning schema range by key.
  */
-export function addRecentlyUsedAdvancedOverridesPrefs({ preferencesPage = null, settings, window, group, signalIds = [], sectionDescriptors = [], getRangeFromSchema }) {
+export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group, signalIds, debouncers, sectionDescriptors = [], getRangeFromSchema }) {
     if (!settings || !group || !getRangeFromSchema) {
         return;
-    }
-
-    const debouncers = [];
-    if (preferencesPage) {
-        preferencesPage.connect('unmap', () => {
-            debouncers.forEach((debouncer) => {
-                debouncer.flush();
-                debouncer.destroy();
-            });
-            debouncers.length = 0;
-        });
     }
 
     const advancedOverridesKey = RecentlyUsedPolicySettings.ADVANCED_SECTION_OVERRIDES;

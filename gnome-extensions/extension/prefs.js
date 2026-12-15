@@ -76,8 +76,8 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
         });
         window.add(generalPage);
 
-        addPreferenceGeneral({ page: generalPage, settings });
-        addPreferenceTabManagement({ page: generalPage, settings });
+        addPreferenceGeneral({ page: generalPage, settings, window });
+        addPreferenceTabManagement({ page: generalPage, settings, window });
         addPreferenceKeyboardShortcuts({ page: generalPage, settings });
         addPreferenceGridLayout({ page: generalPage, settings });
 

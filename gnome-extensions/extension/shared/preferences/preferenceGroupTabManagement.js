@@ -6,11 +6,12 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
 /**
  * Adds the "Tab Management" preferences group to the page.
  *
- * @param {Object} params
+ * @param {Object} params Configuration parameters.
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {Gio.Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
-export function addPreferenceTabManagement({ page, settings }) {
+export function addPreferenceTabManagement({ page, settings, window }) {
     const group = new Adw.PreferencesGroup({
         title: _('Tab Management'),
         description: _('Customize the visibility, order, and default tab.'),
@@ -18,10 +19,8 @@ export function addPreferenceTabManagement({ page, settings }) {
     page.add(group);
 
     const signalIds = [];
-    page.connect('unmap', () => {
-        signalIds.forEach((id) => {
-            if (settings) settings.disconnect(id);
-        });
+    window.connect('unrealize', () => {
+        signalIds.forEach((id) => settings.disconnect(id));
         signalIds.length = 0;
     });
 

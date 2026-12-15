@@ -203,9 +203,7 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
         getGifCacheManager(uuid, settings).runCleanupImmediately();
     });
 
-    page.connect('unmap', () => {
-        if (settings && settingsSignalId > 0) settings.disconnect(settingsSignalId);
-    });
+    window.connect('unrealize', () => settings.disconnect(settingsSignalId));
 
     updateUIFromSettings();
 }
