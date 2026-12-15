@@ -1,16 +1,18 @@
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
-import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+import { createStringComboRow } from './preferenceUtilities.js';
 
 /**
  * Adds the "Multi-Selection" preferences group to the page.
  *
- * @param {Object} params
+ * @param {Object} params Configuration parameters.
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {Gio.Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
-export function addPreferenceMultiSelection({ page, settings }) {
+export function addPreferenceMultiSelection({ page, settings, window }) {
     const schema = settings.settings_schema;
     const tabOrder = settings.get_default_value('tab-order').get_strv();
     const features = [];
@@ -36,12 +38,9 @@ export function addPreferenceMultiSelection({ page, settings }) {
     page.add(group);
 
     const activationModes = [
-        { id: 'manual', label: _('Manual') },
-        { id: 'automatic', label: _('Automatic') },
+        { id: 'manual', label: _('Manual'), subtitle: _('Multi-selection is activated manually.') },
+        { id: 'automatic', label: _('Automatic'), subtitle: _('Multi-selection is activated automatically.') },
     ];
-    const activationModeModel = new Gtk.StringList({
-        strings: activationModes.map((mode) => mode.label),
-    });
 
     features.forEach((feature) => {
         // Enable Multi-Selection
@@ -53,41 +52,28 @@ export function addPreferenceMultiSelection({ page, settings }) {
         settings.bind(feature.enabledKey, expander, 'enable-expansion', Gio.SettingsBindFlags.DEFAULT);
 
         // Activation Mode
-        const activationModeRow = new Adw.ComboRow({
+        const activationModeRow = createStringComboRow({
+            settings,
+            window,
+            key: feature.modeKey,
             title: _('Activation Mode'),
-            model: activationModeModel,
+            options: activationModes,
         });
         expander.add_row(activationModeRow);
         settings.bind_writable(feature.modeKey, activationModeRow, 'sensitive', false);
 
-        const updateActivationMode = () => {
-            const currentMode = settings.get_string(feature.modeKey);
-            const selectedIndex = activationModes.findIndex((mode) => mode.id === currentMode);
-            if (selectedIndex !== -1 && activationModeRow.selected !== selectedIndex) {
-                activationModeRow.selected = selectedIndex;
-            }
-
+        const updateSubtitle = () => {
             if (!expander.enable_expansion) {
                 expander.subtitle = _('Each selected item is copied or pasted immediately.');
-            } else if (currentMode === 'automatic') {
-                expander.subtitle = _('Multi-selection is activated automatically.');
-            } else if (currentMode === 'manual') {
-                expander.subtitle = _('Multi-selection is activated manually.');
-            } else {
-                expander.subtitle = _('Unknown activation mode.');
+                return;
             }
+
+            const mode = activationModes[activationModeRow.selected];
+            expander.subtitle = mode ? mode.subtitle : _('Unknown activation mode.');
         };
 
-        activationModeRow.connect('notify::selected', () => {
-            const selectedMode = activationModes[activationModeRow.selected];
-            if (selectedMode && settings.get_string(feature.modeKey) !== selectedMode.id) {
-                settings.set_string(feature.modeKey, selectedMode.id);
-            }
-        });
-
-        updateActivationMode();
-        expander.connect('notify::enable-expansion', updateActivationMode);
-        const settingsSignalId = settings.connect(`changed::${feature.modeKey}`, updateActivationMode);
-        page.connect('destroy', () => settings.disconnect(settingsSignalId));
+        activationModeRow.connect('notify::selected', updateSubtitle);
+        expander.connect('notify::enable-expansion', updateSubtitle);
+        updateSubtitle();
     });
 }

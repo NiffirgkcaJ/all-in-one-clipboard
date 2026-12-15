@@ -89,7 +89,7 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
         window.add(featuresPage);
 
         addPreferenceAutoPaste({ page: featuresPage, settings });
-        addPreferenceMultiSelection({ page: featuresPage, settings });
+        addPreferenceMultiSelection({ page: featuresPage, settings, window });
         addPreferenceRecentItems({ page: featuresPage, settings });
         addPreferenceRecentlyUsedSettings({ page: featuresPage, settings, window });
         addPreferenceEmojiSettings({ page: featuresPage, settings });

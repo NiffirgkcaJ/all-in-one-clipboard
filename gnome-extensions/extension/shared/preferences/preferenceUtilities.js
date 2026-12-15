@@ -75,16 +75,19 @@ export function presentSubpage(sourceWidget, subpage, window = null) {
  * @param {Adw.PreferencesWindow} params.window The preferences window that owns the row.
  * @param {string} params.key The settings key.
  * @param {string} params.title The row title.
- * @param {string} params.subtitle The row subtitle.
+ * @param {string} [params.subtitle] The row subtitle.
  * @param {Array<{id: string, label: string}>} params.options Setting values and their translated labels.
  * @returns {Adw.ComboRow} The bound combo row.
  */
 export function createStringComboRow({ settings, window, key, title, subtitle, options }) {
     const row = new Adw.ComboRow({
         title,
-        subtitle,
         model: new Gtk.StringList({ strings: options.map((option) => option.label) }),
     });
+
+    if (subtitle) {
+        row.subtitle = subtitle;
+    }
 
     const syncFromSettings = () => {
         const value = settings.get_string(key);
