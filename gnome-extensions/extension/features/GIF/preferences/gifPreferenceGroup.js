@@ -3,8 +3,8 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 import { Logger } from '../../../shared/utilities/utilityLogger.js';
+import { createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { getGifCacheManager } from '../logic/gifCacheManager.js';
 import { GifProviderRegistry } from '../logic/gifProviderRegistry.js';
@@ -15,10 +15,11 @@ import { GifProviderRegistry } from '../logic/gifProviderRegistry.js';
  * @param {Object} params
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {Gio.Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  * @param {string} params.path The extension path.
  * @param {Gio.File} params.dir The extension directory file object.
  */
-export function addPreferenceGifSettings({ page, settings, path, dir }) {
+export function addPreferenceGifSettings({ page, settings, window, path, dir }) {
     const group = new Adw.PreferencesGroup({
         title: _('GIF Settings'),
         description: _('To search for GIFs, you must select a provider and provide your own API key.'),
@@ -114,14 +115,18 @@ export function addPreferenceGifSettings({ page, settings, path, dir }) {
     loadProviderRows().catch((e) => Logger.warn(`Failed to load GIF providers in preferences: ${e.message}`));
 
     // Paste Behavior
-    const pasteBehaviorRow = new Adw.ComboRow({
+    const pasteBehaviorRow = createStringComboRow({
+        settings,
+        window,
+        key: 'gif-paste-behavior',
         title: _('Paste Behavior'),
         subtitle: _('Choose how GIFs are pasted.'),
-        model: new Gtk.StringList({ strings: [_('Paste Link'), _('Paste Image')] }),
+        options: [
+            { id: 'link', label: _('Paste Link') },
+            { id: 'image', label: _('Paste Image') },
+        ],
     });
     group.add(pasteBehaviorRow);
-
-    settings.bind('gif-paste-behavior', pasteBehaviorRow, 'selected', Gio.SettingsBindFlags.DEFAULT);
 
     // GIF Preview Cache Limit
     const cacheLimitExpander = new Adw.ExpanderRow({

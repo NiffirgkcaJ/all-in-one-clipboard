@@ -470,10 +470,14 @@
             <summary>Custom API Key</summary>
             <description>User-provided API key for the selected GIF provider.</description>
         </key>
-        <key name="gif-paste-behavior" type="i">
-            <default>0</default>
+        <key name="gif-paste-behavior" type="s">
+            <default>'link'</default>
+            <choices>
+                <choice value='link'/>
+                <choice value='image'/>
+            </choices>
             <summary>GIF Paste Behavior</summary>
-            <description>Choose whether to paste GIF links (0) or the GIF image itself (1).</description>
+            <description>Choose whether to paste a GIF as a link or an image.</description>
         </key>
         <key name="gif-cache-limit-mb" type="i">
             <default>250</default>

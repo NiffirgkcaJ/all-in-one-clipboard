@@ -67,7 +67,7 @@ export class GifSelectionService {
     async handleSelection(gifObject) {
         if (!gifObject || !gifObject.full_url) return;
 
-        const isImageMode = this._settings.get_int('gif-paste-behavior') === 1;
+        const isImageMode = this._settings.get_string('gif-paste-behavior') === 'image';
         const pasteShortcut = isImageMode ? 'ctrl-v' : 'shift-insert';
 
         await GlobalActionService.executeCopyAction({

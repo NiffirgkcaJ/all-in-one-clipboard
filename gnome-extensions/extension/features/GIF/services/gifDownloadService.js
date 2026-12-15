@@ -84,10 +84,10 @@ export class GifDownloadService {
     async copyToClipboard(gifObject, settings, clipboardManager) {
         if (!gifObject?.full_url) return false;
 
-        const pasteBehavior = settings.get_int('gif-paste-behavior'); // 0=Link, 1=Image
+        const isImageMode = settings.get_string('gif-paste-behavior') === 'image';
         let success = false;
 
-        if (pasteBehavior === 1 && clipboardManager) {
+        if (isImageMode && clipboardManager) {
             try {
                 const existingItem = clipboardManager.getItemBySourceUrl(gifObject.full_url);
 

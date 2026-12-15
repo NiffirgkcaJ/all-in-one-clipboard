@@ -93,7 +93,7 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
         addPreferenceRecentItems({ page: featuresPage, settings });
         addPreferenceRecentlyUsedSettings({ page: featuresPage, settings, window });
         addPreferenceEmojiSettings({ page: featuresPage, settings });
-        addPreferenceGifSettings({ page: featuresPage, settings, path: this.path, dir: this.dir });
+        addPreferenceGifSettings({ page: featuresPage, settings, window, path: this.path, dir: this.dir });
         addPreferenceClipboardSettings({ page: featuresPage, settings, window });
 
         // Advanced Page

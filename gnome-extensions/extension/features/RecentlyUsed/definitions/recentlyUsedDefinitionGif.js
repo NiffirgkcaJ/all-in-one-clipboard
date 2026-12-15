@@ -239,7 +239,7 @@ function createRecentlyUsedDefinitionGifInstance() {
      * @returns {Promise<boolean>} True when copy succeeds.
      */
     definition.onClick = async ({ itemData, extension, settings }) => {
-        const isImageMode = settings.get_int('gif-paste-behavior') === 1;
+        const isImageMode = settings.get_string('gif-paste-behavior') === 'image';
         const pasteShortcut = isImageMode ? 'ctrl-v' : 'shift-insert';
 
         return await GlobalActionService.executeCopyAction({
