@@ -295,9 +295,9 @@ export const ServiceIOImage = {
                 });
 
                 await new Promise((resolve, reject) => {
-                    pixbuf.save_to_streamv_async(outputStream, 'png', [], [], cancellable, (source, res) => {
+                    pixbuf.save_to_streamv_async(outputStream, 'png', [], [], cancellable, (pixbufSource, pixbufResult) => {
                         try {
-                            source.save_to_stream_finish(res);
+                            GdkPixbuf.Pixbuf.save_to_stream_finish(pixbufResult);
                             resolve();
                         } catch (e) {
                             reject(e);
