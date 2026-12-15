@@ -5,7 +5,7 @@ import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { Debouncer } from '../../../shared/utilities/utilityDebouncer.js';
-import { getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
+import { createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { getRecentlyUsedOrder } from '../definitions/recentlyUsedOrder.js';
 import { RecentlyUsedPolicyTuning } from '../constants/recentlyUsedPolicyConstants.js';
@@ -50,43 +50,6 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
         }
 
         container.add(row);
-    };
-
-    const bindComboRowToStringSetting = ({ row, key, options }) => {
-        const syncFromSettings = () => {
-            const currentValue = settings.get_string(key);
-            const nextIndex = options.findIndex((option) => option.id === currentValue);
-            const safeIndex = nextIndex > -1 ? nextIndex : 0;
-            if (row.get_selected() !== safeIndex) {
-                row.set_selected(safeIndex);
-            }
-        };
-
-        row.connect('notify::selected', () => {
-            const index = row.get_selected();
-            if (index < 0 || index >= options.length) {
-                return;
-            }
-
-            const nextValue = options[index].id;
-            if (settings.get_string(key) !== nextValue) {
-                settings.set_string(key, nextValue);
-            }
-        });
-
-        signalIds.push(settings.connect(`changed::${key}`, syncFromSettings));
-        syncFromSettings();
-    };
-
-    const createStringComboRow = ({ title, subtitle, key, options }) => {
-        const row = new Adw.ComboRow({
-            title,
-            subtitle,
-            model: new Gtk.StringList({ strings: options.map((option) => option.label) }),
-        });
-
-        bindComboRowToStringSetting({ row, key, options });
-        return row;
     };
 
     const createSpinRow = ({ key, title, subtitle }) => {
@@ -161,6 +124,8 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     // Global Limit Policy
     const globalLimitPolicyRow = createStringComboRow({
+        settings,
+        window,
         key: 'recently-used-default-limit-mode',
         title: _('Global Limit Policy'),
         subtitle: _('Used when custom limit policy by context is disabled.'),
@@ -182,6 +147,8 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     limitPolicyExpander.bind_property('enable-expansion', globalLimitPolicyRow, 'sensitive', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN);
 
     const browsePolicyRow = createStringComboRow({
+        settings,
+        window,
         key: 'recently-used-history-limit-mode',
         title: _('Browse Policy'),
         subtitle: _('Policy applied while browsing (non-search).'),
@@ -193,6 +160,8 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     addRowToContainer(limitPolicyExpander, browsePolicyRow);
 
     const searchPolicyRow = createStringComboRow({
+        settings,
+        window,
         key: 'recently-used-search-limit-mode',
         title: _('Search Policy'),
         subtitle: _('Policy applied only when search is enabled.'),
@@ -206,6 +175,8 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     // Global Display Mode
     const globalDisplayModeRow = createStringComboRow({
+        settings,
+        window,
         key: 'recently-used-default-display-mode',
         title: _('Global Display Mode'),
         subtitle: _('Used when custom display mode by view is disabled.'),
@@ -229,6 +200,8 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     addRowToContainer(
         displayByViewExpander,
         createStringComboRow({
+            settings,
+            window,
             key: 'recently-used-list-display-mode',
             title: _('List Display Mode'),
             subtitle: _('Display mode for list view.'),
@@ -241,6 +214,8 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     addRowToContainer(
         displayByViewExpander,
         createStringComboRow({
+            settings,
+            window,
             key: 'recently-used-grid-display-mode',
             title: _('Grid Display Mode'),
             subtitle: _('Display mode for grid view.'),
