@@ -677,8 +677,8 @@
         <key name="clipboard-html-default-format" type="s">
             <default>'rich'</default>
             <choices>
-                <choice value='plain'/>
                 <choice value='rich'/>
+                <choice value='plain'/>
             </choices>
             <summary>HTML Default Format</summary>
             <description>Default format for HTML items.</description>
