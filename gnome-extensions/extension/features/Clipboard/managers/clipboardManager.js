@@ -56,7 +56,6 @@ export const ClipboardManager = GObject.registerClass(
             this._exclusionUtils.initialize(settings);
 
             this._isPaused = false;
-            this._settingsSignalIds = [];
 
             this._captureGuard = new ClipboardCaptureGuardService();
             this._itemStore = new ClipboardItemStore();
@@ -83,31 +82,26 @@ export const ClipboardManager = GObject.registerClass(
                 this._settings,
             );
 
-            this._setupSettingsMonitoring();
+            this._connectSignals();
         }
 
         /**
-         * Set up listeners for settings changes.
+         * Load clipboard data and remove orphaned files before capture and repair can create new files.
          *
-         * @private
-         */
-        _setupSettingsMonitoring() {
-            const maxHistorySignalId = this._settings.connect(`changed::${CLIPBOARD_HISTORY_MAX_ITEMS_KEY}`, () => {
-                this._historyService.pruneHistory();
-            });
-            this._settingsSignalIds.push(maxHistorySignalId);
-        }
-
-        /**
-         * Load clipboard data from disk and start monitoring.
-         *
-         * @returns {Promise<boolean>} True if data loaded successfully.
+         * @returns {Promise<void>} Resolves when startup finishes or the manager is destroyed.
          */
         async loadAndPrepare() {
             await this._clipboardRegistry.initialize();
+            if (!this._settings) return;
 
-            const data = await this._storage.loadData();
-            this._itemStore.load(data.history, data.pinned);
+            const { history, pinned } = await this._storage.loadAll();
+            if (!this._settings) return;
+
+            this._itemStore.load(history, pinned);
+            if (history && pinned) {
+                await this._storage.runGarbageCollection(history, pinned);
+                if (!this._settings) return;
+            }
 
             this.emit('history-changed');
             this.emit('pinned-changed');
@@ -117,7 +111,7 @@ export const ClipboardManager = GObject.registerClass(
             this._storage
                 .verifyAndHealData(this._itemStore.getHistoryItems(), this._itemStore.getPinnedItems(), this._contentRouter.httpSession)
                 .then((changed) => {
-                    if (changed) {
+                    if (changed && this._settings) {
                         this._storage.saveAll(this._itemStore.getHistoryItems(), this._itemStore.getPinnedItems());
                         this.emit('history-changed');
                         this.emit('pinned-changed');
@@ -126,8 +120,28 @@ export const ClipboardManager = GObject.registerClass(
                 .catch((e) => {
                     Logger.error(`Data healing failed: ${e.message}`);
                 });
+        }
 
-            return true;
+        // ========================================================================
+        // Connections
+        // ========================================================================
+
+        /**
+         * Connect the history limit setting.
+         *
+         * @private
+         */
+        _connectSignals() {
+            this._settings.connectObject(`changed::${CLIPBOARD_HISTORY_MAX_ITEMS_KEY}`, () => this._historyService.pruneHistory(), this);
+        }
+
+        /**
+         * Disconnect the history limit setting.
+         *
+         * @private
+         */
+        _disconnectSignals() {
+            this._settings.disconnectObject(this);
         }
 
         // ========================================================================
@@ -414,13 +428,6 @@ export const ClipboardManager = GObject.registerClass(
         }
 
         /**
-         * Run garbage collection to clean up orphaned files.
-         */
-        runGarbageCollection() {
-            this._storage.runGarbageCollection(this._itemStore.getHistoryItems(), this._itemStore.getPinnedItems());
-        }
-
-        /**
          * Schedule the background generation of image previews.
          */
         scheduleImagePreviewWarmup() {
@@ -479,10 +486,7 @@ export const ClipboardManager = GObject.registerClass(
          * Clean up resources and disconnect listeners before destruction.
          */
         destroy() {
-            if (this._settingsSignalIds.length) {
-                this._settingsSignalIds.forEach((id) => this._settings.disconnect(id));
-            }
-
+            this._disconnectSignals();
             this._monitor.destroy();
             this._storage.destroy();
             this._contentRouter.destroy();
@@ -495,6 +499,7 @@ export const ClipboardManager = GObject.registerClass(
             this._removalService.destroy();
             this._itemUpdateService.destroy();
             this._itemStore.destroy();
+            this._settings = null;
         }
     },
 );

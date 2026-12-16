@@ -24,8 +24,8 @@ export class ClipboardItemStore {
     /**
      * Load persisted clipboard state into memory.
      *
-     * @param {Array} history Clipboard history items.
-     * @param {Array} pinned Pinned clipboard items.
+     * @param {Array|null} history Clipboard history items or null if unreadable.
+     * @param {Array|null} pinned Pinned clipboard items or null if unreadable.
      */
     load(history, pinned) {
         this._history = history || [];
@@ -176,19 +176,6 @@ export class ClipboardItemStore {
     }
 
     /**
-     * Move a pinned item back into history.
-     *
-     * @param {number} index Pinned item index.
-     * @returns {boolean} True when moved.
-     */
-    movePinnedItemToHistory(index) {
-        if (index < 0 || index >= this._pinned.length) return false;
-        const [item] = this._pinned.splice(index, 1);
-        this._history.unshift(item);
-        return true;
-    }
-
-    /**
      * Move history items into pinned items.
      *
      * @param {Array<string>} orderedIds Item IDs in move order.
@@ -273,18 +260,6 @@ export class ClipboardItemStore {
     }
 
     // ========================================================================
-    // Lifecycle
-    // ========================================================================
-
-    /**
-     * Clear in-memory references.
-     */
-    destroy() {
-        this._history = [];
-        this._pinned = [];
-    }
-
-    // ========================================================================
     // Internal Helpers
     // ========================================================================
 
@@ -326,5 +301,17 @@ export class ClipboardItemStore {
 
         const [item] = list.splice(index, 1);
         removedItems.push(item);
+    }
+
+    // ========================================================================
+    // Lifecycle
+    // ========================================================================
+
+    /**
+     * Clear in-memory references.
+     */
+    destroy() {
+        this._history = [];
+        this._pinned = [];
     }
 }

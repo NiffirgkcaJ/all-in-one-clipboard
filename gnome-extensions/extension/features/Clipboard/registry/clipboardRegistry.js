@@ -688,16 +688,27 @@ export class ClipboardRegistry {
     }
 
     /**
-     * Collect valid files for garbage collection.
+     * Get the files referenced by all clipboard items.
      *
-     * @param {Object} item Clipboard item.
-     * @param {Map} validFilesMap Map to collect filenames by dirKey.
+     * @param {Array<Object>} items Clipboard items.
+     * @returns {Map<string, Set<string>>|null} Filenames by directory key or null if the collection is incomplete.
      */
-    collectGarbageFiles(item, validFilesMap) {
-        const definition = this.getDefinition(item.type);
-        if (definition && definition.storageOptions && definition.storageOptions.collectGarbageFiles) {
+    getReferencedFiles(items) {
+        if (this._definitionEntries.some((definitionEntry) => !this.getDefinition(definitionEntry?.id))) return null;
+
+        const validFilesMap = new Map();
+        for (const item of items) {
+            if (!item?.id) return null;
+
+            const definition = this.getDefinition(item.type);
+            if (!definition) return null;
+            if (!definition.storageOptions) continue;
+            if (!definition.storageOptions.collectGarbageFiles) return null;
+
             definition.storageOptions.collectGarbageFiles(item, validFilesMap);
         }
+
+        return validFilesMap;
     }
 
     /**
@@ -891,22 +902,6 @@ export class ClipboardRegistry {
     }
 
     // ========================================================================
-    // Lifecycle
-    // ========================================================================
-
-    /**
-     * Destroy loaded definitions and clear registry state.
-     */
-    destroy() {
-        for (const definition of this._definitions.values()) {
-            definition.destroy();
-        }
-
-        this._definitions.clear();
-        this._initializePromise = null;
-    }
-
-    // ========================================================================
     // Internal Loaders
     // ========================================================================
 
@@ -991,5 +986,21 @@ export class ClipboardRegistry {
      */
     _getPeerHookDefinitions(hookName) {
         return [...this._definitions.values()].filter((definition) => definition[hookName]);
+    }
+
+    // ========================================================================
+    // Lifecycle
+    // ========================================================================
+
+    /**
+     * Destroy loaded definitions and clear registry state.
+     */
+    destroy() {
+        for (const definition of this._definitions.values()) {
+            definition.destroy();
+        }
+
+        this._definitions.clear();
+        this._initializePromise = null;
     }
 }

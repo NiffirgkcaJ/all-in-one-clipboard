@@ -42,6 +42,7 @@ export class ClipboardPinnedService {
      * @param {Array<string>} ids Item IDs.
      */
     pinItems(ids) {
+        if (!this._storage.canSaveAll) return;
         if (!this._itemStore.moveHistoryItemsToPinned([...ids].reverse())) return;
         this._saveAllAndNotify();
     }
@@ -61,18 +62,9 @@ export class ClipboardPinnedService {
      * @param {Array<string>} ids Item IDs.
      */
     unpinItems(ids) {
+        if (!this._storage.canSaveAll) return;
         if (!this._itemStore.movePinnedItemsToHistory([...ids].reverse())) return;
         this._storage.pruneHistory(this._itemStore.getHistoryItems());
-        this._saveAllAndNotify();
-    }
-
-    /**
-     * Move one pinned item to history by index.
-     *
-     * @param {number} index Pinned item index.
-     */
-    movePinnedItemToHistory(index) {
-        if (!this._itemStore.movePinnedItemToHistory(index)) return;
         this._saveAllAndNotify();
     }
 

@@ -206,8 +206,9 @@ export default class AllInOneClipboardExtension extends Extension {
             return;
         }
 
-        const isLoadSuccessful = await this._clipboardManager.loadAndPrepare();
-        if (!this._settings) {
+        const clipboardManager = this._clipboardManager;
+        await clipboardManager.loadAndPrepare();
+        if (this._clipboardManager !== clipboardManager) {
             return;
         }
 
@@ -230,12 +231,8 @@ export default class AllInOneClipboardExtension extends Extension {
             }
         }
 
-        if (isLoadSuccessful) {
-            this._clipboardManager.runGarbageCollection();
-        }
-
         await initializeMenuRegistry(this._settings);
-        if (!this._settings) {
+        if (this._clipboardManager !== clipboardManager) {
             return;
         }
 

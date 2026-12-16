@@ -70,9 +70,7 @@ export class ClipboardHistoryDeduperService {
 
         const pinnedIndex = this._itemStore.findPinnedIndexByHash(hash);
         if (pinnedIndex > -1) {
-            if (this._settings.get_boolean('unpin-on-paste')) {
-                this._pinnedService.movePinnedItemToHistory(pinnedIndex);
-            }
+            this._unpinOnPaste(pinnedIndex);
             return true;
         }
 
@@ -87,9 +85,7 @@ export class ClipboardHistoryDeduperService {
     promoteItemToTop(id) {
         const pinnedIndex = this._itemStore.findPinnedIndexById(id);
         if (pinnedIndex > -1) {
-            if (this._settings.get_boolean('unpin-on-paste')) {
-                this._pinnedService.movePinnedItemToHistory(pinnedIndex);
-            }
+            this._unpinOnPaste(pinnedIndex);
             return;
         }
 
@@ -97,6 +93,23 @@ export class ClipboardHistoryDeduperService {
         if (historyIndex > -1 && this._settings.get_boolean('update-recency-on-copy') && historyIndex > 0) {
             this._historyService.promoteHistoryItem(historyIndex);
         }
+    }
+
+    // ========================================================================
+    // Internal Helpers
+    // ========================================================================
+
+    /**
+     * Unpin a matched item when automatic unpinning is enabled.
+     *
+     * @param {number} pinnedIndex Pinned item index.
+     * @private
+     */
+    _unpinOnPaste(pinnedIndex) {
+        if (!this._settings.get_boolean('unpin-on-paste')) return;
+
+        const item = this._itemStore.getPinnedItems()[pinnedIndex];
+        this._pinnedService.unpinItem(item.id);
     }
 
     // ========================================================================

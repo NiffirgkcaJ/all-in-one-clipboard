@@ -12,19 +12,30 @@ export const ServiceStorageFile = {
      * Reads a file and returns its contents as bytes.
      *
      * @param {string} path Absolute path to the file.
-     * @returns {Promise<Uint8Array|null>} File contents or null if not found.
+     * @returns {Promise<Uint8Array|null>} File contents or null if unavailable.
      */
     async read(path) {
+        const { contents } = await this.readWithStatus(path);
+        return contents;
+    },
+
+    /**
+     * Reads a file and distinguishes a missing file from other read failures.
+     *
+     * @param {string} path Absolute path to the file.
+     * @returns {Promise<{contents: Uint8Array|null, missing: boolean}>} File contents and whether the file was missing.
+     */
+    async readWithStatus(path) {
         try {
             const file = Gio.File.new_for_path(path);
             return await new Promise((resolve, reject) => {
                 file.load_contents_async(null, (source, res) => {
                     try {
                         const [ok, contents] = source.load_contents_finish(res);
-                        resolve(ok ? contents : null);
+                        resolve({ contents: ok ? contents : null, missing: false });
                     } catch (e) {
                         if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
-                            resolve(null);
+                            resolve({ contents: null, missing: true });
                         } else {
                             reject(e);
                         }
@@ -32,8 +43,8 @@ export const ServiceStorageFile = {
                 });
             });
         } catch (e) {
-            Logger.error(`ServiceStorageFile.read failed for '${path}': ${e.message}`);
-            return null;
+            Logger.error(`ServiceStorageFile.readWithStatus failed for '${path}': ${e.message}`);
+            return { contents: null, missing: false };
         }
     },
 

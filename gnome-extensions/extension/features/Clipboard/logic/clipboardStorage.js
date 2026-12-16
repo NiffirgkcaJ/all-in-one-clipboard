@@ -3,10 +3,11 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { Logger } from '../../../shared/utilities/utilityLogger.js';
 import { FileItem, FilePath } from '../../../shared/constants/storagePaths.js';
-import { IOFile, IOText } from '../../../shared/utilities/utilityIO.js';
+import { IOFile, IOJson, IOText } from '../../../shared/utilities/utilityIO.js';
 
 // Configuration
 const PRUNE_BATCH_SIZE = 5;
+const STORAGE_DIRECTORY_KEYS = ['imagesDir', 'imagePreviewsDir', 'textsDir', 'linkPreviewsDir'];
 
 // Configuration Keys
 const CLIPBOARD_HISTORY_MAX_ITEMS_KEY = 'clipboard-history-max-items';
@@ -37,6 +38,7 @@ export class ClipboardStorage {
         this._textsDir = FilePath.TEXTS;
         this._historyFilePath = FileItem.CLIPBOARD_HISTORY;
         this._pinnedFilePath = FileItem.CLIPBOARD_PINNED;
+        this._writablePaths = new Set();
 
         this._previewWarmupId = 0;
         this._previewWarmupQueue = null;
@@ -44,6 +46,17 @@ export class ClipboardStorage {
         this._pruneIdleIds = new Set();
 
         this._ensureDirectories();
+    }
+
+    /**
+     * Ensure all required storage directories exist.
+     *
+     * @private
+     */
+    _ensureDirectories() {
+        STORAGE_DIRECTORY_KEYS.forEach((key) => {
+            IOFile.mkdir(this[key]);
+        });
     }
 
     // ========================================================================
@@ -87,24 +100,12 @@ export class ClipboardStorage {
     }
 
     /**
-     * Read raw bytes from a file.
+     * Check whether both history and pinned items can be saved.
      *
-     * @param {string} path File path.
-     * @returns {Promise<Uint8Array|null>} File content or null if reading failed.
+     * @returns {boolean} True when both lists loaded successfully and storage is active.
      */
-    async readRaw(path) {
-        return await IOFile.read(path);
-    }
-
-    /**
-     * Ensure all required storage directories exist.
-     *
-     * @private
-     */
-    _ensureDirectories() {
-        [this._imagesDir, this._imagePreviewsDir, this._textsDir, this._linkPreviewsDir].forEach((path) => {
-            IOFile.mkdir(path);
-        });
+    get canSaveAll() {
+        return this._settings !== null && this._writablePaths.has(this._historyFilePath) && this._writablePaths.has(this._pinnedFilePath);
     }
 
     // ========================================================================
@@ -114,46 +115,87 @@ export class ClipboardStorage {
     /**
      * Load clipboard history and pinned items from disk.
      *
-     * @returns {Promise<Object>} Object containing history and pinned arrays.
+     * @returns {Promise<{history: Array|null, pinned: Array|null}>} Saved lists, with null for an unreadable list.
      */
-    async loadData() {
-        const history = (await IOFile.readJson(this._historyFilePath)) || [];
-        const pinned = (await IOFile.readJson(this._pinnedFilePath)) || [];
+    async loadAll() {
+        this._writablePaths.clear();
+        const [history, pinned] = await Promise.all([this._loadItems(this._historyFilePath), this._loadItems(this._pinnedFilePath)]);
+
+        if (history) this._writablePaths.add(this._historyFilePath);
+        if (pinned) this._writablePaths.add(this._pinnedFilePath);
 
         return { history, pinned };
     }
 
     /**
-     * Save clipboard history to disk.
+     * Save clipboard history and pinned items to disk.
      *
-     * @param {Array} history The history array to save.
-     */
-    async saveHistory(history) {
-        await IOFile.writeJson(this._historyFilePath, history);
-    }
-
-    /**
-     * Save pinned items to disk.
-     *
-     * @param {Array} pinned The pinned array to save.
-     */
-    async savePinned(pinned) {
-        await IOFile.writeJson(this._pinnedFilePath, pinned);
-    }
-
-    /**
-     * Save both history and pinned items to disk simultaneously.
-     *
-     * @param {Array} history History array.
-     * @param {Array} pinned Pinned array.
+     * @param {Array} history History items.
+     * @param {Array} pinned Pinned items.
      */
     async saveAll(history, pinned) {
         await Promise.all([this.saveHistory(history), this.savePinned(pinned)]);
     }
 
+    /**
+     * Save clipboard history to disk.
+     *
+     * @param {Array} history History items.
+     */
+    async saveHistory(history) {
+        await this._saveItems(this._historyFilePath, history);
+    }
+
+    /**
+     * Save pinned items to disk.
+     *
+     * @param {Array} pinned Pinned items.
+     */
+    async savePinned(pinned) {
+        await this._saveItems(this._pinnedFilePath, pinned);
+    }
+
+    /**
+     * Load a saved list, treating only a missing file as empty.
+     *
+     * @param {string} path Saved list path.
+     * @returns {Promise<Array|null>} Items or null if the list could not be loaded.
+     * @private
+     */
+    async _loadItems(path) {
+        const { contents, missing } = await IOFile.readWithStatus(path);
+        if (missing) return [];
+
+        const items = IOJson.parseBytes(contents);
+        return Array.isArray(items) ? items : null;
+    }
+
+    /**
+     * Save a list only after loading it successfully.
+     *
+     * @param {string} path Saved list path.
+     * @param {Array} items Items to save.
+     * @private
+     */
+    async _saveItems(path, items) {
+        if (!this._settings || !this._writablePaths.has(path)) return;
+
+        await IOFile.writeJson(path, items);
+    }
+
     // ========================================================================
     // Content Retrieval
     // ========================================================================
+
+    /**
+     * Read raw bytes from a file.
+     *
+     * @param {string} path File path.
+     * @returns {Promise<Uint8Array|null>} File content or null if reading failed.
+     */
+    async readRaw(path) {
+        return await IOFile.read(path);
+    }
 
     /**
      * Get full content for a text or code item from disk.
@@ -362,42 +404,31 @@ export class ClipboardStorage {
     }
 
     /**
-     * Run garbage collection to remove orphaned files from storage directories.
+     * Remove orphaned files only when all directory scans and file references are complete.
      *
      * @param {Array} history History items.
      * @param {Array} pinned Pinned items.
+     * @returns {Promise<void>} Resolves when cleanup finishes.
      */
     async runGarbageCollection(history, pinned) {
         try {
-            const validFilesMap = new Map();
+            const directories = await Promise.all(STORAGE_DIRECTORY_KEYS.map(async (key) => ({ key, files: await IOFile.list(this[key]) })));
+            if (!this._settings || directories.some(({ files }) => !files)) return;
 
-            const collect = (list) => {
-                list.forEach((item) => {
-                    this._clipboardRegistry.collectGarbageFiles(item, validFilesMap);
-                });
-            };
+            // Items can be added while the directory scans are pending.
+            const validFilesMap = this._clipboardRegistry.getReferencedFiles([...history, ...pinned]);
+            if (!validFilesMap) return;
 
-            collect(pinned);
-            collect(history);
-
-            const cleanDir = async (dirKey) => {
-                const dirPath = this[dirKey];
-                if (!dirPath) return;
-
-                const validSet = validFilesMap.get(dirKey) || new Set();
-                const files = await IOFile.list(dirPath);
-                if (!files) return;
-
-                const deletePromises = [];
+            const deletePromises = [];
+            for (const { key, files } of directories) {
+                const validFiles = validFilesMap.get(key);
                 for (const file of files) {
-                    if (!validSet.has(file.name)) {
+                    if (!validFiles?.has(file.name)) {
                         deletePromises.push(IOFile.delete(file.path));
                     }
                 }
-                await Promise.all(deletePromises);
-            };
-
-            await Promise.all([cleanDir('imagesDir'), cleanDir('imagePreviewsDir'), cleanDir('textsDir'), cleanDir('linkPreviewsDir')]);
+            }
+            await Promise.all(deletePromises);
         } catch (e) {
             Logger.error(`GC Error: ${e.message}`);
         }
@@ -423,5 +454,6 @@ export class ClipboardStorage {
 
         this._previewWarmupQueue = null;
         this._previewWarmupActive = false;
+        this._settings = null;
     }
 }
