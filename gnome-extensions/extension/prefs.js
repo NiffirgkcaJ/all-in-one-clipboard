@@ -1,5 +1,4 @@
 import Adw from 'gi://Adw';
-import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -22,6 +21,8 @@ import { addPreferenceClipboardSettings } from './features/Clipboard/preferences
 import { addPreferenceEmojiSettings } from './features/Emoji/preferences/emojiPreferenceGroup.js';
 import { addPreferenceGifSettings } from './features/GIF/preferences/gifPreferenceGroup.js';
 import { addPreferenceRecentlyUsedSettings } from './features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js';
+
+let _resource = null;
 
 export const TabIcons = {
     GENERAL: { icon: 'preferences-general-symbolic.svg' },
@@ -48,24 +49,29 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
             extensionDir = Gio.File.new_for_path(this.path);
         }
 
-        if (extensionDir) {
+        const display = window.get_display();
+        if (!_resource && extensionDir) {
             const resourceFile = extensionDir.get_child('resources.gresource');
 
             try {
-                if (resourceFile.query_exists(null)) {
-                    const resource = Gio.Resource.load(resourceFile.get_path());
-                    Gio.resources_register(resource);
-                } else {
-                    Logger.warn(`GResource not found at: ${resourceFile.get_path()}`);
-                }
+                _resource = Gio.Resource.load(resourceFile.get_path());
             } catch (e) {
-                Logger.warn(`Failed to register GResource: ${e.message}`);
+                Logger.warn(`Failed to load GResource: ${e.message}`);
+            }
+
+            if (_resource) {
+                Gio.resources_register(_resource);
+                display.connect('closed', () => {
+                    Gio.resources_unregister(_resource);
+                    _resource = null;
+                });
             }
         }
 
-        const display = Gdk.Display.get_default();
         const iconTheme = Gtk.IconTheme.get_for_display(display);
-        iconTheme.add_resource_path(ExtensionPath.ICONS);
+        if (_resource && !iconTheme.get_resource_path()?.includes(ExtensionPath.ICONS)) {
+            iconTheme.add_resource_path(ExtensionPath.ICONS);
+        }
 
         const settings = this.getSettings();
 
