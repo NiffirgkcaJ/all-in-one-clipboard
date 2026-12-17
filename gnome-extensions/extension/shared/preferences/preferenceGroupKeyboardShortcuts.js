@@ -8,7 +8,7 @@ import { createPreferenceSignals } from './preferenceUtilities.js';
 /**
  * Creates a row for a keyboard shortcut setting.
  *
- * @param {import('gi://Gio').Settings} settings The Gio.Settings instance.
+ * @param {Gio.Settings} settings The Gio.Settings instance.
  * @param {ReturnType<typeof createPreferenceSignals>} signals The signal handlers for the group.
  * @param {string} key The GSettings key for the shortcut.
  * @param {string} title The title to display for the shortcut.
@@ -125,7 +125,7 @@ function createShortcutRow(settings, signals, key, title, isSingleString = false
  *
  * @param {Object} params
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
- * @param {import('gi://Gio').Settings} params.settings The Gio.Settings instance.
+ * @param {Gio.Settings} params.settings The Gio.Settings instance.
  * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
 export function addPreferenceKeyboardShortcuts({ page, settings, window }) {

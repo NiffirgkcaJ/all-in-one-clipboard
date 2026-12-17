@@ -16,7 +16,7 @@ import { RecentlyUsedPolicySettingKeys, RecentlyUsedPolicySettings, RecentlyUsed
  *
  * @param {Object} params Configuration parameters.
  * @param {Adw.PreferencesGroup} params.group Parent group where the overrides row is appended.
- * @param {import('gi://Gio').Settings} params.settings Extension settings instance.
+ * @param {Gio.Settings} params.settings Extension settings instance.
  * @param {Adw.PreferencesWindow} params.window Preferences window for navigation.
  * @param {Array<Debouncer>} params.debouncers Debouncers flushed and destroyed by the parent group.
  * @param {Array<object>} [params.sectionDescriptors] Section descriptors list.

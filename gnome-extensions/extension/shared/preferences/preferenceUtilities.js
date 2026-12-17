@@ -100,7 +100,7 @@ export function presentSubpage(sourceWidget, subpage, window = null) {
  * Creates a combo row bound to a string setting by option ID.
  *
  * @param {Object} params Configuration parameters.
- * @param {import('gi://Gio').Settings} params.settings The Gio.Settings instance.
+ * @param {Gio.Settings} params.settings The Gio.Settings instance.
  * @param {ReturnType<typeof createPreferenceSignals>} params.signals The signal handlers for the group.
  * @param {string} params.key The settings key.
  * @param {string} params.title The row title.
@@ -146,7 +146,7 @@ export function createStringComboRow({ settings, signals, key, title, subtitle, 
 /**
  * Extracts the min and max range from a GSettings schema key.
  *
- * @param {import('gi://Gio').Settings} settings The Gio.Settings instance.
+ * @param {Gio.Settings} settings The Gio.Settings instance.
  * @param {string} key The key to extract the range for.
  * @returns {Object|null} An object with min and max properties, or null if not a range.
  */
