@@ -5,8 +5,8 @@ import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { Logger } from '../utilities/utilityLogger.js';
-
 import { IOJson, IOText } from '../utilities/utilityIO.js';
+import { createPreferenceSignals } from './preferenceUtilities.js';
 
 /**
  * Adds the "Settings Management" preferences group to the page.
@@ -17,6 +17,7 @@ import { IOJson, IOText } from '../utilities/utilityIO.js';
  * @param {Adw.PreferencesWindow} params.window The preferences window for dialogs.
  */
 export function addPreferenceSettingsManagement({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Settings Management'),
         description: _('Manage your extension preferences.'),
@@ -32,7 +33,7 @@ export function addPreferenceSettingsManagement({ page, settings, window }) {
         label: _('Export'),
         valign: Gtk.Align.CENTER,
     });
-    exportButton.connect('clicked', () => handleExportSettings(settings, window));
+    signals.connect(exportButton, 'clicked', () => handleExportSettings(settings, window));
     exportRow.add_suffix(exportButton);
     group.add(exportRow);
 
@@ -45,7 +46,7 @@ export function addPreferenceSettingsManagement({ page, settings, window }) {
         label: _('Import'),
         valign: Gtk.Align.CENTER,
     });
-    importButton.connect('clicked', () => handleImportSettings(settings, window));
+    signals.connect(importButton, 'clicked', () => handleImportSettings(settings, window));
     importRow.add_suffix(importButton);
     group.add(importRow);
 
@@ -59,7 +60,7 @@ export function addPreferenceSettingsManagement({ page, settings, window }) {
         valign: Gtk.Align.CENTER,
     });
     resetButton.add_css_class('destructive-action');
-    resetButton.connect('clicked', () => handleResetSettings(settings, window));
+    signals.connect(resetButton, 'clicked', () => handleResetSettings(settings, window));
     resetRow.add_suffix(resetButton);
     group.add(resetRow);
 }
@@ -201,7 +202,8 @@ function handleResetSettings(settings, window) {
     dialog.add_response('reset', _('Reset'));
     dialog.set_response_appearance('reset', Adw.ResponseAppearance.DESTRUCTIVE);
 
-    dialog.connect('response', (self, response) => {
+    dialog.choose(null, (source, result) => {
+        const response = source.choose_finish(result);
         if (response === 'reset') {
             try {
                 const keys = settings.list_keys();
@@ -215,8 +217,6 @@ function handleResetSettings(settings, window) {
             }
         }
     });
-
-    dialog.present();
 }
 
 /**

@@ -3,16 +3,19 @@ import Gdk from 'gi://Gdk';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import { createPreferenceSignals } from './preferenceUtilities.js';
+
 /**
  * Creates a row for a keyboard shortcut setting.
  *
  * @param {import('gi://Gio').Settings} settings The Gio.Settings instance.
+ * @param {ReturnType<typeof createPreferenceSignals>} signals The signal handlers for the group.
  * @param {string} key The GSettings key for the shortcut.
  * @param {string} title The title to display for the shortcut.
  * @param {boolean} [isSingleString=false] Whether the key stores a single string instead of an array of strings.
  * @returns {Adw.ActionRow} The created action row.
  */
-function createShortcutRow(settings, key, title, isSingleString = false) {
+function createShortcutRow(settings, signals, key, title, isSingleString = false) {
     const row = new Adw.ActionRow({
         title: title,
         activatable: true,
@@ -42,7 +45,7 @@ function createShortcutRow(settings, key, title, isSingleString = false) {
     });
     row.add_suffix(shortcutLabel);
 
-    row.connect('activated', () => {
+    signals.connect(row, 'activated', () => {
         const dialog = new Gtk.Dialog({
             title: _('Set Shortcut'),
             modal: true,
@@ -63,7 +66,8 @@ function createShortcutRow(settings, key, title, isSingleString = false) {
         const widgetController = new Gtk.EventControllerKey({
             propagation_phase: Gtk.PropagationPhase.CAPTURE,
         });
-        widgetController.connect('key-pressed', (c, keyval, keycode, state) => {
+        const dialogSignals = createPreferenceSignals(dialog);
+        dialogSignals.connect(widgetController, 'key-pressed', (c, keyval, keycode, state) => {
             // Cancel
             if (keyval === Gdk.KEY_Escape) {
                 dialog.close();
@@ -122,8 +126,10 @@ function createShortcutRow(settings, key, title, isSingleString = false) {
  * @param {Object} params
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {import('gi://Gio').Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
-export function addPreferenceKeyboardShortcuts({ page, settings }) {
+export function addPreferenceKeyboardShortcuts({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Keyboard Shortcuts'),
         description: _('Click on a shortcut to change it. Press Backspace to clear.'),
@@ -148,7 +154,7 @@ export function addPreferenceKeyboardShortcuts({ page, settings }) {
     ];
 
     globalShortcuts.forEach((shortcut) => {
-        const row = createShortcutRow(settings, shortcut.key, shortcut.title);
+        const row = createShortcutRow(settings, signals, shortcut.key, shortcut.title);
         globalExpander.add_row(row);
     });
 
@@ -165,7 +171,7 @@ export function addPreferenceKeyboardShortcuts({ page, settings }) {
     ];
 
     mainTabShortcuts.forEach((shortcut) => {
-        const row = createShortcutRow(settings, shortcut.key, shortcut.title);
+        const row = createShortcutRow(settings, signals, shortcut.key, shortcut.title);
         mainTabExpander.add_row(row);
     });
 
@@ -182,7 +188,7 @@ export function addPreferenceKeyboardShortcuts({ page, settings }) {
     ];
 
     categoryShortcuts.forEach((shortcut) => {
-        const row = createShortcutRow(settings, shortcut.key, shortcut.title);
+        const row = createShortcutRow(settings, signals, shortcut.key, shortcut.title);
         categoryExpander.add_row(row);
     });
 
@@ -200,7 +206,7 @@ export function addPreferenceKeyboardShortcuts({ page, settings }) {
     ];
 
     itemActionShortcuts.forEach((shortcut) => {
-        const row = createShortcutRow(settings, shortcut.key, shortcut.title, shortcut.isSingle);
+        const row = createShortcutRow(settings, signals, shortcut.key, shortcut.title, shortcut.isSingle);
         itemActionExpander.add_row(row);
     });
 }

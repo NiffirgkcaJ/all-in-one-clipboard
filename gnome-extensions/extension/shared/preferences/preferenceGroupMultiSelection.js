@@ -2,7 +2,7 @@ import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { createStringComboRow } from './preferenceUtilities.js';
+import { createPreferenceSignals, createStringComboRow } from './preferenceUtilities.js';
 
 /**
  * Adds the "Multi-Selection" preferences group to the page.
@@ -31,6 +31,7 @@ export function addPreferenceMultiSelection({ page, settings, window }) {
         return;
     }
 
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Multi-Selection Settings'),
         description: _('Configure how multiple items are selected before copying or pasting.'),
@@ -54,7 +55,7 @@ export function addPreferenceMultiSelection({ page, settings, window }) {
         // Activation Mode
         const activationModeRow = createStringComboRow({
             settings,
-            window,
+            signals,
             key: feature.modeKey,
             title: _('Activation Mode'),
             options: activationModes,
@@ -72,8 +73,8 @@ export function addPreferenceMultiSelection({ page, settings, window }) {
             expander.subtitle = mode ? mode.subtitle : _('Unknown activation mode.');
         };
 
-        activationModeRow.connect('notify::selected', updateSubtitle);
-        expander.connect('notify::enable-expansion', updateSubtitle);
+        signals.connect(activationModeRow, 'notify::selected', updateSubtitle);
+        signals.connect(expander, 'notify::enable-expansion', updateSubtitle);
         updateSubtitle();
     });
 }

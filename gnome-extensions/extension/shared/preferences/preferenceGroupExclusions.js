@@ -3,14 +3,18 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import { createPreferenceSignals } from './preferenceUtilities.js';
+
 /**
  * Adds the "Exclusions Management" preferences group to the page.
  *
  * @param {Object} params
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {Gio.Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
-export function addPreferenceExclusions({ page, settings }) {
+export function addPreferenceExclusions({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Exclusions Management'),
         description: _('Manage content that should be ignored by the clipboard manager.'),
@@ -25,7 +29,7 @@ export function addPreferenceExclusions({ page, settings }) {
     group.add(atspiRow);
     settings.bind('enable-atspi-exclusion', atspiRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
-    atspiRow.connect('notify::active', () => {
+    signals.connect(atspiRow, 'notify::active', () => {
         const a11ySettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
         a11ySettings.set_boolean('toolkit-accessibility', atspiRow.active);
     });
@@ -36,7 +40,7 @@ export function addPreferenceExclusions({ page, settings }) {
         subtitle: _('Prevent specific applications from being captured.'),
     });
     group.add(appExclusionExpander);
-    _setupExclusionList(appExclusionExpander, settings, 'excluded-applications', _('Application Name or ID'));
+    _setupExclusionList(appExclusionExpander, settings, window, signals, 'excluded-applications', _('Application Name or ID'));
 
     // Addresses
     const contentExclusionExpander = new Adw.ExpanderRow({
@@ -44,7 +48,7 @@ export function addPreferenceExclusions({ page, settings }) {
         subtitle: _('Prevent specific links or emails from being crawled.'),
     });
     group.add(contentExclusionExpander);
-    _setupExclusionList(contentExclusionExpander, settings, 'excluded-addresses', _('Link or Email Address'));
+    _setupExclusionList(contentExclusionExpander, settings, window, signals, 'excluded-addresses', _('Link or Email Address'));
 
     // Paths
     const pathExclusionExpander = new Adw.ExpanderRow({
@@ -52,18 +56,23 @@ export function addPreferenceExclusions({ page, settings }) {
         subtitle: _('Prevent specific files, directories, or URI patterns from being captured.'),
     });
     group.add(pathExclusionExpander);
-    _setupExclusionList(pathExclusionExpander, settings, 'excluded-paths', _('/path/to/folder or file://...'));
+    _setupExclusionList(pathExclusionExpander, settings, window, signals, 'excluded-paths', _('/path/to/folder or file://...'));
 }
 
 /**
- * Helper to setup an exclusion list management UI.
- * @param {Adw.ExpanderRow} expander The expander row to add list to.
- * @param {Gio.Settings} settings The settings instance.
+ * Adds an exclusion list to an expander row.
+ *
+ * @param {Adw.ExpanderRow} expander The expander row for the list.
+ * @param {Gio.Settings} settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} window The preferences window instance.
+ * @param {ReturnType<typeof createPreferenceSignals>} signals The signal handlers for the group.
  * @param {string} key The GSettings key.
  * @param {string} placeholder The placeholder text for the add entry.
  * @private
  */
-function _setupExclusionList(expander, settings, key, placeholder) {
+function _setupExclusionList(expander, settings, window, signals, key, placeholder) {
+    const rowSignals = createPreferenceSignals(window);
+
     const createRow = (value) => {
         const row = new Adw.ActionRow({
             title: value,
@@ -75,7 +84,7 @@ function _setupExclusionList(expander, settings, key, placeholder) {
             valign: Gtk.Align.CENTER,
         });
 
-        removeButton.connect('clicked', () => {
+        rowSignals.connect(removeButton, 'clicked', () => {
             const currentList = settings.get_strv(key);
             const newList = currentList.filter((c) => c !== value);
             settings.set_strv(key, newList);
@@ -87,6 +96,7 @@ function _setupExclusionList(expander, settings, key, placeholder) {
 
     const rows = [];
     const refreshList = () => {
+        rowSignals.disconnectAll();
         rows.forEach((row) => expander.remove(row));
         rows.length = 0;
 
@@ -98,7 +108,7 @@ function _setupExclusionList(expander, settings, key, placeholder) {
         });
     };
 
-    settings.connect(`changed::${key}`, refreshList);
+    signals.connect(settings, `changed::${key}`, refreshList);
 
     // Add New Exclusion Row
     const addRow = new Adw.ActionRow({
@@ -128,8 +138,8 @@ function _setupExclusionList(expander, settings, key, placeholder) {
         }
     };
 
-    addButton.connect('clicked', addAction);
-    entry.connect('activate', addAction);
+    signals.connect(addButton, 'clicked', addAction);
+    signals.connect(entry, 'activate', addAction);
 
     addRow.add_prefix(entry);
     addRow.add_suffix(addButton);

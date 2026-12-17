@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { getRangeFromSchema } from './preferenceUtilities.js';
+import { createPreferenceSignals, getRangeFromSchema } from './preferenceUtilities.js';
 
 /**
  * Adds the "Grid Columns" preferences group to the page.
@@ -11,8 +11,10 @@ import { getRangeFromSchema } from './preferenceUtilities.js';
  * @param {Object} params
  * @param {Adw.PreferencesPage} params.page The preferences page to add the group to.
  * @param {Gio.Settings} params.settings The Gio.Settings instance.
+ * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
-export function addPreferenceGridLayout({ page, settings }) {
+export function addPreferenceGridLayout({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Grid Columns'),
         description: _('Control column counts for grid and masonry views. Turn off for automatic sizing.'),
@@ -55,6 +57,6 @@ export function addPreferenceGridLayout({ page, settings }) {
             expander.expanded = expander.enable_expansion;
         };
         syncExpandedState();
-        expander.connect('notify::enable-expansion', syncExpandedState);
+        signals.connect(expander, 'notify::enable-expansion', syncExpandedState);
     });
 }

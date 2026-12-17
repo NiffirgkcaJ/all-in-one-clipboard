@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
+import { createPreferenceSignals, createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { addClipboardContentPrefs } from './clipboardContentPrefs.js';
 import { addClipboardListViewSizingPrefs } from './clipboardListViewSizingPrefs.js';
@@ -17,6 +17,7 @@ import { addClipboardListViewSizingPrefs } from './clipboardListViewSizingPrefs.
  * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
 export function addPreferenceClipboardSettings({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Clipboard Settings'),
         description: _('Settings for the clipboard feature.'),
@@ -80,7 +81,7 @@ export function addPreferenceClipboardSettings({ page, settings, window }) {
         mergeSelectionExpander.sensitive = sensitive;
     };
     syncExpanderSensitivity();
-    settings.connect('changed::clipboard-show-action-bar', syncExpanderSensitivity);
+    signals.connect(settings, 'changed::clipboard-show-action-bar', syncExpanderSensitivity);
 
     const syncExpandedState = () => {
         if ((!mergeSelectionExpander.enable_expansion || !mergeSelectionExpander.sensitive) && mergeSelectionExpander.expanded) {
@@ -88,13 +89,13 @@ export function addPreferenceClipboardSettings({ page, settings, window }) {
         }
     };
     syncExpandedState();
-    mergeSelectionExpander.connect('notify::enable-expansion', syncExpandedState);
-    mergeSelectionExpander.connect('notify::sensitive', syncExpandedState);
+    signals.connect(mergeSelectionExpander, 'notify::enable-expansion', syncExpandedState);
+    signals.connect(mergeSelectionExpander, 'notify::sensitive', syncExpandedState);
 
     // Delimiter
     const delimiterRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'clipboard-merge-selection-delimiter-type',
         title: _('Delimiter'),
         subtitle: _('Delimiter used to separate text items when merging.'),
@@ -120,13 +121,13 @@ export function addPreferenceClipboardSettings({ page, settings, window }) {
         customDelimiterRow.visible = settings.get_string('clipboard-merge-selection-delimiter-type') === 'custom';
     };
 
-    delimiterRow.connect('notify::selected', updateCustomVisibility);
+    signals.connect(delimiterRow, 'notify::selected', updateCustomVisibility);
     updateCustomVisibility();
 
     // Insertion Order
     const orderRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'clipboard-merge-selection-order',
         title: _('Insertion Order'),
         subtitle: _('Order of items when merging selection.'),
@@ -143,7 +144,7 @@ export function addPreferenceClipboardSettings({ page, settings, window }) {
     // Clipboard Layout Mode
     const layoutRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'clipboard-layout-mode',
         title: _('Clipboard Layout'),
         subtitle: _('Display clipboard history as a list or a grid.'),

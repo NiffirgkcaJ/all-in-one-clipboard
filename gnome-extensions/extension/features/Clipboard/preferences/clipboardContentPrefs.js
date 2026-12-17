@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { createNavigationPage, createStringComboRow, getRangeFromSchema, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
+import { createNavigationPage, createPreferenceSignals, createStringComboRow, getRangeFromSchema, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
 
 // ========================================================================
 // Content Preferences Subpage
@@ -18,6 +18,7 @@ import { createNavigationPage, createStringComboRow, getRangeFromSchema, present
  * @param {Adw.PreferencesWindow} params.window Preferences window for navigation.
  */
 export function addClipboardContentPrefs({ group, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const EXTRACT_LIMIT_INCREMENT = 1;
 
     // Content Settings
@@ -39,7 +40,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         tag: 'clipboard-content-settings',
     });
 
-    contentRow.connect('activated', () => {
+    signals.connect(contentRow, 'activated', () => {
         presentSubpage(contentRow, contentNav.page, window);
     });
 
@@ -93,8 +94,8 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         imageLimitRow.sensitive = extractEnabled && settings.get_boolean('clipboard-image-limit-extract');
     };
     syncImageSensitivity();
-    settings.connect('changed::clipboard-image-extract-from-resource', syncImageSensitivity);
-    settings.connect('changed::clipboard-image-limit-extract', syncImageSensitivity);
+    signals.connect(settings, 'changed::clipboard-image-extract-from-resource', syncImageSensitivity);
+    signals.connect(settings, 'changed::clipboard-image-limit-extract', syncImageSensitivity);
 
     // Resource Content Settings
     const resourceExpander = new Adw.ExpanderRow({
@@ -112,7 +113,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
 
     const resourceFormatRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'clipboard-resource-default-format',
         title: _('Default Format'),
         subtitle: _('Default format for resource items.'),
@@ -143,7 +144,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         tag: 'clipboard-resource-button-settings',
     });
 
-    resourceButtonsRow.connect('activated', () => {
+    signals.connect(resourceButtonsRow, 'activated', () => {
         presentSubpage(resourceButtonsRow, resourceButtonsNav.page, window);
     });
 
@@ -195,9 +196,11 @@ export function addClipboardContentPrefs({ group, settings, window }) {
     });
     resourceButtonsGroup.add(resourceOrderExpander);
 
+    const resourceOrderSignals = createPreferenceSignals(window);
     let managedResourceOrderRows = [];
 
     const populateResourceOrderList = () => {
+        resourceOrderSignals.disconnectAll();
         managedResourceOrderRows.forEach((row) => resourceOrderExpander.remove(row));
         managedResourceOrderRows = [];
 
@@ -239,8 +242,8 @@ export function addClipboardContentPrefs({ group, settings, window }) {
                 }
             };
 
-            upButton.connect('clicked', () => moveRow(-1));
-            downButton.connect('clicked', () => moveRow(1));
+            resourceOrderSignals.connect(upButton, 'clicked', () => moveRow(-1));
+            resourceOrderSignals.connect(downButton, 'clicked', () => moveRow(1));
 
             buttonBox.append(upButton);
             buttonBox.append(downButton);
@@ -262,16 +265,16 @@ export function addClipboardContentPrefs({ group, settings, window }) {
             css_classes: ['destructive-action'],
         });
 
-        resetButton.connect('clicked', () => {
+        resourceOrderSignals.connect(resetButton, 'clicked', () => {
             const defaultValueVariant = settings.get_default_value('clipboard-resource-button-order');
             settings.set_strv('clipboard-resource-button-order', defaultValueVariant.get_strv());
         });
         resetRow.add_suffix(resetButton);
     };
 
-    settings.connect('changed::clipboard-resource-button-order', populateResourceOrderList);
+    signals.connect(settings, 'changed::clipboard-resource-button-order', populateResourceOrderList);
     Object.values(RESOURCE_BUTTON_CONFIGS).forEach((config) => {
-        settings.connect(`changed::${config.key}`, populateResourceOrderList);
+        signals.connect(settings, `changed::${config.key}`, populateResourceOrderList);
     });
     populateResourceOrderList();
 
@@ -281,7 +284,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         resourceButtonsRow.sensitive = captureEnabled;
     };
     syncResourceSensitivity();
-    settings.connect('changed::clipboard-resource-capture', syncResourceSensitivity);
+    signals.connect(settings, 'changed::clipboard-resource-capture', syncResourceSensitivity);
 
     // Link Content Settings
     const linkExpander = new Adw.ExpanderRow({
@@ -329,7 +332,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
 
     const linkActionRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'clipboard-link-default-action',
         title: _('Default Action'),
         subtitle: _('Default action for link items.'),
@@ -353,9 +356,9 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         linkLimitRow.sensitive = extractEnabled && settings.get_boolean('clipboard-link-limit-extract');
     };
     syncLinkSensitivity();
-    settings.connect('changed::clipboard-link-extract-from-text', syncLinkSensitivity);
-    settings.connect('changed::clipboard-link-extract-from-contact', syncLinkSensitivity);
-    settings.connect('changed::clipboard-link-limit-extract', syncLinkSensitivity);
+    signals.connect(settings, 'changed::clipboard-link-extract-from-text', syncLinkSensitivity);
+    signals.connect(settings, 'changed::clipboard-link-extract-from-contact', syncLinkSensitivity);
+    signals.connect(settings, 'changed::clipboard-link-limit-extract', syncLinkSensitivity);
 
     // Contact Content Settings
     const contactExpander = new Adw.ExpanderRow({
@@ -400,8 +403,8 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         contactLimitRow.sensitive = extractEnabled && settings.get_boolean('clipboard-contact-limit-extract');
     };
     syncContactSensitivity();
-    settings.connect('changed::clipboard-contact-extract-from-text', syncContactSensitivity);
-    settings.connect('changed::clipboard-contact-limit-extract', syncContactSensitivity);
+    signals.connect(settings, 'changed::clipboard-contact-extract-from-text', syncContactSensitivity);
+    signals.connect(settings, 'changed::clipboard-contact-limit-extract', syncContactSensitivity);
 
     // Color Content Settings
     const colorExpander = new Adw.ExpanderRow({
@@ -446,8 +449,8 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         colorLimitRow.sensitive = extractEnabled && settings.get_boolean('clipboard-color-limit-extract');
     };
     syncColorSensitivity();
-    settings.connect('changed::clipboard-color-extract-from-text', syncColorSensitivity);
-    settings.connect('changed::clipboard-color-limit-extract', syncColorSensitivity);
+    signals.connect(settings, 'changed::clipboard-color-extract-from-text', syncColorSensitivity);
+    signals.connect(settings, 'changed::clipboard-color-limit-extract', syncColorSensitivity);
 
     // Code Content Settings
     const codeExpander = new Adw.ExpanderRow({
@@ -492,8 +495,8 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         codeLimitRow.sensitive = extractEnabled && settings.get_boolean('clipboard-code-limit-extract');
     };
     syncCodeSensitivity();
-    settings.connect('changed::clipboard-code-extract-from-text', syncCodeSensitivity);
-    settings.connect('changed::clipboard-code-limit-extract', syncCodeSensitivity);
+    signals.connect(settings, 'changed::clipboard-code-extract-from-text', syncCodeSensitivity);
+    signals.connect(settings, 'changed::clipboard-code-limit-extract', syncCodeSensitivity);
 
     // HTML Content Settings
     const htmlExpander = new Adw.ExpanderRow({
@@ -504,7 +507,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
 
     const htmlFormatRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'clipboard-html-default-format',
         title: _('Default Format'),
         subtitle: _('Default format for HTML items.'),
@@ -534,7 +537,7 @@ export function addClipboardContentPrefs({ group, settings, window }) {
         tag: 'clipboard-html-button-settings',
     });
 
-    htmlButtonsRow.connect('activated', () => {
+    signals.connect(htmlButtonsRow, 'activated', () => {
         presentSubpage(htmlButtonsRow, htmlButtonsNav.page, window);
     });
 
@@ -581,9 +584,11 @@ export function addClipboardContentPrefs({ group, settings, window }) {
     });
     htmlButtonsGroup.add(htmlOrderExpander);
 
+    const htmlOrderSignals = createPreferenceSignals(window);
     let managedHtmlOrderRows = [];
 
     const populateHtmlOrderList = () => {
+        htmlOrderSignals.disconnectAll();
         managedHtmlOrderRows.forEach((row) => htmlOrderExpander.remove(row));
         managedHtmlOrderRows = [];
 
@@ -625,8 +630,8 @@ export function addClipboardContentPrefs({ group, settings, window }) {
                 }
             };
 
-            upButton.connect('clicked', () => moveRow(-1));
-            downButton.connect('clicked', () => moveRow(1));
+            htmlOrderSignals.connect(upButton, 'clicked', () => moveRow(-1));
+            htmlOrderSignals.connect(downButton, 'clicked', () => moveRow(1));
 
             buttonBox.append(upButton);
             buttonBox.append(downButton);
@@ -648,16 +653,16 @@ export function addClipboardContentPrefs({ group, settings, window }) {
             css_classes: ['destructive-action'],
         });
 
-        resetButton.connect('clicked', () => {
+        htmlOrderSignals.connect(resetButton, 'clicked', () => {
             const defaultValueVariant = settings.get_default_value('clipboard-html-button-order');
             settings.set_strv('clipboard-html-button-order', defaultValueVariant.get_strv());
         });
         resetRow.add_suffix(resetButton);
     };
 
-    settings.connect('changed::clipboard-html-button-order', populateHtmlOrderList);
+    signals.connect(settings, 'changed::clipboard-html-button-order', populateHtmlOrderList);
     Object.values(HTML_BUTTON_CONFIGS).forEach((config) => {
-        settings.connect(`changed::${config.key}`, populateHtmlOrderList);
+        signals.connect(settings, `changed::${config.key}`, populateHtmlOrderList);
     });
     populateHtmlOrderList();
 }

@@ -3,6 +3,8 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import { createPreferenceSignals } from './preferenceUtilities.js';
+
 /**
  * Adds the "Data Management" preferences group to the page.
  *
@@ -12,6 +14,7 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
  * @param {Adw.PreferencesWindow} params.window The preferences window for dialogs.
  */
 export function addPreferenceDataManagement({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Data Management'),
         description: _('Manage stored data and configure automatic cleanup. Manual actions cannot be undone.'),
@@ -48,7 +51,7 @@ export function addPreferenceDataManagement({ page, settings, window }) {
             valign: Gtk.Align.CENTER,
         });
         button.add_css_class('destructive-action');
-        button.connect('clicked', () => {
+        signals.connect(button, 'clicked', () => {
             const dialog = new Adw.MessageDialog({
                 heading: _('Are you sure?'),
                 body: _('The selected data will be permanently deleted.'),
@@ -60,12 +63,13 @@ export function addPreferenceDataManagement({ page, settings, window }) {
             dialog.set_response_appearance('clear', Adw.ResponseAppearance.DESTRUCTIVE);
             dialog.set_default_response('cancel');
             dialog.set_close_response('cancel');
-            dialog.connect('response', (self, response) => {
+
+            dialog.choose(null, (source, result) => {
+                const response = source.choose_finish(result);
                 if (response === 'clear') {
                     settings.set_string('clear-recents-trigger', triggerValue);
                 }
             });
-            dialog.present();
         });
         return button;
     };

@@ -4,7 +4,7 @@ import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { Logger } from '../../../shared/utilities/utilityLogger.js';
-import { createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
+import { createPreferenceSignals, createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { getGifCacheManager } from '../logic/gifCacheManager.js';
 import { GifProviderRegistry } from '../logic/gifProviderRegistry.js';
@@ -20,6 +20,7 @@ import { GifProviderRegistry } from '../logic/gifProviderRegistry.js';
  * @param {Gio.File} params.dir The extension directory file object.
  */
 export function addPreferenceGifSettings({ page, settings, window, path, dir }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('GIF Settings'),
         description: _('To search for GIFs, you must select a provider and provide your own API key.'),
@@ -52,7 +53,7 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
     if (initialIndex === -1) initialIndex = 0; // Default to Disabled if not found
     providerRow.set_selected(initialIndex);
 
-    providerRow.connect('notify::selected', () => {
+    signals.connect(providerRow, 'notify::selected', () => {
         if (isUpdatingProviderRow) return;
 
         const index = providerRow.get_selected();
@@ -89,7 +90,7 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
         }
     };
 
-    providerRow.connect('notify::selected', updateProviderUI);
+    signals.connect(providerRow, 'notify::selected', updateProviderUI);
     updateProviderUI(); // Initial
 
     const loadProviderRows = async () => {
@@ -117,7 +118,7 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
     // Paste Behavior
     const pasteBehaviorRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'gif-paste-behavior',
         title: _('Paste Behavior'),
         subtitle: _('Choose how GIFs are pasted.'),
@@ -169,7 +170,7 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
         isUpdatingFromSettings = false;
     };
 
-    cacheLimitExpander.connect('notify::enable-expansion', () => {
+    signals.connect(cacheLimitExpander, 'notify::enable-expansion', () => {
         if (isUpdatingFromSettings) return;
 
         let newLimit;
@@ -185,7 +186,7 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
         gifCacheManager.runCleanupImmediately();
     });
 
-    cacheLimitRow.adjustment.connect('value-changed', () => {
+    signals.connect(cacheLimitRow.adjustment, 'value-changed', () => {
         if (isUpdatingFromSettings) return;
         if (cacheLimitExpander.enable_expansion) {
             const newLimit = cacheLimitRow.adjustment.get_value();
@@ -196,14 +197,12 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
         }
     });
 
-    const settingsSignalId = settings.connect('changed::gif-cache-limit-mb', () => {
+    signals.connect(settings, 'changed::gif-cache-limit-mb', () => {
         updateUIFromSettings();
 
         const uuid = dir.get_parent().get_basename();
         getGifCacheManager(uuid, settings).runCleanupImmediately();
     });
-
-    window.connect('unrealize', () => settings.disconnect(settingsSignalId));
 
     updateUIFromSettings();
 }

@@ -4,7 +4,7 @@ import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { getRangeFromSchema } from './preferenceUtilities.js';
+import { createPreferenceSignals, getRangeFromSchema } from './preferenceUtilities.js';
 
 /**
  * Adds the "General" preferences group to the page.
@@ -15,6 +15,7 @@ import { getRangeFromSchema } from './preferenceUtilities.js';
  * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
 export function addPreferenceGeneral({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('General'),
         description: _('General settings for the extension.'),
@@ -105,18 +106,15 @@ export function addPreferenceGeneral({ page, settings, window }) {
         }
     };
 
-    positionRow.connect('notify::selected', () => {
+    signals.connect(positionRow, 'notify::selected', () => {
         const selectedMode = optionKeys[positionRow.selected];
         if (selectedMode && settings.get_string('hidden-icon-position-mode') !== selectedMode) {
             settings.set_string('hidden-icon-position-mode', selectedMode);
         }
     });
 
-    const settingsSignalId = settings.connect('changed::hidden-icon-position-mode', updatePositionFromSettings);
-
+    signals.connect(settings, 'changed::hidden-icon-position-mode', updatePositionFromSettings);
     updatePositionFromSettings();
-
-    window.connect('unrealize', () => settings.disconnect(settingsSignalId));
 
     hideIconRow.bind_property('active', positionRow, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
 }

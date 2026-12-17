@@ -5,7 +5,7 @@ import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { Debouncer } from '../../../shared/utilities/utilityDebouncer.js';
-import { createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
+import { createPreferenceSignals, createStringComboRow, getRangeFromSchema } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { getRecentlyUsedOrder } from '../definitions/recentlyUsedOrder.js';
 import { RecentlyUsedPolicyTuning } from '../constants/recentlyUsedPolicyConstants.js';
@@ -26,7 +26,6 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     });
     page.add(group);
 
-    const signalIds = [];
     const debouncers = [];
     window.connect('unrealize', () => {
         debouncers.forEach((debouncer) => {
@@ -34,10 +33,9 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
             debouncer.destroy();
         });
         debouncers.length = 0;
-
-        signalIds.forEach((id) => settings.disconnect(id));
-        signalIds.length = 0;
     });
+
+    const signals = createPreferenceSignals(window);
 
     const addRowToContainer = (container, row) => {
         if (container.add_row) {
@@ -72,7 +70,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
         }, RecentlyUsedPolicyTuning.SPIN_ROW_DEBOUNCE_MS);
         debouncers.push(debouncer);
 
-        row.adjustment.connect('value-changed', () => {
+        signals.connect(row.adjustment, 'value-changed', () => {
             if (isSyncing) {
                 return;
             }
@@ -81,7 +79,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
             debouncer.trigger(targetValue);
         });
 
-        const settingsSignalId = settings.connect(`changed::${key}`, () => {
+        signals.connect(settings, `changed::${key}`, () => {
             const externalValue = settings.get_int(key);
             if (Math.floor(row.adjustment.get_value()) !== externalValue) {
                 isSyncing = true;
@@ -92,7 +90,6 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
                 }
             }
         });
-        signalIds.push(settingsSignalId);
 
         return row;
     };
@@ -107,7 +104,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
         };
 
         syncExpandedState();
-        expander.connect('notify::enable-expansion', syncExpandedState);
+        signals.connect(expander, 'notify::enable-expansion', syncExpandedState);
     };
 
     // Enable Search in Recently Used
@@ -121,7 +118,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     // Global Limit Policy
     const globalLimitPolicyRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'recently-used-default-limit-mode',
         title: _('Global Limit Policy'),
         subtitle: _('Used when custom limit policy by context is disabled.'),
@@ -144,7 +141,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     const browsePolicyRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'recently-used-history-limit-mode',
         title: _('Browse Policy'),
         subtitle: _('Policy applied while browsing (non-search).'),
@@ -157,7 +154,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     const searchPolicyRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'recently-used-search-limit-mode',
         title: _('Search Policy'),
         subtitle: _('Policy applied only when search is enabled.'),
@@ -172,7 +169,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
     // Global Display Mode
     const globalDisplayModeRow = createStringComboRow({
         settings,
-        window,
+        signals,
         key: 'recently-used-default-display-mode',
         title: _('Global Display Mode'),
         subtitle: _('Used when custom display mode by view is disabled.'),
@@ -197,7 +194,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
         displayByViewExpander,
         createStringComboRow({
             settings,
-            window,
+            signals,
             key: 'recently-used-list-display-mode',
             title: _('List Display Mode'),
             subtitle: _('Display mode for list view.'),
@@ -211,7 +208,7 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
         displayByViewExpander,
         createStringComboRow({
             settings,
-            window,
+            signals,
             key: 'recently-used-grid-display-mode',
             title: _('Grid Display Mode'),
             subtitle: _('Display mode for grid view.'),
@@ -311,10 +308,9 @@ export function addPreferenceRecentlyUsedSettings({ page, settings, window }) {
 
     // Advanced Overrides
     addRecentlyUsedAdvancedOverridesPrefs({
+        group,
         settings,
         window,
-        group,
-        signalIds,
         debouncers,
         sectionDescriptors: getRecentlyUsedOrder(_),
         getRangeFromSchema: (key) => getRangeFromSchema(settings, key),

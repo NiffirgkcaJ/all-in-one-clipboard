@@ -3,7 +3,7 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import { createNavigationPage, getRangeFromSchema, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
+import { createNavigationPage, createPreferenceSignals, getRangeFromSchema, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
 
 // ========================================================================
 // Sizing Preferences Subpage
@@ -18,6 +18,8 @@ import { createNavigationPage, getRangeFromSchema, presentSubpage } from '../../
  * @param {Adw.PreferencesWindow} params.window Preferences window for navigation.
  */
 export function addClipboardListViewSizingPrefs({ group, settings, window }) {
+    const signals = createPreferenceSignals(window);
+
     // List View Sizing
     const sizingRow = new Adw.ActionRow({
         title: _('List View Sizing'),
@@ -37,7 +39,7 @@ export function addClipboardListViewSizingPrefs({ group, settings, window }) {
         tag: 'clipboard-list-view-sizing',
     });
 
-    sizingRow.connect('activated', () => {
+    signals.connect(sizingRow, 'activated', () => {
         presentSubpage(sizingRow, sizingNav.page, window);
     });
 

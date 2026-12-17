@@ -3,6 +3,8 @@ import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import { createPreferenceSignals } from './preferenceUtilities.js';
+
 /**
  * Adds the "Tab Management" preferences group to the page.
  *
@@ -12,17 +14,12 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
  * @param {Adw.PreferencesWindow} params.window The preferences window instance.
  */
 export function addPreferenceTabManagement({ page, settings, window }) {
+    const signals = createPreferenceSignals(window);
     const group = new Adw.PreferencesGroup({
         title: _('Tab Management'),
         description: _('Customize the visibility, order, and default tab.'),
     });
     page.add(group);
-
-    const signalIds = [];
-    window.connect('unrealize', () => {
-        signalIds.forEach((id) => settings.disconnect(id));
-        signalIds.length = 0;
-    });
 
     const TAB_VISIBILITY_CONFIG = {
         'Recently Used': {
@@ -149,12 +146,12 @@ export function addPreferenceTabManagement({ page, settings, window }) {
     };
 
     Object.values(TAB_VISIBILITY_CONFIG).forEach((config) => {
-        signalIds.push(settings.connect(`changed::${config.key}`, handleSettingsChange));
+        signals.connect(settings, `changed::${config.key}`, handleSettingsChange);
     });
-    signalIds.push(settings.connect('changed::always-show-main-tab', handleSettingsChange));
-    signalIds.push(settings.connect('changed::tab-order', updateDefaultTabModel));
+    signals.connect(settings, 'changed::always-show-main-tab', handleSettingsChange);
+    signals.connect(settings, 'changed::tab-order', updateDefaultTabModel);
 
-    defaultTabRow.connect('notify::selected', () => {
+    signals.connect(defaultTabRow, 'notify::selected', () => {
         const selectedIndex = defaultTabRow.get_selected();
         if (selectedIndex >= 0 && selectedIndex < visibleTabsForModel.length) {
             const selectedOriginalName = visibleTabsForModel[selectedIndex].original;
@@ -173,9 +170,11 @@ export function addPreferenceTabManagement({ page, settings, window }) {
     });
     group.add(tabOrderExpander);
 
+    const tabOrderSignals = createPreferenceSignals(window);
     let managedRows = [];
 
     const populateTabOrderList = () => {
+        tabOrderSignals.disconnectAll();
         managedRows.forEach((row) => tabOrderExpander.remove(row));
         managedRows = [];
 
@@ -216,8 +215,8 @@ export function addPreferenceTabManagement({ page, settings, window }) {
                 }
             };
 
-            upButton.connect('clicked', () => moveRow(-1));
-            downButton.connect('clicked', () => moveRow(1));
+            tabOrderSignals.connect(upButton, 'clicked', () => moveRow(-1));
+            tabOrderSignals.connect(downButton, 'clicked', () => moveRow(1));
 
             buttonBox.append(upButton);
             buttonBox.append(downButton);
@@ -239,18 +238,18 @@ export function addPreferenceTabManagement({ page, settings, window }) {
             css_classes: ['destructive-action'],
         });
 
-        resetButton.connect('clicked', () => {
+        tabOrderSignals.connect(resetButton, 'clicked', () => {
             const defaultValueVariant = settings.get_default_value('tab-order');
             settings.set_strv('tab-order', defaultValueVariant.get_strv());
         });
         resetRow.add_suffix(resetButton);
     };
 
-    signalIds.push(settings.connect('changed::tab-order', populateTabOrderList));
+    signals.connect(settings, 'changed::tab-order', populateTabOrderList);
 
     Object.values(TAB_VISIBILITY_CONFIG).forEach((config) => {
         if (config.key) {
-            signalIds.push(settings.connect(`changed::${config.key}`, populateTabOrderList));
+            signals.connect(settings, `changed::${config.key}`, populateTabOrderList);
         }
     });
     populateTabOrderList();

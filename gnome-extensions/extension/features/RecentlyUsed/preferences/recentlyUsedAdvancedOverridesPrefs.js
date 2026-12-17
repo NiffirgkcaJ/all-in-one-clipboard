@@ -5,7 +5,7 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
 import { Debouncer } from '../../../shared/utilities/utilityDebouncer.js';
 import { IOJson } from '../../../shared/utilities/utilityIO.js';
 import { Logger } from '../../../shared/utilities/utilityLogger.js';
-import { createNavigationPage, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
+import { createNavigationPage, createPreferenceSignals, presentSubpage } from '../../../shared/preferences/preferenceUtilities.js';
 
 import { RecentlyUsedPolicySettingKeys, RecentlyUsedPolicySettings, RecentlyUsedPolicyTuning } from '../constants/recentlyUsedPolicyConstants.js';
 
@@ -14,20 +14,20 @@ import { RecentlyUsedPolicySettingKeys, RecentlyUsedPolicySettings, RecentlyUsed
  *
  * Navigation starts from the Main Page, continues to Advanced Section Overrides, then opens Definition Detail.
  *
- * @param {Object} options Configuration parameters.
- * @param {Gio.Settings} options.settings Extension settings instance.
- * @param {Adw.PreferencesWindow} options.window Preferences window instance.
- * @param {Adw.PreferencesGroup} options.group Parent group where the row is added.
- * @param {Array<number>} options.signalIds Collector array for settings signal IDs.
- * @param {Array<Debouncer>} options.debouncers Debouncers flushed and destroyed by the parent group.
- * @param {Array<object>} [options.sectionDescriptors] Section descriptors list.
- * @param {Function} options.getRangeFromSchema Function returning schema range by key.
+ * @param {Object} params Configuration parameters.
+ * @param {Adw.PreferencesGroup} params.group Parent group where the overrides row is appended.
+ * @param {import('gi://Gio').Settings} params.settings Extension settings instance.
+ * @param {Adw.PreferencesWindow} params.window Preferences window for navigation.
+ * @param {Array<Debouncer>} params.debouncers Debouncers flushed and destroyed by the parent group.
+ * @param {Array<object>} [params.sectionDescriptors] Section descriptors list.
+ * @param {Function} params.getRangeFromSchema Function returning schema range by key.
  */
-export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group, signalIds, debouncers, sectionDescriptors = [], getRangeFromSchema }) {
+export function addRecentlyUsedAdvancedOverridesPrefs({ group, settings, window, debouncers, sectionDescriptors = [], getRangeFromSchema }) {
     if (!settings || !group || !getRangeFromSchema) {
         return;
     }
 
+    const signals = createPreferenceSignals(window);
     const advancedOverridesKey = RecentlyUsedPolicySettings.ADVANCED_SECTION_OVERRIDES;
     const policyKeys = RecentlyUsedPolicySettings;
 
@@ -289,7 +289,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
     };
 
     const watchForDisabledExpansion = (expander, isSyncingRef) => {
-        expander.connect('notify::expanded', () => {
+        signals.connect(expander, 'notify::expanded', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -310,7 +310,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         });
         addRowToContainer(container, row);
 
-        row.connect('notify::selected', () => {
+        signals.connect(row, 'notify::selected', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -352,7 +352,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         }, RecentlyUsedPolicyTuning.OVERRIDE_SPIN_ROW_DEBOUNCE_MS);
         debouncers.push(debouncer);
 
-        row.adjustment.connect('value-changed', () => {
+        signals.connect(row.adjustment, 'value-changed', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -405,7 +405,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
     });
     advancedNav.content.add(advancedGroup);
 
-    advancedOverridesRow.connect('activated', () => {
+    signals.connect(advancedOverridesRow, 'activated', () => {
         presentSubpage(advancedOverridesRow, advancedNav.page, window);
     });
 
@@ -451,7 +451,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
             subtitle: _('When disabled, this definition uses global policy.'),
         });
         detailGroup.add(sectionEnabledRow);
-        sectionEnabledRow.connect('notify::active', () => {
+        signals.connect(sectionEnabledRow, 'notify::active', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -505,7 +505,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         });
         addRowToContainer(detailGroup, limitPolicyByContextExpander);
         watchForDisabledExpansion(limitPolicyByContextExpander, isSyncingRef);
-        limitPolicyByContextExpander.connect('notify::enable-expansion', () => {
+        signals.connect(limitPolicyByContextExpander, 'notify::enable-expansion', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -551,7 +551,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         });
         addRowToContainer(detailGroup, displayByViewExpander);
         watchForDisabledExpansion(displayByViewExpander, isSyncingRef);
-        displayByViewExpander.connect('notify::enable-expansion', () => {
+        signals.connect(displayByViewExpander, 'notify::enable-expansion', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -597,7 +597,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         });
         addRowToContainer(detailGroup, visibleItemsByViewExpander);
         watchForDisabledExpansion(visibleItemsByViewExpander, isSyncingRef);
-        visibleItemsByViewExpander.connect('notify::enable-expansion', () => {
+        signals.connect(visibleItemsByViewExpander, 'notify::enable-expansion', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -643,7 +643,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         });
         addRowToContainer(detailGroup, windowByViewExpander);
         watchForDisabledExpansion(windowByViewExpander, isSyncingRef);
-        windowByViewExpander.connect('notify::enable-expansion', () => {
+        signals.connect(windowByViewExpander, 'notify::enable-expansion', () => {
             if (isSyncingRef.get()) {
                 return;
             }
@@ -819,7 +819,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
         advancedGroup.add(definitionRow);
 
         const detail = createSectionDetailPage(descriptor);
-        definitionRow.connect('activated', () => {
+        signals.connect(definitionRow, 'activated', () => {
             presentSubpage(definitionRow, detail.page, window);
         });
 
@@ -834,7 +834,7 @@ export function addRecentlyUsedAdvancedOverridesPrefs({ settings, window, group,
     advancedWatchKeys.add(advancedOverridesKey);
 
     advancedWatchKeys.forEach((key) => {
-        signalIds.push(settings.connect(`changed::${key}`, refreshAll));
+        signals.connect(settings, `changed::${key}`, refreshAll);
     });
 
     refreshAll();

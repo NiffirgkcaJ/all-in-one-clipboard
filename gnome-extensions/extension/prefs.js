@@ -78,8 +78,8 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
 
         addPreferenceGeneral({ page: generalPage, settings, window });
         addPreferenceTabManagement({ page: generalPage, settings, window });
-        addPreferenceKeyboardShortcuts({ page: generalPage, settings });
-        addPreferenceGridLayout({ page: generalPage, settings });
+        addPreferenceKeyboardShortcuts({ page: generalPage, settings, window });
+        addPreferenceGridLayout({ page: generalPage, settings, window });
 
         // Features Page
         const featuresPage = new Adw.PreferencesPage({
@@ -92,7 +92,7 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
         addPreferenceMultiSelection({ page: featuresPage, settings, window });
         addPreferenceRecentItems({ page: featuresPage, settings });
         addPreferenceRecentlyUsedSettings({ page: featuresPage, settings, window });
-        addPreferenceEmojiSettings({ page: featuresPage, settings });
+        addPreferenceEmojiSettings({ page: featuresPage, settings, window });
         addPreferenceGifSettings({ page: featuresPage, settings, window, path: this.path, dir: this.dir });
         addPreferenceClipboardSettings({ page: featuresPage, settings, window });
 
@@ -103,7 +103,7 @@ export default class AllInOneClipboardPreferences extends ExtensionPreferences {
         });
         window.add(advancedPage);
 
-        addPreferenceExclusions({ page: advancedPage, settings });
+        addPreferenceExclusions({ page: advancedPage, settings, window });
         addPreferenceDataManagement({ page: advancedPage, settings, window });
         addPreferenceSettingsManagement({ page: advancedPage, settings, window });
     }
