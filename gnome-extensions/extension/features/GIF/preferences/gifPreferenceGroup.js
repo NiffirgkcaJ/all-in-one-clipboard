@@ -28,17 +28,8 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
     page.add(group);
 
     // GIF Provider
-    let extPath = path;
-    if (!extPath && dir) {
-        extPath = dir.get_path();
-    }
-
-    const registry = new GifProviderRegistry(extPath, null, settings);
-
-    const providerList = [_('Disabled')];
-    const providerIds = ['none'];
-    const providerMeta = { none: { hasProxy: false } };
-    const providerModel = new Gtk.StringList({ strings: providerList });
+    const providers = [{ id: 'none', name: _('Disabled'), hasProxy: false }];
+    const providerModel = new Gtk.StringList({ strings: providers.map((provider) => provider.name) });
     let isUpdatingProviderRow = false;
 
     const providerRow = new Adw.ComboRow({
@@ -48,21 +39,45 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
     });
     group.add(providerRow);
 
-    const currentProviderId = settings.get_string('gif-provider');
-    let initialIndex = providerIds.indexOf(currentProviderId);
-    if (initialIndex === -1) initialIndex = 0; // Default to Disabled if not found
-    providerRow.set_selected(initialIndex);
+    const updateProviderFromSettings = () => {
+        const providerId = settings.get_string('gif-provider');
+        const index = providers.findIndex((provider) => provider.id === providerId);
+        const selectedIndex = index === -1 ? 0 : index;
+
+        if (providerRow.selected !== selectedIndex) {
+            isUpdatingProviderRow = true;
+            providerRow.selected = selectedIndex;
+            isUpdatingProviderRow = false;
+        }
+    };
+
+    const loadProviderModel = async () => {
+        const registry = new GifProviderRegistry(path || dir.get_path(), null, settings);
+        await registry.loadProviders();
+
+        if (!window.get_realized()) return;
+
+        registry.getAvailableProviders().forEach((provider) => {
+            providers.push(provider);
+            providerModel.append(provider.name);
+        });
+        updateProviderFromSettings();
+    };
+
+    signals.connect(settings, 'changed::gif-provider', updateProviderFromSettings);
+    updateProviderFromSettings();
 
     signals.connect(providerRow, 'notify::selected', () => {
         if (isUpdatingProviderRow) return;
 
-        const index = providerRow.get_selected();
-        if (index >= 0 && index < providerIds.length) {
-            const newId = providerIds[index];
-            if (settings.get_string('gif-provider') !== newId) {
-                settings.set_string('gif-provider', newId);
-            }
+        const provider = providers[providerRow.selected];
+        if (provider && settings.get_string('gif-provider') !== provider.id) {
+            settings.set_string('gif-provider', provider.id);
         }
+    });
+
+    signals.connect(window, 'realize', () => {
+        loadProviderModel().catch((e) => Logger.warn(`Failed to load GIF providers in preferences: ${e.message}`));
     });
 
     // API Key
@@ -73,15 +88,11 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
 
     settings.bind('gif-custom-api-key', apiKeyRow, 'text', Gio.SettingsBindFlags.DEFAULT);
 
-    const updateProviderUI = () => {
-        const index = providerRow.get_selected();
-        const providerId = providerIds[index];
-        const isNone = providerId === 'none';
-        const hasProxy = providerMeta[providerId]?.hasProxy;
+    const updateApiKeyRow = () => {
+        const provider = providers[providerRow.selected];
+        apiKeyRow.set_visible(provider.id !== 'none');
 
-        apiKeyRow.set_visible(!isNone);
-
-        if (hasProxy) {
+        if (provider.hasProxy) {
             apiKeyRow.set_title(_('API Key (Optional)'));
             apiKeyRow.set_tooltip_text(_('Leave blank to use the built-in default key.'));
         } else {
@@ -90,30 +101,8 @@ export function addPreferenceGifSettings({ page, settings, window, path, dir }) 
         }
     };
 
-    signals.connect(providerRow, 'notify::selected', updateProviderUI);
-    updateProviderUI(); // Initial
-
-    const loadProviderRows = async () => {
-        await registry.loadProviders();
-
-        const providers = registry.getAvailableProviders();
-        providers.forEach((p) => {
-            providerModel.append(p.name);
-            providerIds.push(p.id);
-            providerMeta[p.id] = { hasProxy: p.hasProxy };
-        });
-
-        const loadedProviderId = settings.get_string('gif-provider');
-        const loadedIndex = providerIds.indexOf(loadedProviderId);
-
-        isUpdatingProviderRow = true;
-        providerRow.set_selected(loadedIndex === -1 ? 0 : loadedIndex);
-        isUpdatingProviderRow = false;
-
-        updateProviderUI();
-    };
-
-    loadProviderRows().catch((e) => Logger.warn(`Failed to load GIF providers in preferences: ${e.message}`));
+    signals.connect(providerRow, 'notify::selected', updateApiKeyRow);
+    updateApiKeyRow();
 
     // Paste Behavior
     const pasteBehaviorRow = createStringComboRow({

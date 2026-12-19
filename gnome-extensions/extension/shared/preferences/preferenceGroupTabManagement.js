@@ -53,6 +53,31 @@ export function addPreferenceTabManagement({ page, settings, window }) {
         settings.bind(config.key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
     }
 
+    const recentsRowData = tabVisibilityRows.find((r) => r.name === 'Recently Used');
+    const recentsRowWidget = recentsRowData?.row;
+    const recentsKey = recentsRowData?.config.key;
+
+    const updateTabToggleSensitivity = () => {
+        const states = tabVisibilityRows.map((item) => ({
+            row: item.row,
+            enabled: settings.get_boolean(item.config.key),
+            isRecents: item.row === recentsRowWidget,
+        }));
+
+        const enabledCount = states.filter((state) => state.enabled).length;
+
+        states.forEach((state) => {
+            const isLastOneEnabled = enabledCount === 1 && state.enabled;
+
+            if (state.isRecents) {
+                const alwaysShowTabs = settings.get_boolean('always-show-main-tab');
+                state.row.set_sensitive(!isLastOneEnabled && alwaysShowTabs);
+            } else {
+                state.row.set_sensitive(!isLastOneEnabled);
+            }
+        });
+    };
+
     // Tab Bar Behavior
     const tabBarExpander = new Adw.ExpanderRow({
         title: _('Tab Bar Behavior'),
@@ -77,63 +102,43 @@ export function addPreferenceTabManagement({ page, settings, window }) {
     tabBarExpander.add_row(hideLastMainTabRow);
 
     // Default Tab
+    let visibleTabs = [];
+    let isUpdatingDefaultTabRow = false;
+
     const defaultTabRow = new Adw.ComboRow({
         title: _('Default Tab'),
         subtitle: _('The tab that opens when you first open the menu.'),
     });
     group.add(defaultTabRow);
 
-    const recentsRowData = tabVisibilityRows.find((r) => r.name === 'Recently Used');
-    const recentsRowWidget = recentsRowData?.row;
-    const recentsKey = recentsRowData?.config.key;
+    const updateDefaultTabFromSettings = () => {
+        const defaultTab = settings.get_string('default-tab');
+        const index = visibleTabs.indexOf(defaultTab);
+        const selectedIndex = index === -1 ? 0 : index;
 
-    let visibleTabsForModel = [];
-
-    const updateTabToggleSensitivity = () => {
-        const states = tabVisibilityRows.map((item) => ({
-            row: item.row,
-            enabled: settings.get_boolean(item.config.key),
-            isRecents: item.row === recentsRowWidget,
-        }));
-
-        const enabledCount = states.filter((state) => state.enabled).length;
-
-        states.forEach((state) => {
-            const isLastOneEnabled = enabledCount === 1 && state.enabled;
-
-            if (state.isRecents) {
-                const alwaysShowTabs = settings.get_boolean('always-show-main-tab');
-                state.row.set_sensitive(!isLastOneEnabled && alwaysShowTabs);
-            } else {
-                state.row.set_sensitive(!isLastOneEnabled);
-            }
-        });
+        if (defaultTabRow.selected !== selectedIndex) {
+            isUpdatingDefaultTabRow = true;
+            defaultTabRow.selected = selectedIndex;
+            isUpdatingDefaultTabRow = false;
+        }
     };
 
     const updateDefaultTabModel = () => {
-        const currentDefault = settings.get_string('default-tab');
-        const tabOrder = settings.get_strv('tab-order');
-        visibleTabsForModel = [];
-
-        tabOrder.forEach((originalTabName) => {
-            const config = TAB_VISIBILITY_CONFIG[originalTabName];
-            if (!config || settings.get_boolean(config.key)) {
-                visibleTabsForModel.push({
-                    original: originalTabName,
-                    translated: _(originalTabName),
-                });
-            }
+        const defaultTab = settings.get_string('default-tab');
+        const wasVisible = visibleTabs.includes(defaultTab);
+        visibleTabs = settings.get_strv('tab-order').filter((name) => {
+            const config = TAB_VISIBILITY_CONFIG[name];
+            return !config || settings.get_boolean(config.key);
         });
 
-        defaultTabRow.set_model(new Gtk.StringList({ strings: visibleTabsForModel.map((t) => t.translated) }));
-        const newIndex = visibleTabsForModel.findIndex((t) => t.original === currentDefault);
+        isUpdatingDefaultTabRow = true;
+        defaultTabRow.model = new Gtk.StringList({ strings: visibleTabs.map((name) => _(name)) });
+        isUpdatingDefaultTabRow = false;
 
-        if (newIndex > -1) {
-            defaultTabRow.set_selected(newIndex);
-        } else if (visibleTabsForModel.length > 0) {
-            const newDefault = visibleTabsForModel[0].original;
-            settings.set_string('default-tab', newDefault);
-            defaultTabRow.set_selected(0);
+        if (wasVisible && visibleTabs.length > 0 && !visibleTabs.includes(defaultTab)) {
+            settings.set_string('default-tab', visibleTabs[0]);
+        } else {
+            updateDefaultTabFromSettings();
         }
     };
 
@@ -150,18 +155,17 @@ export function addPreferenceTabManagement({ page, settings, window }) {
     });
     signals.connect(settings, 'changed::always-show-main-tab', handleSettingsChange);
     signals.connect(settings, 'changed::tab-order', updateDefaultTabModel);
+    signals.connect(settings, 'changed::default-tab', updateDefaultTabFromSettings);
+    handleSettingsChange();
 
     signals.connect(defaultTabRow, 'notify::selected', () => {
-        const selectedIndex = defaultTabRow.get_selected();
-        if (selectedIndex >= 0 && selectedIndex < visibleTabsForModel.length) {
-            const selectedOriginalName = visibleTabsForModel[selectedIndex].original;
-            if (settings.get_string('default-tab') !== selectedOriginalName) {
-                settings.set_string('default-tab', selectedOriginalName);
-            }
+        if (isUpdatingDefaultTabRow) return;
+
+        const defaultTab = visibleTabs[defaultTabRow.selected];
+        if (defaultTab && settings.get_string('default-tab') !== defaultTab) {
+            settings.set_string('default-tab', defaultTab);
         }
     });
-
-    handleSettingsChange();
 
     // Tab Order
     const tabOrderExpander = new Adw.ExpanderRow({
