@@ -360,6 +360,7 @@ export const MenuIndicator = GObject.registerClass(
             });
             this._settingsSignalIds = [];
 
+            this.menu.close({ animate: false });
             MenuNavigationService.unregisterController();
 
             if (this._tabBar) {

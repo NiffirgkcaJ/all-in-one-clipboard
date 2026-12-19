@@ -239,6 +239,9 @@ export default class AllInOneClipboardExtension extends Extension {
         this._indicator = new MenuIndicator(this._settings, this, this._clipboardManager);
         Main.panel.addToStatusArea(this.uuid, this._indicator, 1);
 
+        // The panel's open-state handler keeps destroyed menus alive.
+        this._indicator.menu.connect('destroy', (menu) => menu.disconnectObject(Main.panel));
+
         this._updateIndicatorVisibility();
 
         this._settingsSignalIds.push(this._settings.connect('changed::hide-panel-icon', () => this._updateIndicatorVisibility()));
