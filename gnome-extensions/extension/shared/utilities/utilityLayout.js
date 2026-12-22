@@ -335,9 +335,7 @@ function _syncActorAxis(actor, axis, value) {
     if (value === undefined || value === null) return;
 
     Logger.assert(typeof value === 'number' && Number.isFinite(value) && value >= 0, `syncActorGeometry requires non-negative numeric ${axis}.`, 'UtilityLayout');
-    if (actor[axis] !== value) {
-        actor[axis] = value;
-    }
+    actor[axis] = value;
 }
 
 /**

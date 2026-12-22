@@ -113,7 +113,6 @@ export const CategorizedItemViewer = GObject.registerClass(
             this._currentSearchText = '';
             this._lastActiveTabBeforeSearch = null;
             this._gridAllButtons = [];
-            this._setActiveCategoryTimeoutId = 0;
             this._yieldTimeoutId = 0;
             this._scrollIdleId = 0;
             this._initIdleId = 0;
@@ -400,7 +399,7 @@ export const CategorizedItemViewer = GObject.registerClass(
             if (newIndex < 0) newIndex += tabs.length;
 
             const targetId = tabs[newIndex];
-            this._setActiveCategory(targetId);
+            this._setActiveCategory(targetId, { focus: true });
 
             if (this._config.enableTabScrolling && this._categoryButtons[targetId]) {
                 const button = this._categoryButtons[targetId];
@@ -867,7 +866,7 @@ export const CategorizedItemViewer = GObject.registerClass(
                         scrollToItemCentered(this._categoryTabScrollView, button);
                     }
                 });
-                button.connect('clicked', () => this._setActiveCategory(tabId));
+                button.connect('clicked', () => this._setActiveCategory(tabId, { focus: true }));
                 this._categoryTabBar.add_child(button);
                 this._categoryButtons[tabId] = button;
             }
@@ -969,12 +968,13 @@ export const CategorizedItemViewer = GObject.registerClass(
         /**
          * Sets the active category, updates the UI, and triggers a grid re-render.
          * @param {string} id The ID of the category to activate.
+         * @param {Object} [options] Additional options.
+         * @param {boolean} [options.focus=false] Whether to focus the search entry.
          * @private
          */
-        _setActiveCategory(id) {
-            if (this._currentSearchText && this._searchComponent) {
-                this._searchComponent.clearSearch();
-            }
+        _setActiveCategory(id, { focus = false } = {}) {
+            this._searchComponent.setSearchText('', { focus });
+
             if (this._activeCategory === id) return;
             this._activeCategory = id;
             this._lastActiveTabBeforeSearch = id;
@@ -987,15 +987,6 @@ export const CategorizedItemViewer = GObject.registerClass(
             }
 
             this._applyFiltersAndRenderGrid();
-
-            if (this._setActiveCategoryTimeoutId) GLib.source_remove(this._setActiveCategoryTimeoutId);
-            this._setActiveCategoryTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE, 100, () => {
-                if (this._searchComponent) {
-                    this._searchComponent.grabFocus();
-                }
-                this._setActiveCategoryTimeoutId = 0;
-                return GLib.SOURCE_REMOVE;
-            });
         }
 
         /**
@@ -1184,10 +1175,6 @@ export const CategorizedItemViewer = GObject.registerClass(
          * @private
          */
         _clearGLibSources() {
-            if (this._setActiveCategoryTimeoutId) {
-                GLib.source_remove(this._setActiveCategoryTimeoutId);
-                this._setActiveCategoryTimeoutId = 0;
-            }
             if (this._yieldTimeoutId) {
                 GLib.source_remove(this._yieldTimeoutId);
                 this._yieldTimeoutId = 0;
