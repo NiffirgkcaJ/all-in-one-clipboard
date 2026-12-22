@@ -399,7 +399,7 @@ export const CategorizedItemViewer = GObject.registerClass(
             if (newIndex < 0) newIndex += tabs.length;
 
             const targetId = tabs[newIndex];
-            this._setActiveCategory(targetId, { focus: true });
+            this._onCategorySelected(targetId);
 
             if (this._config.enableTabScrolling && this._categoryButtons[targetId]) {
                 const button = this._categoryButtons[targetId];
@@ -866,7 +866,7 @@ export const CategorizedItemViewer = GObject.registerClass(
                         scrollToItemCentered(this._categoryTabScrollView, button);
                     }
                 });
-                button.connect('clicked', () => this._setActiveCategory(tabId, { focus: true }));
+                button.connect('clicked', () => this._onCategorySelected(tabId));
                 this._categoryTabBar.add_child(button);
                 this._categoryButtons[tabId] = button;
             }
@@ -966,16 +966,28 @@ export const CategorizedItemViewer = GObject.registerClass(
         }
 
         /**
-         * Sets the active category, updates the UI, and triggers a grid re-render.
-         * @param {string} id The ID of the category to activate.
-         * @param {Object} [options] Additional options.
-         * @param {boolean} [options.focus=false] Whether to focus the search entry.
+         * Clears the search when a category is selected by click or shortcut.
+         * @param {string} id The ID of the selected category.
          * @private
          */
-        _setActiveCategory(id, { focus = false } = {}) {
-            this._searchComponent.setSearchText('', { focus });
+        _onCategorySelected(id) {
+            this._searchComponent.clearSearch();
 
-            if (this._activeCategory === id) return;
+            if (this._activeCategory === id) {
+                this._searchDebouncer.flush();
+                return;
+            }
+
+            this._setActiveCategory(id);
+        }
+
+        /**
+         * Sets the active category, updates the UI, and triggers a grid re-render.
+         * @param {string} id The ID of the category to activate.
+         * @private
+         */
+        _setActiveCategory(id) {
+            this._searchDebouncer.cancel();
             this._activeCategory = id;
             this._lastActiveTabBeforeSearch = id;
 
