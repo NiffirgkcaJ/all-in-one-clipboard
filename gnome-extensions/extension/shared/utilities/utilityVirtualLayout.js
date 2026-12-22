@@ -10,7 +10,6 @@ import { easeAdjustment, getActorScrollOffset, getFocusedItemId } from './utilit
 
 const VirtualLayoutTiming = {
     RELAYOUT_DEBOUNCE_MS: 100,
-    RENDER_TIMEOUT_MS: 100,
     RECONCILE_ANIMATION_MS: 200,
 };
 
@@ -52,10 +51,8 @@ export const BaseVirtualLayout = GObject.registerClass(
             this._lastRenderSession = null;
             this._lastLayoutWidth = -1;
 
-            this._pendingAllocationId = 0;
-            this._pendingTimeoutId = 0;
+            this._pendingRenderIdleId = 0;
             this._relayoutTimeoutId = 0;
-            this._reconcileIdleId = 0;
             this._scrollIdleId = 0;
             this._targetScrollTimeoutId = 0;
             this._focusTimeoutId = 0;
@@ -64,7 +61,6 @@ export const BaseVirtualLayout = GObject.registerClass(
             this._pendingFocusItemId = null;
             this._pendingFocusTargetFinder = null;
             this._pendingRelayoutOnMap = false;
-            this._renderGeneration = 0;
 
             this._virtualizationEnabled = Boolean(virtualization);
             this._virtualOverscanPx = virtualOverscanPx;
@@ -74,6 +70,7 @@ export const BaseVirtualLayout = GObject.registerClass(
             this._keyPressSignalId = this.connect('key-press-event', this.handleKeyPress.bind(this));
             this._notifyMappedId = this.connect('notify::mapped', () => this._flushPendingRelayoutOnMap());
             this._notifyVisibleId = this.connect('notify::visible', () => this._flushPendingRelayoutOnMap());
+            this.connect('destroy', () => this._onDestroy());
         }
 
         /**
@@ -110,14 +107,13 @@ export const BaseVirtualLayout = GObject.registerClass(
                     });
                 }
 
-                if (this._pendingItems.length > 0) {
-                    const pending = this._pendingItems;
-                    this._pendingItems = [];
-                    this._cleanupPendingCallbacks();
-                    this.addItems(pending, this._lastRenderSession);
-                } else if (this._items.length > 0) {
+                if (this._items.length > 0) {
                     this._scheduleRelayout();
                 }
+            }
+
+            if (newWidth > 0 && this.hasPendingItems()) {
+                this._schedulePendingRender();
             }
 
             for (const child of this.get_children()) {
@@ -204,8 +200,8 @@ export const BaseVirtualLayout = GObject.registerClass(
             this._lastRenderSession = renderSession;
             const prepped = items.map(this._prepareItemFn);
 
-            if (!this._isValidWidth()) {
-                this._deferRender(prepped, renderSession);
+            if (this.shouldDeferLoading()) {
+                this._pendingItems.push(...prepped);
                 return;
             }
 
@@ -225,9 +221,8 @@ export const BaseVirtualLayout = GObject.registerClass(
             this._lastRenderSession = renderSession;
             const prepped = items.map(this._prepareItemFn);
 
-            if (!this._isValidWidth()) {
-                this.clear();
-                this._deferRender(prepped, renderSession);
+            if (this.shouldDeferLoading()) {
+                this._pendingItems = prepped;
                 return;
             }
 
@@ -316,7 +311,6 @@ export const BaseVirtualLayout = GObject.registerClass(
          */
         clear() {
             this._items = [];
-            this._pendingItems = [];
             this._lastRenderSession = null;
 
             if (this._targetScrollTimeoutId) {
@@ -325,19 +319,14 @@ export const BaseVirtualLayout = GObject.registerClass(
             }
             this._targetScrollValue = null;
 
-            if (this._reconcileIdleId) {
-                GLib.source_remove(this._reconcileIdleId);
-                this._reconcileIdleId = 0;
-            }
+            this._cancelPendingRender();
 
             if (this._scrollIdleId) {
                 GLib.source_remove(this._scrollIdleId);
                 this._scrollIdleId = 0;
             }
 
-            this._cleanupPendingCallbacks();
-            this._cancelScheduledRelayout();
-            this._renderGeneration = (this._renderGeneration || 0) + 1;
+            this._cancelRelayout();
             this._pendingRelayoutOnMap = false;
 
             if (this._virtualEngine) {
@@ -670,68 +659,37 @@ export const BaseVirtualLayout = GObject.registerClass(
         }
 
         /**
-         * Defer rendering until valid allocated width is available.
+         * Render pending items after allocation to avoid invalidating the current layout pass.
          *
-         * @param {Array<Object>} items Items to render.
-         * @param {Object} renderSession Render session object.
          * @private
          */
-        _deferRender(items, renderSession) {
-            this._pendingItems.push(...items);
+        _schedulePendingRender() {
+            if (this._pendingRenderIdleId) return;
 
-            if (this._pendingAllocationId || this._pendingTimeoutId) {
-                return;
-            }
+            this._pendingRenderIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                this._pendingRenderIdleId = 0;
+                if (!this.hasPendingItems()) return GLib.SOURCE_REMOVE;
 
-            this._renderGeneration = (this._renderGeneration || 0) + 1;
-            const currentGeneration = this._renderGeneration;
-
-            const tryRender = () => {
-                this._cleanupPendingCallbacks();
-                if (currentGeneration !== this._renderGeneration) return;
-
-                if (this._isValidWidth() && this._pendingItems.length > 0) {
-                    const itemsToRender = this._pendingItems;
-                    this._pendingItems = [];
-                    this.addItems(itemsToRender, renderSession);
+                this._items = this._pendingItems;
+                this._pendingItems = [];
+                if (this._virtualEngine) {
+                    this._virtualEngine.reconcileItems(this._items);
                 }
-            };
-
-            this._pendingAllocationId = this.connect('notify::width', tryRender);
-
-            this._pendingTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, VirtualLayoutTiming.RENDER_TIMEOUT_MS, () => {
-                this._pendingTimeoutId = 0;
-                tryRender();
                 return GLib.SOURCE_REMOVE;
             });
         }
 
         /**
-         * Clean up pending deferral callbacks.
+         * Cancel the scheduled render and discard queued items.
          *
          * @private
          */
-        _cleanupPendingCallbacks() {
-            if (this._pendingTimeoutId) {
-                GLib.source_remove(this._pendingTimeoutId);
-                this._pendingTimeoutId = 0;
-            }
+        _cancelPendingRender() {
+            this._pendingItems = [];
+            if (!this._pendingRenderIdleId) return;
 
-            if (this._pendingAllocationId) {
-                this.disconnect(this._pendingAllocationId);
-                this._pendingAllocationId = 0;
-            }
-        }
-
-        /**
-         * Cancel scheduled relayout timeout.
-         *
-         * @private
-         */
-        _cancelScheduledRelayout() {
-            if (!this._relayoutTimeoutId) return;
-            GLib.source_remove(this._relayoutTimeoutId);
-            this._relayoutTimeoutId = 0;
+            GLib.source_remove(this._pendingRenderIdleId);
+            this._pendingRenderIdleId = 0;
         }
 
         /**
@@ -772,7 +730,7 @@ export const BaseVirtualLayout = GObject.registerClass(
                 return;
             }
 
-            this._cancelScheduledRelayout();
+            this._cancelRelayout();
             this._relayoutTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, VirtualLayoutTiming.RELAYOUT_DEBOUNCE_MS, () => {
                 this._relayoutTimeoutId = 0;
 
@@ -793,6 +751,17 @@ export const BaseVirtualLayout = GObject.registerClass(
         }
 
         /**
+         * Cancel scheduled relayout timeout.
+         *
+         * @private
+         */
+        _cancelRelayout() {
+            if (!this._relayoutTimeoutId) return;
+            GLib.source_remove(this._relayoutTimeoutId);
+            this._relayoutTimeoutId = 0;
+        }
+
+        /**
          * Flush pending relayout when widget becomes mapped.
          *
          * @private
@@ -808,19 +777,18 @@ export const BaseVirtualLayout = GObject.registerClass(
         // ========================================================================
 
         /**
-         * Clean up resources on destruction.
+         * Release layout resources when the widget or its parent is destroyed.
+         *
+         * @private
          */
-        destroy() {
+        _onDestroy() {
             if (this._targetScrollTimeoutId) {
                 GLib.source_remove(this._targetScrollTimeoutId);
                 this._targetScrollTimeoutId = 0;
             }
             this._targetScrollValue = null;
 
-            if (this._reconcileIdleId) {
-                GLib.source_remove(this._reconcileIdleId);
-                this._reconcileIdleId = 0;
-            }
+            this._cancelPendingRender();
 
             if (this._scrollIdleId) {
                 GLib.source_remove(this._scrollIdleId);
@@ -832,20 +800,7 @@ export const BaseVirtualLayout = GObject.registerClass(
                 this._focusTimeoutId = 0;
             }
 
-            if (this._pendingTimeoutId) {
-                GLib.source_remove(this._pendingTimeoutId);
-                this._pendingTimeoutId = 0;
-            }
-
-            if (this._relayoutTimeoutId) {
-                GLib.source_remove(this._relayoutTimeoutId);
-                this._relayoutTimeoutId = 0;
-            }
-
-            if (this._pendingAllocationId) {
-                this.disconnect(this._pendingAllocationId);
-                this._pendingAllocationId = 0;
-            }
+            this._cancelRelayout();
 
             if (this._keyPressSignalId) {
                 this.disconnect(this._keyPressSignalId);
@@ -867,8 +822,6 @@ export const BaseVirtualLayout = GObject.registerClass(
             if (this._virtualEngine) {
                 this._virtualEngine.dispose();
             }
-            this.destroy_all_children();
-            super.destroy();
         }
     },
 );
