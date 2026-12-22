@@ -95,9 +95,11 @@ export class GifRuntimeService {
      * @returns {Promise<void>} Resolves when the initial load finishes.
      */
     async loadInitialData() {
+        const session = this._fetchService.startCategorySession();
+
         try {
             await this._gifManager.ensureReady();
-            if (!this._headerView) return;
+            if (!this._headerView || session.is_cancelled()) return;
 
             this._updateProviderBranding();
             this._headerView.clearCategories();
@@ -125,14 +127,14 @@ export class GifRuntimeService {
                 this._contentView.showInfoState(_('No categories available.'));
             }
 
-            const categories = await this._fetchService.fetchCategories();
-            if (!this._headerView || !categories) return;
+            const categories = await this._fetchService.fetchCategories(session);
+            if (!this._headerView || session.is_cancelled() || !categories) return;
 
             for (const category of categories) {
                 this._headerView.addCategoryButton(category);
             }
         } catch (e) {
-            if (!this._contentView) return;
+            if (!this._contentView || session.is_cancelled()) return;
 
             this._contentView.showErrorState(e.message);
         }
@@ -174,11 +176,15 @@ export class GifRuntimeService {
     // ========================================================================
 
     /**
-     * Reloads the visible tab when the provider changes.
+     * Reloads the provider now or when the hidden tab reopens.
      * @private
      */
     _onProviderChanged() {
-        if (!this._contentView.mapped) return;
+        if (!this._contentView.mapped) {
+            this._fetchService.cancelCategorySession();
+            this._provider = null;
+            return;
+        }
 
         this._provider = this._settings.get_string(GifSettings.PROVIDER_KEY);
         this.loadInitialData();

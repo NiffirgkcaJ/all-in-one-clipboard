@@ -96,9 +96,13 @@ export class GifGenericProvider {
 
         try {
             const json = await this._httpService.fetchJson(url, cancellable);
+            if (cancellable && cancellable.is_cancelled()) return [];
+
             return this._parseCategories(json);
         } catch (e) {
-            Logger.warn(`Failed to fetch categories: ${e.message}`);
+            if (!cancellable || !cancellable.is_cancelled()) {
+                Logger.warn(`Failed to fetch categories: ${e.message}`);
+            }
             return [];
         }
     }

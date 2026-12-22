@@ -7,7 +7,7 @@ import { Logger } from '../../../shared/utilities/utilityLogger.js';
 /**
  * GifFetchService
  *
- * Manages GIF requests and pagination for the active session.
+ * Manages provider categories separately from paginated GIF results.
  *
  * @fires results-loaded Emitted with results, the append flag, and the query text.
  * @fires error-occurred Emitted with the error message.
@@ -33,6 +33,7 @@ export const GifFetchService = GObject.registerClass(
             super();
             this._gifManager = gifManager;
             this._currentSession = null;
+            this._categorySession = null;
             this._isLoading = false;
             this._paginationQuery = null;
             this._nextOffset = null;
@@ -75,13 +76,36 @@ export const GifFetchService = GObject.registerClass(
         }
 
         /**
+         * Starts a session for the provider's category list.
+         * @returns {Gio.Cancellable} The active category session.
+         */
+        startCategorySession() {
+            this.cancelCategorySession();
+            this._categorySession = new Gio.Cancellable();
+            return this._categorySession;
+        }
+
+        /**
+         * Cancels the active category session.
+         */
+        cancelCategorySession() {
+            if (this._categorySession) {
+                this._categorySession.cancel();
+                this._categorySession = null;
+            }
+        }
+
+        /**
          * Fetches available categories from the provider.
+         * @param {Gio.Cancellable} session The active category session.
          * @returns {Promise<Array|null>} The fetched categories or null.
          */
-        async fetchCategories() {
+        async fetchCategories(session) {
             try {
-                return await this._gifManager.getCategories();
+                return await this._gifManager.getCategories(session);
             } catch (e) {
+                if (session.is_cancelled()) return null;
+
                 Logger.warn(`Could not fetch GIF categories: ${e.message}`);
                 return null;
             }
@@ -177,10 +201,11 @@ export const GifFetchService = GObject.registerClass(
         // ========================================================================
 
         /**
-         * Cancels the active session and releases the manager.
+         * Cancels both sessions and releases the manager.
          */
         destroy() {
             this.cancelSession();
+            this.cancelCategorySession();
             this._gifManager = null;
         }
     },
