@@ -176,10 +176,16 @@ export class GifRuntimeService {
     // ========================================================================
 
     /**
-     * Reloads the provider now or when the hidden tab reopens.
+     * Cancels pending results and reloads the provider now or when the hidden tab reopens.
      * @private
      */
     _onProviderChanged() {
+        if (this._searchService.isActive()) {
+            this._searchService.clearSearch({ restoreCategory: false });
+        } else {
+            this._fetchService.cancelSession();
+        }
+
         if (!this._contentView.mapped) {
             this._fetchService.cancelCategorySession();
             this._provider = null;

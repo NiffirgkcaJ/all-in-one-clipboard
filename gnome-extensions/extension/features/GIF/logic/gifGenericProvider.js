@@ -60,6 +60,8 @@ export class GifGenericProvider {
         });
 
         const json = await this._httpService.fetchJson(url, cancellable);
+        if (cancellable && cancellable.is_cancelled()) return { results: [], next_offset: null };
+
         return this._parseResponse(json);
     }
 
@@ -79,6 +81,8 @@ export class GifGenericProvider {
         });
 
         const json = await this._httpService.fetchJson(url, cancellable);
+        if (cancellable && cancellable.is_cancelled()) return { results: [], next_offset: null };
+
         return this._parseResponse(json);
     }
 
