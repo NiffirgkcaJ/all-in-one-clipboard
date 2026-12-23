@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-14 17:40+0000\n"
+"POT-Creation-Date: 2026-12-23 03:46+0000\n"
 "PO-Revision-Date: 2026-06-26 15:50+0800\n"
 "Last-Translator: adinlead <adinlead@sina.cn>\n"
 "Language-Team: none\n"
@@ -48,7 +48,7 @@ msgstr "打开链接"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:129
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:337
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:120
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:125
 msgid "Paste Link"
 msgstr "粘贴链接"
 
@@ -278,7 +278,7 @@ msgstr "使用按钮对卡片上的操作按钮重新排序。"
 
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:253
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:639
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:231
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
 msgid "Reset Order"
 msgstr "重置顺序"
 
@@ -291,7 +291,7 @@ msgstr "恢复原始操作按钮顺序。"
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:646
 #: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:58
 #: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:201
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:238
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:237
 msgid "Reset"
 msgstr "重置"
 
@@ -885,101 +885,101 @@ msgstr "用于成对表情中的第二个人。"
 msgid "GIF"
 msgstr "GIF"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:23
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:24
 msgid "GIF Settings"
 msgstr "GIF 设置"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:24
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:25
 msgid "To search for GIFs, you must select a provider and provide your own API key."
 msgstr "搜索动图必须选择提供商并提供自己的 API 密钥。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:36
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:37
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:37
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:39
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:40
 msgid "Disabled"
 msgstr "已禁用"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:43
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:44
 msgid "GIF Provider"
 msgstr "GIF 提供商"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:44
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
 msgid "Select the service to use for fetching GIFs."
 msgstr "选择用于获取动图的服务。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:68
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:69
 msgid "API Key"
 msgstr "API 密钥"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:83
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:84
 msgid "API Key (Optional)"
 msgstr "API 密钥（可选）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:84
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
 msgid "Leave blank to use the built-in default key."
 msgstr "留空则使用内置默认密钥。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:86
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:87
 msgid "API Key (Required)"
 msgstr "API 密钥（必填）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:87
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
 msgid "You must provide an API key to use this provider."
 msgstr "使用此提供商必须提供 API 密钥。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:118
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:122
 msgid "Paste Behavior"
 msgstr "粘贴行为"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:119
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
 msgid "Choose how GIFs are pasted."
 msgstr "选择动图的粘贴方式。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:120
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
 msgid "Paste Image"
 msgstr "粘贴图片"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:128
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:133
 msgid "Limit GIF Preview Cache Size"
 msgstr "限制动图预览缓存大小"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:129
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
 msgid "Turn off for an unlimited cache size."
 msgstr "关闭则不限制缓存大小。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:141
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:146
 msgid "Cache Size Limit (MB)"
 msgstr "缓存大小限制（MB）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:142
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
 #, javascript-format
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr "范围：%d-%d MB。默认值：%d MB。"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:139
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:141
 msgid "Search"
 msgstr "搜索"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:145
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:147
 #, javascript-format
 msgid "Search %s..."
 msgstr "搜索 %s..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:145
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:147
 #: gnome-extensions/extension/shared/utilities/utilitySearch.js:57
 msgid "Search..."
 msgstr "搜索..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:245
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:247
 msgid "No recent GIFs."
 msgstr "无最近动图。"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:279
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:282
 msgid "No categories available."
 msgstr "无可用分类。"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:299
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:302
 msgid "No trending GIFs found."
 msgstr "未找到热门动图。"
 
@@ -998,7 +998,7 @@ msgstr ""
 
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:188
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:197
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:857
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:861
 msgid "Recents"
 msgstr "最近"
 
@@ -1017,7 +1017,7 @@ msgid "Kaomoji"
 msgstr "颜文字"
 
 #: gnome-extensions/extension/features/RecentlyUsed/constants/recentlyUsedConstants.js:40
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1077
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1081
 msgid "No recent items yet."
 msgstr "暂无最近项目。"
 
@@ -1087,278 +1087,278 @@ msgstr "剪贴板匹配项"
 msgid "Recently Used"
 msgstr "最近使用"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:62
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:168
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:189
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:200
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:52
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:129
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:152
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:165
 msgid "Limited"
 msgstr "限制"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:63
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:169
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:190
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:201
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:53
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:130
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:153
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:166
 msgid "Unlimited"
 msgstr "无限"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:66
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:213
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:236
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:248
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:56
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:180
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:205
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:219
 msgid "Fixed Window"
 msgstr "固定窗口"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:67
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:214
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:237
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:249
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:57
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:181
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:206
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:220
 msgid "Scroll Window"
 msgstr "滚动窗口"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:83
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:73
 msgid "Grid layout"
 msgstr "网格布局"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:83
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:73
 msgid "List layout"
 msgstr "列表布局"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:85
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:75
 #, javascript-format
 msgid "%s - %s"
 msgstr "%s - %s"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:85
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:75
 msgid "Custom overrides enabled"
 msgstr "已启用自定义覆盖"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:85
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:75
 msgid "Using global defaults"
 msgstr "使用全局默认值"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:351
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:99
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:341
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:58
 #, javascript-format
 msgid "%s Range: %d-%d. Default: %d."
 msgstr "%s 范围：%d-%d。默认值：%d。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:394
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:407
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:425
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:384
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:397
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:415
 msgid "Advanced Section Overrides"
 msgstr "高级分区覆盖"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:395
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:385
 msgid "Open section-level overrides."
 msgstr "打开分区级覆盖设置。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:413
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:403
 msgid "Definitions"
 msgstr "定义"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:414
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:404
 msgid "Choose a section to edit its override definition."
 msgstr "选择一个分区以编辑其覆盖定义。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:426
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:416
 msgid "Unavailable until the extension schema is updated."
 msgstr "扩展架构更新后可用。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:454
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:444
 msgid "Customize this definition without changing global defaults."
 msgstr "自定义此定义，不改变全局默认值。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:460
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:450
 msgid "Enable Custom Overrides"
 msgstr "启用自定义覆盖"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:461
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:451
 msgid "When disabled, this definition uses global policy."
 msgstr "禁用时，此定义使用全局策略。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:503
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:165
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:493
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:126
 msgid "Global Limit Policy"
 msgstr "全局限制策略"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:504
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:166
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:494
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:127
 msgid "Used when custom limit policy by context is disabled."
 msgstr "自定义上下文限制策略禁用时使用。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:512
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:176
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:502
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:137
 msgid "Customize Limit Policy by Context"
 msgstr "按上下文自定义限制策略"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:513
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:177
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:503
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:138
 msgid "Configure browse and search limit policy independently."
 msgstr "分别配置浏览和搜索限制策略。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:529
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:186
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:519
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:149
 msgid "Browse Policy"
 msgstr "浏览策略"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:530
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:187
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:520
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:150
 msgid "Policy applied while browsing (non-search)."
 msgstr "浏览时（非搜索）应用的策略。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:539
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:197
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:529
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:162
 msgid "Search Policy"
 msgstr "搜索策略"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:540
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:198
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:530
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:163
 msgid "Policy applied only when search is enabled."
 msgstr "仅在搜索启用时应用的策略。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:549
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:210
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:539
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:177
 msgid "Global Display Mode"
 msgstr "全局显示模式"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:550
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:211
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:540
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:178
 msgid "Used when custom display mode by view is disabled."
 msgstr "自定义视图显示模式禁用时使用。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:558
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:221
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:548
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:188
 msgid "Customize Display Mode by View"
 msgstr "按视图自定义显示模式"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:559
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:222
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:549
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:189
 msgid "Configure list and grid display mode independently."
 msgstr "分别配置列表和网格显示模式。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:575
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:233
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:565
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:202
 msgid "List Display Mode"
 msgstr "列表显示模式"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:576
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:234
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:566
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:203
 msgid "Display mode for list view."
 msgstr "列表视图的显示模式。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:585
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:245
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:575
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:216
 msgid "Grid Display Mode"
 msgstr "网格显示模式"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:586
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:246
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:576
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:217
 msgid "Display mode for grid view."
 msgstr "网格视图的显示模式。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:596
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:257
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:586
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:228
 msgid "Global Visible Items"
 msgstr "全局可见项目数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:597
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:587
 msgid "Global item cap for grid when custom visible-items by view is disabled."
 msgstr "自定义视图可见项目数禁用时的网格全局上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:597
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:587
 msgid "Global item cap for list when custom visible-items by view is disabled."
 msgstr "自定义视图可见项目数禁用时的列表全局上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:604
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:264
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:594
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:235
 msgid "Customize Visible Items by View"
 msgstr "按视图自定义可见项目数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:605
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:265
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:595
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:236
 msgid "Configure list and grid item caps independently."
 msgstr "分别配置列表和网格的项目上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:622
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:276
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:612
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:247
 msgid "List Visible Items"
 msgstr "列表可见项目数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:623
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:277
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:613
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:248
 msgid "Item cap for list view."
 msgstr "列表视图的项目上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:632
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:284
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:622
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:255
 msgid "Grid Visible Items"
 msgstr "网格可见项目数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:633
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:285
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:623
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:256
 msgid "Item cap for grid view."
 msgstr "网格视图的项目上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:642
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:292
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:632
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:263
 msgid "Global Window Rows"
 msgstr "全局窗口行数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:643
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:633
 msgid "Global row limit for grid when custom window limits by view is disabled."
 msgstr "自定义视图窗口限制禁用时的网格全局行数上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:643
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:633
 msgid "Global row limit for list when custom window limits by view is disabled."
 msgstr "自定义视图窗口限制禁用时的列表全局行数上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:650
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:299
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:640
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:270
 msgid "Customize Window Limits by View"
 msgstr "按视图自定义窗口限制"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:651
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:300
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:641
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:271
 msgid "Configure list and grid window rows and grid columns independently."
 msgstr "分别配置列表和网格的窗口行数及网格列数。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:668
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:311
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:658
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:282
 msgid "List Window Rows"
 msgstr "列表窗口行数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:669
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:312
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:659
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:283
 msgid "Row limit for list view window."
 msgstr "列表视图窗口的行数上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:678
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:319
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:668
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:290
 msgid "Grid Window Rows"
 msgstr "网格窗口行数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:679
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:320
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:669
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:291
 msgid "Row limit for grid view window."
 msgstr "网格视图窗口的行数上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:688
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:327
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:678
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:298
 msgid "Grid Window Columns"
 msgstr "网格窗口列数"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:689
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:328
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:679
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:299
 msgid "Column value for grid view window."
 msgstr "网格视图窗口的列数值。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:698
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:336
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:688
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:307
 msgid "Unlimited Safety Cap"
 msgstr "无限模式安全上限"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:699
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:337
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:689
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:308
 msgid "Hard cap for unlimited mode to protect shell responsiveness."
 msgstr "无限模式的硬性上限，用于保护 Shell 响应性。"
 
@@ -1370,19 +1370,19 @@ msgstr "最近使用设置"
 msgid "Behavior settings for the Recently Used tab."
 msgstr "最近使用标签页的行为设置。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:156
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:115
 msgid "Enable Search in Recently Used"
 msgstr "在最近使用中启用搜索"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:157
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:116
 msgid "Show a global search bar to filter items across Recently Used sections."
 msgstr "显示全局搜索栏以在最近使用分区中过滤项目。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:258
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:229
 msgid "Global item cap for list and grid when custom visible-items by view is disabled."
 msgstr "自定义视图可见项目数禁用时的列表和网格全局上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:293
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:264
 msgid "Global row limit for list and grid when custom window limits by view is disabled."
 msgstr "自定义视图窗口限制禁用时的列表和网格全局行数上限。"
 
@@ -1393,7 +1393,7 @@ msgid "Symbols"
 msgstr "符号"
 
 #: gnome-extensions/extension/prefs.js:74
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:18
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:19
 msgid "General"
 msgstr "常规"
 
@@ -1624,63 +1624,63 @@ msgstr "/路径/到/文件夹或文件://..."
 msgid "Add New Exclusion"
 msgstr "添加新排除项"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:19
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
 msgid "General settings for the extension."
 msgstr "通用设置。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:25
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:26
 msgid "Extension Dimensions"
 msgstr "面板尺寸"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:26
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:27
 msgid "Set custom width and height for the extension menu."
 msgstr "设置插件面板宽度和高度。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:37
 msgid "Width"
 msgstr "宽度"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:37
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:38
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:55
 #: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:44
 #: gnome-extensions/extension/shared/preferences/preferenceGroupRecentItems.js:36
 #, javascript-format
 msgid "Range: %d-%d. Default: %d."
 msgstr "范围：%d-%d。默认值：%d。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:53
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:54
 msgid "Height"
 msgstr "高度"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:66
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:67
 msgid "Hide Panel Icon"
 msgstr "隐藏插件图标"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:67
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:68
 msgid "The menu can still be opened with shortcuts."
 msgstr "菜单仍可通过快捷键打开。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:75
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:76
 msgid "Remember Last Opened Tab"
 msgstr "记住最后打开的标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:77
 msgid "Re-open the menu to the last used tab."
 msgstr "重新打开菜单时恢复到最后使用的标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:86
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:87
 msgid "Mouse Cursor"
 msgstr "鼠标指针处"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:87
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:88
 msgid "Screen Center"
 msgstr "屏幕中心"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:88
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:89
 msgid "Active Window"
 msgstr "活动窗口"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:94
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:95
 msgid "Menu Position"
 msgstr "面板位置"
 
@@ -1813,39 +1813,39 @@ msgstr "固定项目"
 msgid "Delete Item"
 msgstr "删除项目"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:35
 msgid "Multi-Selection Settings"
 msgstr "多选设置"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:34
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:36
 msgid "Configure how multiple items are selected before copying or pasting."
 msgstr "配置在复制或粘贴之前如何选择多个项目。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:39
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:41
 msgid "Manual"
 msgstr "手动的"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:40
-msgid "Automatic"
-msgstr "自动的"
-
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:57
-msgid "Activation Mode"
-msgstr "激活模式"
-
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:71
-msgid "Each selected item is copied or pasted immediately."
-msgstr "每个选定的项目都会立即复制或粘贴。"
-
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:73
-msgid "Multi-selection is activated automatically."
-msgstr "多重选择会自动激活。"
-
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:75
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:41
 msgid "Multi-selection is activated manually."
 msgstr "多重选择是手动激活的。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:77
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
+msgid "Automatic"
+msgstr "自动的"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
+msgid "Multi-selection is activated automatically."
+msgstr "多重选择会自动激活。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:59
+msgid "Activation Mode"
+msgstr "激活模式"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:67
+msgid "Each selected item is copied or pasted immediately."
+msgstr "每个选定的项目都会立即复制或粘贴。"
+
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:72
 msgid "Unknown activation mode."
 msgstr "未知的激活模式。"
 
@@ -1952,91 +1952,91 @@ msgstr "设置已成功重置为默认值。"
 msgid "Failed to reset settings."
 msgstr "设置重置失败。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:15
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:16
 msgid "Tab Management"
 msgstr "标签页管理"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:17
 msgid "Customize the visibility, order, and default tab."
 msgstr "自定义标签页的可见性、顺序和默认标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:31
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:30
 msgid "Recently Used Tab"
 msgstr "最近使用标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:31
 msgid "Required when Always Show Main Tabs is off."
 msgstr "始终显示主标签页关闭时必填。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:34
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:33
 msgid "Emoji Tab"
 msgstr "表情标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:34
 msgid "GIF Tab"
 msgstr "GIF 标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:35
 msgid "Kaomoji Tab"
 msgstr "颜文字标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:37
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:36
 msgid "Symbols Tab"
 msgstr "符号标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:38
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:37
 msgid "Clipboard Tab"
 msgstr "剪贴板标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:42
 msgid "Visible Tabs"
 msgstr "可见标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:44
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:43
 msgid "Show or hide individual tabs from the main bar."
 msgstr "在主栏中显示或隐藏各个标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:62
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:61
 msgid "Tab Bar Behavior"
 msgstr "标签栏行为"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:63
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:62
 msgid "Configure when the top tab bar is visible."
 msgstr "配置顶部标签栏的显示时机。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:69
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:68
 msgid "Always Show Main Tabs"
 msgstr "始终显示主标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:70
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:69
 msgid "Keep the main tab buttons visible in every tab."
 msgstr "在每个标签页中保持主标签按钮可见。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:77
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:76
 msgid "Hide Last Main Tab"
 msgstr "隐藏最后一个主标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:78
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:77
 msgid "Automatically hide the last main tab visible."
 msgstr "自动隐藏最后一个可见的主标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:85
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:84
 msgid "Default Tab"
 msgstr "默认标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:86
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:85
 msgid "The tab that opens when you first open the menu."
 msgstr "首次打开菜单时显示的标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:172
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:171
 msgid "Tab Order"
 msgstr "标签页顺序"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:173
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:172
 msgid "Use the buttons to reorder tabs in the main bar."
 msgstr "使用按钮重新排列主栏中的标签页顺序。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:232
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:231
 msgid "Restore the original tab order."
 msgstr "恢复原始标签页顺序。"
 
@@ -2044,15 +2044,15 @@ msgstr "恢复原始标签页顺序。"
 msgid "Component configuration is invalid. Check logs."
 msgstr "组件配置无效。请检查日志。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:782
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:786
 msgid "Error loading data. Check logs."
 msgstr "数据加载错误。请检查日志。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1075
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1079
 msgid "No items available."
 msgstr "无可用项目。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1076
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1080
 msgid "No items match your search."
 msgstr "没有项目匹配您的搜索。"
 
