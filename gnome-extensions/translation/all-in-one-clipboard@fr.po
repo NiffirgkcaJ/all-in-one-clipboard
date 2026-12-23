@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-23 03:46+0000\n"
+"POT-Creation-Date: 2026-12-23 10:20+0000\n"
 "PO-Revision-Date: 2026-11-02 11:42+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -963,31 +963,31 @@ msgstr "Limite de taille du cache (Mo)"
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr "Plage : %d-%d Mo. Par défaut : %d Mo."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:141
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:125
+msgid "No categories available."
+msgstr "Aucune catégorie disponible."
+
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:211
+msgid "No trending GIFs found."
+msgstr "Aucun GIF tendance trouvé."
+
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:259
 msgid "Search"
 msgstr "Recherche"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:147
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
 #, javascript-format
 msgid "Search %s..."
 msgstr "Rechercher %s..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:147
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
 #: gnome-extensions/extension/shared/utilities/utilitySearch.js:57
 msgid "Search..."
 msgstr "Recherche..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:247
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:353
 msgid "No recent GIFs."
 msgstr "Aucun GIF récent."
-
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:282
-msgid "No categories available."
-msgstr "Aucune catégorie disponible."
-
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:302
-msgid "No trending GIFs found."
-msgstr "Aucun GIF tendance trouvé."
 
 #: gnome-extensions/extension/features/GIF/tabGIF.js:184
 msgid "Online search is disabled."

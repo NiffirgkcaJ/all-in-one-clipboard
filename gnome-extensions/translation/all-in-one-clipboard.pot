@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-23 03:46+0000\n"
+"POT-Creation-Date: 2026-12-23 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -962,30 +962,30 @@ msgstr ""
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr ""
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:141
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:125
+msgid "No categories available."
+msgstr ""
+
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:211
+msgid "No trending GIFs found."
+msgstr ""
+
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:259
 msgid "Search"
 msgstr ""
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:147
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
 #, javascript-format
 msgid "Search %s..."
 msgstr ""
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:147
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
 #: gnome-extensions/extension/shared/utilities/utilitySearch.js:57
 msgid "Search..."
 msgstr ""
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:247
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:353
 msgid "No recent GIFs."
-msgstr ""
-
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:282
-msgid "No categories available."
-msgstr ""
-
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:302
-msgid "No trending GIFs found."
 msgstr ""
 
 #: gnome-extensions/extension/features/GIF/tabGIF.js:184
