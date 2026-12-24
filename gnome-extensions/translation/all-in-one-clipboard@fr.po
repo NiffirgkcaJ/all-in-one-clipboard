@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-23 10:20+0000\n"
+"POT-Creation-Date: 2026-12-24 03:05+0000\n"
 "PO-Revision-Date: 2026-11-02 11:42+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,13 +42,13 @@ msgid "Paste Images"
 msgstr "Coller des images"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:123
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:338
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:341
 msgid "Launch Link"
 msgstr "Ouvrir le lien"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:129
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:337
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:125
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:340
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
 msgid "Paste Link"
 msgstr "Coller le lien"
 
@@ -139,615 +139,615 @@ msgid "Paste as URI"
 msgstr "Coller comme URI"
 
 #: gnome-extensions/extension/features/Clipboard/integrations/clipboardMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:27
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:29
 msgid "Clipboard"
 msgstr "Presse-papiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:25
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:38
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:48
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:26
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:39
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:49
 msgid "Content Settings"
 msgstr "Paramètres de contenu"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:26
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:27
 msgid "Configure capture, extraction, and formatting for different content types."
 msgstr "Configurez la capture, l'extraction et le formatage pour différents types de contenu."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:49
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:50
 msgid "Manage extraction limits, paste formats, and action options for clipboard content types."
 msgstr "Gérez les limites d'extraction, les formats de collage et les options d'action pour les types de contenu du presse-papiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:55
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:56
 msgid "Image Content Settings"
 msgstr "Paramètres de contenu de l'image"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:56
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:57
 msgid "Options for image items."
 msgstr "Options pour les éléments d'image."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:61
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:62
 msgid "Extract Image Items from Files"
 msgstr "Extraire des éléments d'image à partir de fichiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:62
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:63
 msgid "Automatically extract image items from files."
 msgstr "Extrayez automatiquement les éléments d’image des fichiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:68
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:69
 msgid "Limit Image Items to Extract"
 msgstr "Limiter les éléments d'image à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:69
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:70
 msgid "Limit the number of extracted image items."
 msgstr "Limitez le nombre d’éléments d’image extraits."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:79
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:80
 msgid "Maximum Image Items to Extract"
 msgstr "Nombre maximal d'éléments d'image à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:80
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:81
 #, javascript-format
 msgid "Maximum image items to extract between %d and %d. Default: %d."
 msgstr "Nombre maximal d'éléments d'image à extraire entre %d et %d. Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:101
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:102
 msgid "Resource Content Settings"
 msgstr "Paramètres du contenu des ressources"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:102
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:103
 msgid "Options for resource items."
 msgstr "Options pour les éléments de ressources."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:107
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:108
 msgid "Capture Resource Items from Files"
 msgstr "Capturer des éléments de ressources à partir de fichiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:108
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:109
 msgid "Automatically capture resource items from files."
 msgstr "Capturez automatiquement les éléments de ressources à partir des fichiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:117
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:509
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:118
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:512
 msgid "Default Format"
 msgstr "Format par défaut"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:118
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:119
 msgid "Default format for resource items."
 msgstr "Format par défaut pour les éléments de ressources."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:120
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:166
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:121
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:167
 msgid "Files and Folders"
 msgstr "Fichiers et dossiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:121
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:171
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:122
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:172
 msgid "File Paths"
 msgstr "Chemins de fichiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:122
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:176
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:123
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:177
 msgid "URI Links"
 msgstr "Liens URI"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:129
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:152
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:520
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:543
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:130
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:153
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:523
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:546
 msgid "Button Settings"
 msgstr "Paramètres des boutons"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:130
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:521
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:131
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:524
 msgid "Configure button visibility and display order on cards."
 msgstr "Configurez la visibilité des boutons et l’ordre d’affichage sur les cartes."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:142
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:143
 msgid "Resource Button Settings"
 msgstr "Paramètres du bouton de ressource"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:153
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:154
 msgid "Manage visibility and order of action buttons for resource items."
 msgstr "Gérez la visibilité et l’ordre des boutons d’action pour les éléments de ressources."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:159
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:550
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:160
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:553
 msgid "Visible Buttons"
 msgstr "Boutons visibles"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:160
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:551
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:161
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:554
 msgid "Show or hide action buttons on cards."
 msgstr "Afficher ou masquer les boutons d'action sur les cartes."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:167
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:168
 msgid "Show files and folders button."
 msgstr "Afficher le bouton Fichiers et dossiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:172
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:173
 msgid "Show file paths button."
 msgstr "Bouton Afficher les chemins de fichiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:177
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:178
 msgid "Show URI links button."
 msgstr "Afficher le bouton des liens URI."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:193
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:579
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:194
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:582
 msgid "Button Order"
 msgstr "Ordre des boutons"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:194
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:580
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:195
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:583
 msgid "Use buttons to reorder action buttons on cards."
 msgstr "Utilisez les boutons pour réorganiser les boutons d’action sur les cartes."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:253
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:639
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:256
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:644
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:229
 msgid "Reset Order"
 msgstr "Réinitialiser l'ordre"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:254
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:640
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:257
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:645
 msgid "Restore original action button order."
 msgstr "Restaurez l’ordre d’origine des boutons d’action."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:260
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:646
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:58
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:201
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:237
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:263
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:651
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:202
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:236
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:288
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:291
 msgid "Link Content Settings"
 msgstr "Paramètres de contenu du lien"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:289
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:292
 msgid "Options for link items."
 msgstr "Options pour les éléments de lien."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:294
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:297
 msgid "Extract Link Items from Text"
 msgstr "Extraire les éléments de lien du texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:295
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:298
 msgid "Automatically extract link items from text."
 msgstr "Extrayez automatiquement les éléments de lien du texte."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:301
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:304
 msgid "Extract Link Items from Contacts"
 msgstr "Extraire les éléments de lien des contacts"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:302
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:305
 msgid "Automatically extract link items from contacts."
 msgstr "Extrayez automatiquement les éléments de lien des contacts."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:308
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:311
 msgid "Limit Link Items to Extract"
 msgstr "Limiter les éléments de lien à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:309
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:312
 msgid "Limit the number of extracted link items."
 msgstr "Limitez le nombre d’éléments de lien extraits."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:319
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:322
 msgid "Maximum Link Items to Extract"
 msgstr "Nombre maximal d'éléments de lien à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:320
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:323
 #, javascript-format
 msgid "Maximum link items to extract between %d and %d. Default: %d."
 msgstr "Nombre maximal d'éléments de lien à extraire entre %d et %d. Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:334
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:337
 msgid "Default Action"
 msgstr "Action par défaut"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:335
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:338
 msgid "Default action for link items."
 msgstr "Action par défaut pour les éléments de lien."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:344
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:347
 msgid "Action Button"
 msgstr "Bouton d'action"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:345
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:348
 msgid "Show action button for link items."
 msgstr "Afficher le bouton d'action pour les éléments de lien."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:362
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:365
 msgid "Contact Content Settings"
 msgstr "Paramètres de contenu des contacts"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:363
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:366
 msgid "Options for contact items."
 msgstr "Options pour les éléments de contact."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:368
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:371
 msgid "Extract Contact Items from Text"
 msgstr "Extraire les éléments de contact du texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:369
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:372
 msgid "Automatically extract contact items from text."
 msgstr "Extrayez automatiquement les éléments de contact du texte."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:375
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:378
 msgid "Limit Contact Items to Extract"
 msgstr "Limiter les éléments de contact à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:376
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:379
 msgid "Limit the number of extracted contact items."
 msgstr "Limitez le nombre d’éléments de contact extraits."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:386
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:389
 msgid "Maximum Contact Items to Extract"
 msgstr "Nombre maximal d'éléments de contact à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:387
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:390
 #, javascript-format
 msgid "Maximum contact items to extract between %d and %d. Default: %d."
 msgstr "Nombre maximum d'éléments de contact à extraire entre %d et %d. Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:408
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:411
 msgid "Color Content Settings"
 msgstr "Paramètres de contenu couleur"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:409
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:412
 msgid "Options for color items."
 msgstr "Options pour les éléments de couleur."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:414
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:417
 msgid "Extract Color Items from Text"
 msgstr "Extraire les éléments de couleur du texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:415
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:418
 msgid "Automatically extract color items from text."
 msgstr "Extrayez automatiquement les éléments de couleur du texte."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:421
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:424
 msgid "Limit Color Items to Extract"
 msgstr "Limiter les éléments de couleur à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:422
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:425
 msgid "Limit the number of extracted color items."
 msgstr "Limitez le nombre d’éléments de couleur extraits."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:432
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:435
 msgid "Maximum Color Items to Extract"
 msgstr "Nombre maximum d'éléments de couleur à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:433
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:436
 #, javascript-format
 msgid "Maximum color items to extract between %d and %d. Default: %d."
 msgstr "Nombre maximum d'éléments de couleur à extraire entre %d et %d. Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:454
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:457
 msgid "Code Content Settings"
 msgstr "Paramètres de contenu du code"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:455
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:458
 msgid "Options for code items."
 msgstr "Options pour les éléments de code."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:460
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:463
 msgid "Extract Code Items from Text"
 msgstr "Extraire les éléments de code du texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:461
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:464
 msgid "Automatically extract code items from text."
 msgstr "Extrayez automatiquement les éléments de code du texte."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:467
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:470
 msgid "Limit Code Items to Extract"
 msgstr "Limiter les éléments de code à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:468
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:471
 msgid "Limit the number of extracted code items."
 msgstr "Limitez le nombre d’éléments de code extraits."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:478
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:481
 msgid "Maximum Code Items to Extract"
 msgstr "Nombre maximal d'éléments de code à extraire"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:479
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:482
 #, javascript-format
 msgid "Maximum code items to extract between %d and %d. Default: %d."
 msgstr "Nombre maximum d'éléments de code à extraire entre %d et %d. Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:500
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:503
 msgid "HTML Content Settings"
 msgstr "Paramètres de contenu HTML"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:501
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:504
 msgid "Options for HTML items."
 msgstr "Options pour les éléments HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:510
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:513
 msgid "Default format for HTML items."
 msgstr "Format par défaut pour les éléments HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:512
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:515
 msgid "Rich HTML"
 msgstr "HTML riche"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:513
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:516
 msgid "Plain Text"
 msgstr "Texte brut"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:533
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:536
 msgid "HTML Button Settings"
 msgstr "Paramètres du bouton HTML"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:544
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:547
 msgid "Manage visibility and order of action buttons for HTML items."
 msgstr "Gérez la visibilité et l'ordre des boutons d'action pour les éléments HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:557
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:560
 msgid "Format Button"
 msgstr "Bouton Formater"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:558
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:561
 msgid "Show format button for HTML items."
 msgstr "Afficher le bouton de format pour les éléments HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:562
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:565
 msgid "Image Button"
 msgstr "Bouton Image"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:563
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:566
 msgid "Show image button for HTML items."
 msgstr "Afficher le bouton d'image pour les éléments HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:23
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:36
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:25
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:38
 msgid "List View Sizing"
 msgstr "Dimensionnement de la vue de liste"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:24
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:26
 msgid "Customize preview line counts and baseline row heights."
 msgstr "Personnalisez le nombre de lignes d’aperçu et les hauteurs de lignes de base."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:46
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:48
 msgid "Content Sizing"
 msgstr "Dimensionnement du contenu"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:47
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:49
 msgid "Configure preview lines, thumbnail sizes, and baseline height enforcement."
 msgstr "Configurez les lignes d'aperçu, la taille des vignettes et l'application de la hauteur de base."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:53
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:55
 msgid "Image"
 msgstr "Image"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:54
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:56
 msgid "Preview size and baseline height for images."
 msgstr "Taille de l'aperçu et hauteur de base des images."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:63
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:65
 msgid "Image Preview Size"
 msgstr "Taille de l'aperçu de l'image"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:64
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:66
 #, javascript-format
 msgid "Pixels to display for image previews (%d-%d). Default: %d."
 msgstr "Pixels à afficher pour les aperçus d’images (%d-%d). Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:75
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:77
 msgid "Image Default Height"
 msgstr "Hauteur par défaut de l'image"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:76
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:78
 msgid "Preserve standard height for image items."
 msgstr "Conserver la hauteur standard pour les éléments d’image."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:83
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:85
 msgid "Code"
 msgstr "Code"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:84
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:86
 msgid "Preview lines and baseline height for code."
 msgstr "Aperçu des lignes et de la hauteur de base du code."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:93
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:95
 msgid "Code Preview Lines"
 msgstr "Lignes d'aperçu du code"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:94
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:96
 #, javascript-format
 msgid "Lines to display for code previews (%d-%d). Default: %d."
 msgstr "Lignes à afficher pour les aperçus de code (%d-%d). Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:105
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:107
 msgid "Code Default Height"
 msgstr "Code Hauteur par défaut"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:106
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:108
 msgid "Preserve standard height for code items."
 msgstr "Conserver la hauteur standard pour les éléments de code."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:113
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:115
 msgid "HTML"
 msgstr "HTML"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:114
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:116
 msgid "Preview lines and baseline height for HTML."
 msgstr "Aperçu des lignes et de la hauteur de ligne de base pour HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:123
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:125
 msgid "HTML Preview Lines"
 msgstr "Lignes d'aperçu HTML"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:124
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:126
 #, javascript-format
 msgid "Lines to display for HTML previews (%d-%d). Default: %d."
 msgstr "Lignes à afficher pour les aperçus HTML (%d-%d). Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:135
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:137
 msgid "HTML Default Height"
 msgstr "Hauteur HTML par défaut"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:136
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:138
 msgid "Preserve standard height for HTML items."
 msgstr "Conserver la hauteur standard pour les éléments HTML."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:143
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:145
 msgid "Text"
 msgstr "Texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:144
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:146
 msgid "Preview lines and baseline height for text."
 msgstr "Aperçu des lignes et de la hauteur de base du texte."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:153
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:155
 msgid "Text Preview Lines"
 msgstr "Lignes d'aperçu du texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:154
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:156
 #, javascript-format
 msgid "Lines to display for text previews (%d-%d). Default: %d."
 msgstr "Lignes à afficher pour les aperçus de texte (%d-%d). Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:165
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:167
 msgid "Text Default Height"
 msgstr "Hauteur par défaut du texte"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:166
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:168
 msgid "Preserve standard height for text items."
 msgstr "Conserver la hauteur standard pour les éléments de texte."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:173
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:175
 msgid "Metadata"
 msgstr "Métadonnées"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:174
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:176
 msgid "Baseline height for metadata items."
 msgstr "Hauteur de référence pour les éléments de métadonnées."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:179
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:181
 msgid "Metadata Default Height"
 msgstr "Hauteur par défaut des métadonnées"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:180
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:182
 msgid "Preserve standard height for metadata items."
 msgstr "Conservez la hauteur standard pour les éléments de métadonnées."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:21
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:22
 msgid "Clipboard Settings"
 msgstr "Paramètres du Presse-papiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:22
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:23
 msgid "Settings for the clipboard feature."
 msgstr "Paramètres de la fonctionnalité Presse-papiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:33
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:34
 msgid "Maximum Clipboard History"
 msgstr "Historique maximum du Presse-papiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:34
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:35
 #, javascript-format
 msgid "Number of items to keep in history (%d-%d). Default: %d."
 msgstr "Nombre d'éléments à conserver dans l'historique (%d-%d). Par défaut : %d."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:46
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:47
 msgid "Move Item to Top on Copy"
 msgstr "Déplacer l'élément vers le haut lors de la copie"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:47
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:48
 msgid "When copying an item from history, make it the most recent."
 msgstr "Lorsque vous copiez un élément de l'historique, faites-en le plus récent."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:54
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:55
 msgid "Unpin Item on Paste"
 msgstr "Désépingler l'élément lors du collage"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:55
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:56
 msgid "Automatically unpin an item when it is pasted."
 msgstr "Désépingler automatiquement un élément lors du collage."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:62
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:63
 msgid "Show Clipboard Action Bar"
 msgstr "Afficher la barre d'action du Presse-papiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:63
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:64
 msgid "Show the toolbar above the clipboard list."
 msgstr "Afficher la barre d'outils au-dessus de la liste du presse-papiers."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:70
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:71
 msgid "Merge Selected Items"
 msgstr "Fusionner les éléments sélectionnés"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:71
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:72
 msgid "Allow selecting and merging multiple items using checkboxes."
 msgstr "Autoriser la sélection et la fusion de plusieurs éléments à l'aide de cases à cocher."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:99
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:100
 msgid "Delimiter"
 msgstr "Délimiteur"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:100
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:101
 msgid "Delimiter used to separate text items when merging."
 msgstr "Délimiteur utilisé pour séparer les éléments de texte lors de la fusion."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:102
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:103
 msgid "Newline"
 msgstr "Nouvelle ligne"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:103
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:104
 msgid "Double Newline"
 msgstr "Double nouvelle ligne"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:104
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:105
 msgid "Space"
 msgstr "Espace"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:105
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:106
 msgid "Comma"
 msgstr "Virgule"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:106
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:107
 msgid "Tab"
 msgstr "Onglet"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:107
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:108
 msgid "Custom"
 msgstr "Coutume"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:114
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:115
 msgid "Custom Delimiter"
 msgstr "Délimiteur personnalisé"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:131
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:132
 msgid "Insertion Order"
 msgstr "Ordre d'insertion"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:132
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:133
 msgid "Order of items when merging selection."
 msgstr "Ordre des éléments lors de la fusion de la sélection."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:134
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:135
 msgid "Selection Order"
 msgstr "Ordre de sélection"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:135
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:136
 msgid "Chronological Order"
 msgstr "Ordre chronologique"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:148
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:149
 msgid "Clipboard Layout"
 msgstr "Disposition du Presse-papiers"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:149
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:150
 msgid "Display clipboard history as a list or a grid."
 msgstr "Afficher l’historique du presse-papiers sous forme de liste ou de grille."
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:151
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:152
 msgid "List"
 msgstr "Liste"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:152
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:153
 msgid "Grid"
 msgstr "Grille"
 
@@ -830,135 +830,135 @@ msgid "History"
 msgstr "Historique"
 
 #: gnome-extensions/extension/features/Emoji/integrations/emojiMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:23
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:25
 msgid "Emoji"
 msgstr "Émoji"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:46
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:50
 msgid "Emoji Settings"
 msgstr "Paramètres des émojis"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:47
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:51
 msgid "Configure emoji appearance and behavior."
 msgstr "Configurez l'apparence et le comportement des emoji."
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:53
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:57
 msgid "Enable Custom Skin Tones"
 msgstr "Activer les tons chair personnalisés"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:54
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:58
 msgid "If off, skinnable emojis are neutral. If on, use the settings below."
 msgstr "Si cette option est désactivée, les emojis skinnables sont neutres. Si cette option est activée, utilisez les paramètres ci-dessous."
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:61
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:65
 msgid "Light"
 msgstr "Lumière"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:62
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:66
 msgid "Medium-Light"
 msgstr "Moyen-léger"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:63
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:67
 msgid "Medium"
 msgstr "Moyen"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:64
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:68
 msgid "Medium-Dark"
 msgstr "Moyen-foncé"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:65
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:69
 msgid "Dark"
 msgstr "Sombre"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:71
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:75
 msgid "Primary Tone / Single Emoji"
 msgstr "Ton primaire / Emoji unique"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:72
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:76
 msgid "For single emojis and the first person in pairs."
 msgstr "Pour les emojis seuls et la première personne par paires."
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:78
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:82
 msgid "Secondary Tone"
 msgstr "Tonalité secondaire"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:79
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:83
 msgid "For the second person in pairs."
 msgstr "Pour la deuxième personne en binôme."
 
 #: gnome-extensions/extension/features/GIF/integrations/gifMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:24
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:26
 msgid "GIF"
 msgstr "GIF"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:24
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:25
 msgid "GIF Settings"
 msgstr "Paramètres GIF"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:25
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:26
 msgid "To search for GIFs, you must select a provider and provide your own API key."
 msgstr "Pour rechercher des GIF, vous devez sélectionner un fournisseur et fournir votre propre clé API."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:37
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:37
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:39
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:38
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:40
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:43
 msgid "Disabled"
 msgstr "Désactivé"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:44
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
 msgid "GIF Provider"
 msgstr "Fournisseur GIF"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:46
 msgid "Select the service to use for fetching GIFs."
 msgstr "Sélectionnez le service à utiliser pour récupérer les GIF."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:69
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:70
 msgid "API Key"
 msgstr "Clé API"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:84
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
 msgid "API Key (Optional)"
 msgstr "Clé API (facultatif)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:86
 msgid "Leave blank to use the built-in default key."
 msgstr "Laissez vide pour utiliser la clé par défaut intégrée."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:87
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
 msgid "API Key (Required)"
 msgstr "Clé API (obligatoire)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:89
 msgid "You must provide an API key to use this provider."
 msgstr "Vous devez fournir une clé API pour utiliser ce fournisseur."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:122
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
 msgid "Paste Behavior"
 msgstr "Comportement du collage"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:124
 msgid "Choose how GIFs are pasted."
 msgstr "Choisissez comment les GIF sont collés."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:127
 msgid "Paste Image"
 msgstr "Coller l'image"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:133
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
 msgid "Limit GIF Preview Cache Size"
 msgstr "Limiter la taille du cache d’aperçu GIF"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:135
 msgid "Turn off for an unlimited cache size."
 msgstr "Désactivez-le pour une taille de cache illimitée."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:146
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
 msgid "Cache Size Limit (MB)"
 msgstr "Limite de taille du cache (Mo)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:148
 #, javascript-format
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr "Plage : %d-%d Mo. Par défaut : %d Mo."
@@ -1018,7 +1018,7 @@ msgid "Trending GIFs"
 msgstr "GIF tendance"
 
 #: gnome-extensions/extension/features/Kaomoji/integrations/kaomojiMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:25
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:27
 msgid "Kaomoji"
 msgstr "Kaomoji"
 
@@ -1042,7 +1042,7 @@ msgstr "Correspondances épinglées"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:26
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:28
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:83
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:87
 msgid "Recent Emojis"
 msgstr "Émojis récents"
 
@@ -1052,7 +1052,7 @@ msgstr "Résultats Emoji"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:38
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:40
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:88
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:92
 msgid "Recent GIFs"
 msgstr "GIF récents"
 
@@ -1062,7 +1062,7 @@ msgstr "Résultats GIF"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:50
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:52
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:93
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:97
 msgid "Recent Kaomojis"
 msgstr "Kaomojis récents"
 
@@ -1072,7 +1072,7 @@ msgstr "Résultats Kaomoji"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:62
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:64
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:98
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:102
 msgid "Recent Symbols"
 msgstr "Symboles récents"
 
@@ -1094,30 +1094,30 @@ msgid "Recently Used"
 msgstr "Récemment utilisé"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:52
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:129
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:152
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:165
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:126
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:149
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:162
 msgid "Limited"
 msgstr "Limité"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:53
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:130
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:153
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:166
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:127
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:150
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:163
 msgid "Unlimited"
 msgstr "Illimité"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:56
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:180
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:205
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:219
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:177
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:202
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:216
 msgid "Fixed Window"
 msgstr "Fenêtre fixe"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:57
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:181
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:206
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:220
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:178
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:203
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:217
 msgid "Scroll Window"
 msgstr "Fenêtre de défilement"
 
@@ -1143,7 +1143,7 @@ msgid "Using global defaults"
 msgstr "Utilisation des valeurs par défaut globales"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:341
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:58
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:56
 #, javascript-format
 msgid "%s Range: %d-%d. Default: %d."
 msgstr "Plage %s : %d-%d. Par défaut : %d."
@@ -1183,87 +1183,87 @@ msgid "When disabled, this definition uses global policy."
 msgstr "Lorsqu'elle est désactivée, cette définition utilise la stratégie globale."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:493
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:126
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:123
 msgid "Global Limit Policy"
 msgstr "Politique de limite globale"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:494
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:127
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:124
 msgid "Used when custom limit policy by context is disabled."
 msgstr "Utilisé lorsque la stratégie de limite personnalisée par contexte est désactivée."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:502
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:137
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:134
 msgid "Customize Limit Policy by Context"
 msgstr "Personnaliser la politique de limite par contexte"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:503
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:138
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:135
 msgid "Configure browse and search limit policy independently."
 msgstr "Configurez indépendamment la politique de limite de navigation et de recherche."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:519
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:149
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:146
 msgid "Browse Policy"
 msgstr "Politique de navigation"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:520
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:150
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:147
 msgid "Policy applied while browsing (non-search)."
 msgstr "Politique appliquée lors de la navigation (hors recherche)."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:529
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:162
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:159
 msgid "Search Policy"
 msgstr "Politique de recherche"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:530
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:163
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:160
 msgid "Policy applied only when search is enabled."
 msgstr "Politique appliquée uniquement lorsque la recherche est activée."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:539
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:177
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:174
 msgid "Global Display Mode"
 msgstr "Mode d'affichage global"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:540
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:178
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:175
 msgid "Used when custom display mode by view is disabled."
 msgstr "Utilisé lorsque le mode d'affichage personnalisé par vue est désactivé."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:548
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:188
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:185
 msgid "Customize Display Mode by View"
 msgstr "Personnaliser le mode d'affichage par vue"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:549
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:189
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:186
 msgid "Configure list and grid display mode independently."
 msgstr "Configurez indépendamment le mode d’affichage de la liste et de la grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:565
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:202
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:199
 msgid "List Display Mode"
 msgstr "Mode d'affichage de liste"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:566
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:203
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:200
 msgid "Display mode for list view."
 msgstr "Mode d'affichage pour la vue en liste."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:575
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:216
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:213
 msgid "Grid Display Mode"
 msgstr "Mode d'affichage de la grille"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:576
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:217
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:214
 msgid "Display mode for grid view."
 msgstr "Mode d'affichage pour la vue grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:586
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:228
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:225
 msgid "Global Visible Items"
 msgstr "Éléments visibles globalement"
 
@@ -1276,37 +1276,37 @@ msgid "Global item cap for list when custom visible-items by view is disabled."
 msgstr "Limite globale des éléments pour la liste lorsque les éléments visibles personnalisés par vue sont désactivés."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:594
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:235
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:232
 msgid "Customize Visible Items by View"
 msgstr "Personnaliser les éléments visibles par vue"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:595
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:236
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:233
 msgid "Configure list and grid item caps independently."
 msgstr "Configurez indépendamment les limites des éléments de liste et de grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:612
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:247
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:244
 msgid "List Visible Items"
 msgstr "Éléments visibles en liste"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:613
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:248
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:245
 msgid "Item cap for list view."
 msgstr "Limite d'éléments pour la vue en liste."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:622
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:255
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:252
 msgid "Grid Visible Items"
 msgstr "Éléments visibles en grille"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:623
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:256
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:253
 msgid "Item cap for grid view."
 msgstr "Limite d'éléments pour la vue en grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:632
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:263
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:260
 msgid "Global Window Rows"
 msgstr "Lignes de fenêtre globales"
 
@@ -1319,52 +1319,52 @@ msgid "Global row limit for list when custom window limits by view is disabled."
 msgstr "Limite globale de lignes pour la liste lorsque les limites de fenêtres personnalisées par vue sont désactivées."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:640
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:270
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:267
 msgid "Customize Window Limits by View"
 msgstr "Personnaliser les limites des fenêtres par vue"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:641
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:271
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:268
 msgid "Configure list and grid window rows and grid columns independently."
 msgstr "Configurez indépendamment les lignes et les colonnes des fenêtres de liste et de grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:658
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:282
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:279
 msgid "List Window Rows"
 msgstr "Lignes de fenêtre en liste"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:659
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:283
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:280
 msgid "Row limit for list view window."
 msgstr "Limite de lignes pour la fenêtre d’affichage de liste."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:668
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:290
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:287
 msgid "Grid Window Rows"
 msgstr "Lignes de fenêtre en grille"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:669
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:291
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:288
 msgid "Row limit for grid view window."
 msgstr "Limite de lignes pour la fenêtre d'affichage en grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:678
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:298
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:295
 msgid "Grid Window Columns"
 msgstr "Colonnes de fenêtre en grille"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:679
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:299
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:296
 msgid "Column value for grid view window."
 msgstr "Valeur de colonne pour la fenêtre d’affichage en grille."
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:688
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:307
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:304
 msgid "Unlimited Safety Cap"
 msgstr "Plafond de sécurité illimité"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:689
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:308
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:305
 msgid "Hard cap for unlimited mode to protect shell responsiveness."
 msgstr "Limite stricte en mode illimité pour préserver la fluidité de GNOME Shell."
 
@@ -1376,30 +1376,30 @@ msgstr "Paramètres récemment utilisés"
 msgid "Behavior settings for the Recently Used tab."
 msgstr "Paramètres de comportement pour l'onglet Récemment utilisé."
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:115
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:112
 msgid "Enable Search in Recently Used"
 msgstr "Activer la recherche dans Récemment utilisé"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:116
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:113
 msgid "Show a global search bar to filter items across Recently Used sections."
 msgstr "Afficher une barre de recherche globale pour filtrer les éléments dans les sections récemment utilisées."
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:229
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:226
 msgid "Global item cap for list and grid when custom visible-items by view is disabled."
 msgstr "Limite globale des éléments pour la liste et la grille lorsque les éléments visibles personnalisés par vue sont désactivés."
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:264
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:261
 msgid "Global row limit for list and grid when custom window limits by view is disabled."
 msgstr "Limite globale de lignes pour la liste et la grille lorsque les limites de fenêtres personnalisées par vue sont désactivées."
 
 #: gnome-extensions/extension/features/Symbols/integrations/symbolsMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:26
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:28
 #: gnome-extensions/extension/assets/data/emoji/emojis.json
 msgid "Symbols"
 msgstr "Symboles"
 
 #: gnome-extensions/extension/prefs.js:74
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:19
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
 msgid "General"
 msgstr "Général"
 
@@ -1448,274 +1448,274 @@ msgstr "Coller automatiquement les symboles"
 msgid "Auto-Paste from Clipboard History"
 msgstr "Coller automatiquement depuis l'historique du Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:19
 msgid "Data Management"
 msgstr "Gestion des données"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:17
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:20
 msgid "Manage stored data and configure automatic cleanup. Manual actions cannot be undone."
 msgstr "Gérez les données stockées et configurez le nettoyage automatique. Les actions manuelles ne peuvent pas être annulées."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:23
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:26
 msgid "Clear Data at Login"
 msgstr "Effacer les données lors de la connexion"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:24
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:27
 msgid "Automatically clear selected data at every login."
 msgstr "Effacez automatiquement les données sélectionnées à chaque connexion."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:35
 msgid "Clear Clipboard History"
 msgstr "Effacer l'historique du Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:36
 msgid "Clear Recent Emojis"
 msgstr "Effacer les émojis récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:34
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:37
 msgid "Clear Recent GIFs"
 msgstr "Effacer les GIF récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:38
 msgid "Clear Recent Kaomojis"
 msgstr "Effacer les Kaomojis récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:39
 msgid "Clear Recent Symbols"
 msgstr "Effacer les symboles récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:47
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:50
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:62
 msgid "Clear"
 msgstr "Effacer"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:53
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:56
 msgid "Are you sure?"
 msgstr "Es-tu sûr?"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:57
 msgid "The selected data will be permanently deleted."
 msgstr "Les données sélectionnées seront définitivement supprimées."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:58
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:200
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:61
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:201
 msgid "Cancel"
 msgstr "Annuler"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:75
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:79
 msgid "Recent Item History"
 msgstr "Historique des éléments récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:80
 msgid "Clear lists of recently used items."
 msgstr "Effacer les listes des éléments récemment utilisés."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:84
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:88
 msgid "Permanently clears the list of recent emojis."
 msgstr "Efface définitivement la liste des emojis récents."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:89
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:93
 msgid "Permanently clears the list of recent GIFs."
 msgstr "Efface définitivement la liste des GIF récents."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:94
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:98
 msgid "Permanently clears the list of recent kaomojis."
 msgstr "Efface définitivement la liste des kaomojis récents."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:99
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:103
 msgid "Permanently clears the list of recent symbols."
 msgstr "Efface définitivement la liste des symboles récents."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:108
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:112
 msgid "All Recent Items"
 msgstr "Tous les éléments récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:109
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:113
 msgid "Permanently clears all of the above lists at once."
 msgstr "Efface définitivement toutes les listes ci-dessus en même temps."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:116
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:120
 msgid "Clipboard Data"
 msgstr "Données du Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:117
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:121
 msgid "Permanently delete your saved clipboard history and pinned items."
 msgstr "Supprimez définitivement votre historique enregistré du presse-papiers et vos éléments épinglés."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:122
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:126
 msgid "Clipboard History"
 msgstr "Historique du Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:123
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:127
 msgid "Permanently clears all saved unpinned clipboard items."
 msgstr "Efface définitivement tous les éléments du presse-papiers non épinglés enregistrés."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:129
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:133
 msgid "Pinned Items"
 msgstr "Éléments épinglés"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:130
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:134
 msgid "Permanently clears all saved pinned clipboard items."
 msgstr "Efface définitivement tous les éléments du presse-papiers épinglés enregistrés."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:137
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:141
 msgid "Performance Caches"
 msgstr "Caches de performances"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:138
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:142
 msgid "Clear temporary data used to improve loading speed."
 msgstr "Effacer les données temporaires utilisées pour améliorer la vitesse de chargement."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:143
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:147
 msgid "GIF Preview Cache"
 msgstr "Cache d'aperçu GIF"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:144
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:148
 msgid "Permanently clears all downloaded GIF preview images."
 msgstr "Efface définitivement toutes les images d’aperçu GIF téléchargées."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:15
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:19
 msgid "Exclusions Management"
 msgstr "Gestion des exclusions"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:20
 msgid "Manage content that should be ignored by the clipboard manager."
 msgstr "Gérez le contenu qui doit être ignoré par le gestionnaire de presse-papiers."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:22
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:26
 msgid "Enhanced Exclusion Detection"
 msgstr "Détection d'exclusion améliorée"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:23
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:27
 msgid "Detects excluded applications inside browser windows and enables the system accessibility service if needed."
 msgstr "Détecte les applications exclues dans les fenêtres du navigateur et active le service d'accessibilité du système si nécessaire."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:39
 msgid "Applications"
 msgstr "Applications"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:40
 msgid "Prevent specific applications from being captured."
 msgstr "Empêchez la capture d’applications spécifiques."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:39
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:43
 msgid "Application Name or ID"
 msgstr "Nom ou identifiant de la demande"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:47
 msgid "Addresses"
 msgstr "Adresses"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:44
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:48
 msgid "Prevent specific links or emails from being crawled."
 msgstr "Empêchez l’exploration de liens ou d’e-mails spécifiques."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:47
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:51
 msgid "Link or Email Address"
 msgstr "Lien ou adresse e-mail"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:51
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:55
 msgid "Paths"
 msgstr "Chemins"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:52
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:56
 msgid "Prevent specific files, directories, or URI patterns from being captured."
 msgstr "Empêchez la capture de fichiers, de répertoires ou de modèles d'URI spécifiques."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:55
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:59
 msgid "/path/to/folder or file://..."
 msgstr "/chemin/vers/dossier ou fichier://..."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:105
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:115
 msgid "Add New Exclusion"
 msgstr "Ajouter une nouvelle exclusion"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:21
 msgid "General settings for the extension."
 msgstr "Paramètres généraux de l'extension."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:26
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:27
 msgid "Extension Dimensions"
 msgstr "Dimensions des rallonges"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:27
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:28
 msgid "Set custom width and height for the extension menu."
 msgstr "Définissez la largeur et la hauteur personnalisées pour le menu d'extension."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:37
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:38
 msgid "Width"
 msgstr "Largeur"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:38
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:55
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:44
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:39
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:56
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:46
 #: gnome-extensions/extension/shared/preferences/preferenceGroupRecentItems.js:36
 #, javascript-format
 msgid "Range: %d-%d. Default: %d."
 msgstr "Plage : %d-%d. Par défaut : %d."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:55
 msgid "Height"
 msgstr "Hauteur"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:67
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:68
 msgid "Hide Panel Icon"
 msgstr "Masquer l’icône du panneau"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:68
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:69
 msgid "The menu can still be opened with shortcuts."
 msgstr "Le menu peut toujours être ouvert avec des raccourcis."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:77
 msgid "Remember Last Opened Tab"
 msgstr "Mémoriser le dernier onglet ouvert"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:77
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:78
 msgid "Re-open the menu to the last used tab."
 msgstr "Rouvrez le menu jusqu'au dernier onglet utilisé."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:87
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:88
 msgid "Mouse Cursor"
 msgstr "Curseur de la souris"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:88
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:89
 msgid "Screen Center"
 msgstr "Centre d'écran"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:89
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:90
 msgid "Active Window"
 msgstr "Fenêtre active"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:95
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:96
 msgid "Menu Position"
 msgstr "Emplacement des menus"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:17
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:19
 msgid "Grid Columns"
 msgstr "Colonnes de la grille"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:18
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:20
 msgid "Control column counts for grid and masonry views. Turn off for automatic sizing."
 msgstr "Contrôlez le nombre de colonnes pour les vues en grille et en mosaïque. Désactivez pour un dimensionnement automatique."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:34
 #, javascript-format
 msgid "%s Columns"
 msgstr "%s colonnes"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:35
 msgid "Automatic when off."
 msgstr "Automatique lorsqu'il est éteint."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:45
 msgid "Maximum Columns"
 msgstr "Nombre maximal de colonnes"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:47
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:50
 msgid "Set Shortcut"
 msgstr "Définir un raccourci"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:57
 msgid ""
 "Press a key combination\n"
 "Backspace to Clear, Escape to Cancel"
@@ -1723,135 +1723,135 @@ msgstr ""
 "Appuyez sur une combinaison de touches\n"
 "Retour arrière pour effacer, Échap pour annuler"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:128
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:134
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:129
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:135
 msgid "Click on a shortcut to change it. Press Backspace to clear."
 msgstr "Cliquez sur un raccourci pour le modifier. Appuyez sur Retour arrière pour effacer."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:135
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:141
 msgid "Global Shortcuts"
 msgstr "Raccourcis globaux"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:136
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:142
 msgid "These work even when the menu is closed."
 msgstr "Ceux-ci fonctionnent même lorsque le menu est fermé."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:141
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:147
 msgid "Toggle Main Menu"
 msgstr "Basculer le menu principal"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:142
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:148
 msgid "Open Recently Used Tab"
 msgstr "Ouvrir l'onglet Récemment utilisé"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:143
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:149
 msgid "Open Emoji Tab"
 msgstr "Ouvrir l'onglet Emoji"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:144
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:150
 msgid "Open GIF Tab"
 msgstr "Ouvrir l'onglet GIF"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:145
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:151
 msgid "Open Kaomoji Tab"
 msgstr "Ouvrir l'onglet Kaomoji"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:146
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:152
 msgid "Open Symbols Tab"
 msgstr "Ouvrir l'onglet Symboles"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:147
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:153
 msgid "Open Clipboard Tab"
 msgstr "Ouvrir l'onglet Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:157
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:163
 msgid "Main Tab Navigation"
 msgstr "Navigation dans l'onglet principal"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:158
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:164
 msgid "Switch between the main tabs within the menu."
 msgstr "Basculez entre les onglets principaux du menu."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:163
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:169
 msgid "Next Tab"
 msgstr "Onglet suivant"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:164
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:170
 msgid "Previous Tab"
 msgstr "Onglet précédent"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:174
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:180
 msgid "Category Navigation"
 msgstr "Navigation dans les catégories"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:175
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:181
 msgid "Switch between the categories within the tabs."
 msgstr "Basculez entre les catégories dans les onglets."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:180
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:186
 msgid "Next Category"
 msgstr "Catégorie suivante"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:181
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:187
 msgid "Previous Category"
 msgstr "Catégorie précédente"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:191
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:197
 msgid "Clipboard Item Actions"
 msgstr "Actions sur les éléments du Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:192
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:198
 msgid "Shortcuts for items in the grid/list view."
 msgstr "Raccourcis pour les éléments dans la vue grille/liste."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:197
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:203
 msgid "Select Item"
 msgstr "Sélectionner l'élément"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:198
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:204
 msgid "Pin Item"
 msgstr "Épingler l'élément"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:199
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:205
 msgid "Delete Item"
 msgstr "Supprimer l'élément"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:36
 msgid "Multi-Selection Settings"
 msgstr "Paramètres de sélection multiple"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:37
 msgid "Configure how multiple items are selected before copying or pasting."
 msgstr "Configurez la manière dont plusieurs éléments sont sélectionnés avant de copier ou de coller."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:41
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
 msgid "Manual"
 msgstr "Manuel"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:41
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
 msgid "Multi-selection is activated manually."
 msgstr "La sélection multiple est activée manuellement."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:43
 msgid "Automatic"
 msgstr "Automatique"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:43
 msgid "Multi-selection is activated automatically."
 msgstr "La sélection multiple est activée automatiquement."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:60
 msgid "Activation Mode"
 msgstr "Mode d'activation"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:67
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:68
 msgid "Each selected item is copied or pasted immediately."
 msgstr "Chaque élément sélectionné est copié ou collé immédiatement."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:72
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:73
 msgid "Unknown activation mode."
 msgstr "Mode d'activation inconnu."
 
@@ -1879,170 +1879,170 @@ msgstr "Kaomojis récents maximum"
 msgid "Maximum Recent Symbols"
 msgstr "Nombre maximum de symboles récents"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:21
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:22
 msgid "Settings Management"
 msgstr "Gestion des paramètres"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:22
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:23
 msgid "Manage your extension preferences."
 msgstr "Gérez vos préférences d'extension."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:28
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:75
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:29
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:76
 msgid "Export Settings"
 msgstr "Exporter les paramètres"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:29
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:30
 msgid "Export your preferences to a JSON file."
 msgstr "Exportez vos préférences vers un fichier JSON."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:33
 msgid "Export"
 msgstr "Exporter"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:41
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:142
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:143
 msgid "Import Settings"
 msgstr "Importer les paramètres"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:43
 msgid "Import your preferences from a JSON file."
 msgstr "Importez vos préférences depuis un fichier JSON."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:45
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:46
 msgid "Import"
 msgstr "Importer"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:55
 msgid "Reset Settings"
 msgstr "Réinitialiser les paramètres"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:55
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:56
 msgid "Restore all extension settings back to their default values."
 msgstr "Restaurez tous les paramètres d’extension à leurs valeurs par défaut."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:82
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:148
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:83
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:149
 msgid "JSON Files"
 msgstr "Fichiers JSON"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:120
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:121
 msgid "Settings successfully exported."
 msgstr "Paramètres exportés avec succès."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:123
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:124
 msgid "Failed to export settings."
 msgstr "Échec de l'exportation des paramètres."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:172
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:173
 msgid "Settings successfully imported."
 msgstr "Paramètres importés avec succès."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:175
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:176
 msgid "Failed to import settings. Invalid file."
 msgstr "Échec de l'importation des paramètres. Fichier invalide."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:194
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:195
 msgid "Reset All Settings?"
 msgstr "Réinitialiser tous les paramètres ?"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:195
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:196
 msgid "Are you sure you want to restore all extension settings to their defaults? This action cannot be undone."
 msgstr "Êtes-vous sûr de vouloir restaurer tous les paramètres de l'extension à leurs valeurs par défaut ? Cette action ne peut pas être annulée."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:211
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:213
 msgid "Settings successfully reset to defaults."
 msgstr "Les paramètres ont été réinitialisés avec succès aux valeurs par défaut."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:214
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:216
 msgid "Failed to reset settings."
 msgstr "Échec de la réinitialisation des paramètres."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:19
 msgid "Tab Management"
 msgstr "Gestion des onglets"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:17
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:20
 msgid "Customize the visibility, order, and default tab."
 msgstr "Personnalisez la visibilité, l'ordre et l'onglet par défaut."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:30
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:27
 msgid "Recently Used Tab"
 msgstr "Onglet Récemment utilisé"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:31
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:28
 msgid "Required when Always Show Main Tabs is off."
 msgstr "Obligatoire lorsque Toujours afficher les onglets principaux est désactivé."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:30
 msgid "Emoji Tab"
 msgstr "Onglet Emoji"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:34
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:31
 msgid "GIF Tab"
 msgstr "Onglet GIF"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:32
 msgid "Kaomoji Tab"
 msgstr "Onglet Kaomoji"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:33
 msgid "Symbols Tab"
 msgstr "Onglet Symboles"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:37
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:34
 msgid "Clipboard Tab"
 msgstr "Onglet Presse-papiers"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:39
 msgid "Visible Tabs"
 msgstr "Onglets visibles"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:40
 msgid "Show or hide individual tabs from the main bar."
 msgstr "Afficher ou masquer les onglets individuels de la barre principale."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:61
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:58
 msgid "Tab Bar Behavior"
 msgstr "Comportement de la barre d'onglets"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:62
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:59
 msgid "Configure when the top tab bar is visible."
 msgstr "Configurez le moment où la barre d'onglets supérieure est visible."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:68
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:65
 msgid "Always Show Main Tabs"
 msgstr "Toujours afficher les onglets principaux"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:69
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:66
 msgid "Keep the main tab buttons visible in every tab."
 msgstr "Gardez les boutons de l’onglet principal visibles dans chaque onglet."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:73
 msgid "Hide Last Main Tab"
 msgstr "Masquer le dernier onglet principal"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:77
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:74
 msgid "Automatically hide the last main tab visible."
 msgstr "Masquer automatiquement le dernier onglet principal visible."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:84
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:81
 msgid "Default Tab"
 msgstr "Onglet par défaut"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:85
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:82
 msgid "The tab that opens when you first open the menu."
 msgstr "L'onglet qui s'ouvre lorsque vous ouvrez le menu pour la première fois."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:171
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:168
 msgid "Tab Order"
 msgstr "Ordre des onglets"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:172
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:169
 msgid "Use the buttons to reorder tabs in the main bar."
 msgstr "Utilisez les boutons pour réorganiser les onglets dans la barre principale."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:231
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
 msgid "Restore the original tab order."
 msgstr "Rétablir l'ordre d'origine des onglets."
 

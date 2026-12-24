@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-23 10:20+0000\n"
+"POT-Creation-Date: 2026-12-24 03:05+0000\n"
 "PO-Revision-Date: 2026-11-02 11:42+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,13 +42,13 @@ msgid "Paste Images"
 msgstr "貼上影像"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:123
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:338
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:341
 msgid "Launch Link"
 msgstr "開啟連結"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:129
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:337
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:125
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:340
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
 msgid "Paste Link"
 msgstr "貼上連結"
 
@@ -133,615 +133,615 @@ msgid "Paste as URI"
 msgstr "貼為 URI"
 
 #: gnome-extensions/extension/features/Clipboard/integrations/clipboardMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:27
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:29
 msgid "Clipboard"
 msgstr "剪貼簿"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:25
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:38
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:48
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:26
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:39
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:49
 msgid "Content Settings"
 msgstr "內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:26
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:27
 msgid "Configure capture, extraction, and formatting for different content types."
 msgstr "為不同的內容類型配置擷取、擷取和格式設定。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:49
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:50
 msgid "Manage extraction limits, paste formats, and action options for clipboard content types."
 msgstr "管理剪貼簿內容類型的擷取限制、貼上格式和操作選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:55
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:56
 msgid "Image Content Settings"
 msgstr "圖像內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:56
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:57
 msgid "Options for image items."
 msgstr "圖像項目的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:61
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:62
 msgid "Extract Image Items from Files"
 msgstr "從文件中提取圖像項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:62
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:63
 msgid "Automatically extract image items from files."
 msgstr "自動從文件中提取圖像項目。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:68
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:69
 msgid "Limit Image Items to Extract"
 msgstr "限制提取的圖像項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:69
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:70
 msgid "Limit the number of extracted image items."
 msgstr "限制提取的圖像項目的數量。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:79
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:80
 msgid "Maximum Image Items to Extract"
 msgstr "要提取的最大圖像項目數"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:80
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:81
 #, javascript-format
 msgid "Maximum image items to extract between %d and %d. Default: %d."
 msgstr "要擷取的最大影像項數在 %d 到 %d 之間。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:101
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:102
 msgid "Resource Content Settings"
 msgstr "資源內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:102
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:103
 msgid "Options for resource items."
 msgstr "資源項的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:107
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:108
 msgid "Capture Resource Items from Files"
 msgstr "從文件中擷取資源項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:108
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:109
 msgid "Automatically capture resource items from files."
 msgstr "自動從文件中擷取資源項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:117
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:509
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:118
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:512
 msgid "Default Format"
 msgstr "預設格式"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:118
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:119
 msgid "Default format for resource items."
 msgstr "資源項的預設格式。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:120
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:166
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:121
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:167
 msgid "Files and Folders"
 msgstr "文件和資料夾"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:121
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:171
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:122
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:172
 msgid "File Paths"
 msgstr "文件路徑"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:122
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:176
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:123
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:177
 msgid "URI Links"
 msgstr "URI 連結"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:129
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:152
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:520
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:543
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:130
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:153
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:523
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:546
 msgid "Button Settings"
 msgstr "按鈕設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:130
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:521
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:131
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:524
 msgid "Configure button visibility and display order on cards."
 msgstr "配置按鈕可見性和卡片上的顯示順序。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:142
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:143
 msgid "Resource Button Settings"
 msgstr "資源按鈕設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:153
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:154
 msgid "Manage visibility and order of action buttons for resource items."
 msgstr "管理資源項目的可見性和操作按鈕順序。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:159
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:550
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:160
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:553
 msgid "Visible Buttons"
 msgstr "可見按鈕"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:160
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:551
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:161
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:554
 msgid "Show or hide action buttons on cards."
 msgstr "顯示或隱藏卡片上的操作按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:167
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:168
 msgid "Show files and folders button."
 msgstr "顯示檔案和資料夾按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:172
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:173
 msgid "Show file paths button."
 msgstr "顯示檔案路徑按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:177
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:178
 msgid "Show URI links button."
 msgstr "顯示 URI 連結按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:193
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:579
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:194
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:582
 msgid "Button Order"
 msgstr "按鈕順序"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:194
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:580
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:195
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:583
 msgid "Use buttons to reorder action buttons on cards."
 msgstr "使用按鈕對卡片上的動作按鈕重新排序。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:253
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:639
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:256
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:644
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:229
 msgid "Reset Order"
 msgstr "重設順序"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:254
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:640
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:257
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:645
 msgid "Restore original action button order."
 msgstr "恢復原始動作按鈕順序。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:260
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:646
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:58
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:201
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:237
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:263
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:651
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:202
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:236
 msgid "Reset"
 msgstr "重置"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:288
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:291
 msgid "Link Content Settings"
 msgstr "連結內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:289
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:292
 msgid "Options for link items."
 msgstr "連結項目的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:294
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:297
 msgid "Extract Link Items from Text"
 msgstr "從文字中提取連結項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:295
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:298
 msgid "Automatically extract link items from text."
 msgstr "自動從文字中提取連結項目。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:301
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:304
 msgid "Extract Link Items from Contacts"
 msgstr "從聯絡人中提取連結項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:302
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:305
 msgid "Automatically extract link items from contacts."
 msgstr "自動從聯絡人中提取連結項目。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:308
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:311
 msgid "Limit Link Items to Extract"
 msgstr "限制要擷取的連結項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:309
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:312
 msgid "Limit the number of extracted link items."
 msgstr "限制提取的連結項的數量。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:319
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:322
 msgid "Maximum Link Items to Extract"
 msgstr "要提取的最大連結項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:320
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:323
 #, javascript-format
 msgid "Maximum link items to extract between %d and %d. Default: %d."
 msgstr "要提取的最大連結項數介於 %d 和 %d 之間。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:334
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:337
 msgid "Default Action"
 msgstr "預設操作"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:335
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:338
 msgid "Default action for link items."
 msgstr "連結項目的預設操作。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:344
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:347
 msgid "Action Button"
 msgstr "動作按鈕"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:345
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:348
 msgid "Show action button for link items."
 msgstr "顯示連結項目的操作按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:362
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:365
 msgid "Contact Content Settings"
 msgstr "聯絡內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:363
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:366
 msgid "Options for contact items."
 msgstr "聯絡人項目的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:368
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:371
 msgid "Extract Contact Items from Text"
 msgstr "從文字中提取聯絡人項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:369
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:372
 msgid "Automatically extract contact items from text."
 msgstr "自動從文字中提取聯絡人項目。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:375
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:378
 msgid "Limit Contact Items to Extract"
 msgstr "限制提取的聯絡人項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:376
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:379
 msgid "Limit the number of extracted contact items."
 msgstr "限制提取的聯絡人項目的數量。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:386
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:389
 msgid "Maximum Contact Items to Extract"
 msgstr "要提取的最大聯絡人項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:387
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:390
 #, javascript-format
 msgid "Maximum contact items to extract between %d and %d. Default: %d."
 msgstr "要提取的最大聯絡人項目數介於 %d 和 %d 之間。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:408
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:411
 msgid "Color Content Settings"
 msgstr "顏色內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:409
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:412
 msgid "Options for color items."
 msgstr "顏色項目的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:414
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:417
 msgid "Extract Color Items from Text"
 msgstr "從文字中提取顏色項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:415
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:418
 msgid "Automatically extract color items from text."
 msgstr "自動從文字中提取顏色項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:421
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:424
 msgid "Limit Color Items to Extract"
 msgstr "限制擷取的顏色項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:422
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:425
 msgid "Limit the number of extracted color items."
 msgstr "限制提取的顏色項的數量。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:432
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:435
 msgid "Maximum Color Items to Extract"
 msgstr "要提取的最大顏色項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:433
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:436
 #, javascript-format
 msgid "Maximum color items to extract between %d and %d. Default: %d."
 msgstr "要提取的最大顏色項數介於 %d 和 %d 之間。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:454
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:457
 msgid "Code Content Settings"
 msgstr "代碼內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:455
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:458
 msgid "Options for code items."
 msgstr "代碼項的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:460
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:463
 msgid "Extract Code Items from Text"
 msgstr "從文字中提取代碼項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:461
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:464
 msgid "Automatically extract code items from text."
 msgstr "自動從文字中提取代碼項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:467
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:470
 msgid "Limit Code Items to Extract"
 msgstr "限制提取的代碼項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:468
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:471
 msgid "Limit the number of extracted code items."
 msgstr "限制提取的代碼項的數量。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:478
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:481
 msgid "Maximum Code Items to Extract"
 msgstr "要提取的最大代碼項"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:479
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:482
 #, javascript-format
 msgid "Maximum code items to extract between %d and %d. Default: %d."
 msgstr "要提取的最大代碼項介於 %d 和 %d 之間。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:500
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:503
 msgid "HTML Content Settings"
 msgstr "HTML 內容設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:501
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:504
 msgid "Options for HTML items."
 msgstr "HTML 項目的選項。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:510
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:513
 msgid "Default format for HTML items."
 msgstr "HTML 專案的預設格式。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:512
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:515
 msgid "Rich HTML"
 msgstr "豐富的 HTML"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:513
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:516
 msgid "Plain Text"
 msgstr "純文字"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:533
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:536
 msgid "HTML Button Settings"
 msgstr "HTML 按鈕設定"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:544
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:547
 msgid "Manage visibility and order of action buttons for HTML items."
 msgstr "管理 HTML 專案的可見性和操作按鈕順序。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:557
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:560
 msgid "Format Button"
 msgstr "格式按鈕"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:558
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:561
 msgid "Show format button for HTML items."
 msgstr "顯示 HTML 項目的格式按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:562
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:565
 msgid "Image Button"
 msgstr "圖像按鈕"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:563
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:566
 msgid "Show image button for HTML items."
 msgstr "顯示 HTML 項目的圖像按鈕。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:23
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:36
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:25
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:38
 msgid "List View Sizing"
 msgstr "清單視圖大小調整"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:24
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:26
 msgid "Customize preview line counts and baseline row heights."
 msgstr "自訂預覽行數和基線行高。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:46
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:48
 msgid "Content Sizing"
 msgstr "內容調整"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:47
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:49
 msgid "Configure preview lines, thumbnail sizes, and baseline height enforcement."
 msgstr "配置預覽線、縮圖大小和基線高度強制。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:53
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:55
 msgid "Image"
 msgstr "影像"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:54
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:56
 msgid "Preview size and baseline height for images."
 msgstr "預覽影像的尺寸和基線高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:63
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:65
 msgid "Image Preview Size"
 msgstr "影像預覽尺寸"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:64
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:66
 #, javascript-format
 msgid "Pixels to display for image previews (%d-%d). Default: %d."
 msgstr "影像預覽顯示的像素 (%d-%d)。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:75
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:77
 msgid "Image Default Height"
 msgstr "影像預設高度"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:76
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:78
 msgid "Preserve standard height for image items."
 msgstr "保留影像項目的標準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:83
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:85
 msgid "Code"
 msgstr "程式碼"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:84
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:86
 msgid "Preview lines and baseline height for code."
 msgstr "預覽程式碼的行和基準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:93
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:95
 msgid "Code Preview Lines"
 msgstr "程式碼預覽行"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:94
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:96
 #, javascript-format
 msgid "Lines to display for code previews (%d-%d). Default: %d."
 msgstr "用於程式碼預覽的顯示行 (%d-%d)。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:105
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:107
 msgid "Code Default Height"
 msgstr "代碼預設高度"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:106
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:108
 msgid "Preserve standard height for code items."
 msgstr "保留代碼項目的標準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:113
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:115
 msgid "HTML"
 msgstr "HTML"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:114
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:116
 msgid "Preview lines and baseline height for HTML."
 msgstr "HTML 的預覽行和基準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:123
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:125
 msgid "HTML Preview Lines"
 msgstr "HTML 預覽行"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:124
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:126
 #, javascript-format
 msgid "Lines to display for HTML previews (%d-%d). Default: %d."
 msgstr "HTML 預覽時顯示的行數 (%d-%d)。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:135
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:137
 msgid "HTML Default Height"
 msgstr "HTML 預設高度"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:136
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:138
 msgid "Preserve standard height for HTML items."
 msgstr "保留 HTML 項目的標準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:143
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:145
 msgid "Text"
 msgstr "文字"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:144
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:146
 msgid "Preview lines and baseline height for text."
 msgstr "預覽文字的線條和基線高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:153
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:155
 msgid "Text Preview Lines"
 msgstr "文字預覽行"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:154
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:156
 #, javascript-format
 msgid "Lines to display for text previews (%d-%d). Default: %d."
 msgstr "文字預覽時顯示的行 (%d-%d)。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:165
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:167
 msgid "Text Default Height"
 msgstr "文字預設高度"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:166
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:168
 msgid "Preserve standard height for text items."
 msgstr "保留文字項目的標準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:173
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:175
 msgid "Metadata"
 msgstr "元數據"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:174
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:176
 msgid "Baseline height for metadata items."
 msgstr "元資料項的基線高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:179
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:181
 msgid "Metadata Default Height"
 msgstr "元資料預設高度"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:180
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardListViewSizingPrefs.js:182
 msgid "Preserve standard height for metadata items."
 msgstr "保留元資料項的標準高度。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:21
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:22
 msgid "Clipboard Settings"
 msgstr "剪貼簿設置"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:22
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:23
 msgid "Settings for the clipboard feature."
 msgstr "剪貼簿功能的設定。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:33
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:34
 msgid "Maximum Clipboard History"
 msgstr "最大剪貼簿歷史記錄"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:34
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:35
 #, javascript-format
 msgid "Number of items to keep in history (%d-%d). Default: %d."
 msgstr "要保留在歷史記錄中的項目數 (%d-%d)。預設值：%d。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:46
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:47
 msgid "Move Item to Top on Copy"
 msgstr "將項目移至副本頂部"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:47
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:48
 msgid "When copying an item from history, make it the most recent."
 msgstr "從歷史記錄中複製項目時，使其成為最新的。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:54
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:55
 msgid "Unpin Item on Paste"
 msgstr "貼上時取消固定項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:55
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:56
 msgid "Automatically unpin an item when it is pasted."
 msgstr "貼上項目時自動取消固定。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:62
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:63
 msgid "Show Clipboard Action Bar"
 msgstr "顯示剪貼簿操作欄"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:63
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:64
 msgid "Show the toolbar above the clipboard list."
 msgstr "在剪貼簿清單上方顯示工具列。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:70
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:71
 msgid "Merge Selected Items"
 msgstr "合併所選項目"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:71
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:72
 msgid "Allow selecting and merging multiple items using checkboxes."
 msgstr "允許使用複選框選擇和合併多個項目。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:99
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:100
 msgid "Delimiter"
 msgstr "分隔符號"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:100
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:101
 msgid "Delimiter used to separate text items when merging."
 msgstr "合併時用於分隔文字項目的分隔符號。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:102
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:103
 msgid "Newline"
 msgstr "換行符"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:103
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:104
 msgid "Double Newline"
 msgstr "雙換行符"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:104
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:105
 msgid "Space"
 msgstr "空格"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:105
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:106
 msgid "Comma"
 msgstr "逗號"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:106
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:107
 msgid "Tab"
 msgstr "分頁"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:107
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:108
 msgid "Custom"
 msgstr "風俗"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:114
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:115
 msgid "Custom Delimiter"
 msgstr "自訂分隔符號"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:131
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:132
 msgid "Insertion Order"
 msgstr "插入順序"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:132
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:133
 msgid "Order of items when merging selection."
 msgstr "合併選取項目時的順序。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:134
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:135
 msgid "Selection Order"
 msgstr "選擇順序"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:135
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:136
 msgid "Chronological Order"
 msgstr "時間順序"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:148
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:149
 msgid "Clipboard Layout"
 msgstr "剪貼簿佈局"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:149
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:150
 msgid "Display clipboard history as a list or a grid."
 msgstr "將剪貼簿歷史記錄顯示為清單或網格。"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:151
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:152
 msgid "List"
 msgstr "清單"
 
-#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:152
+#: gnome-extensions/extension/features/Clipboard/preferences/clipboardPreferenceGroup.js:153
 msgid "Grid"
 msgstr "網格"
 
@@ -824,135 +824,135 @@ msgid "History"
 msgstr "歷史"
 
 #: gnome-extensions/extension/features/Emoji/integrations/emojiMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:23
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:25
 msgid "Emoji"
 msgstr "表情符號"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:46
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:50
 msgid "Emoji Settings"
 msgstr "表情符號設定"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:47
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:51
 msgid "Configure emoji appearance and behavior."
 msgstr "配置表情符號的外觀和行為。"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:53
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:57
 msgid "Enable Custom Skin Tones"
 msgstr "啟用自訂膚色"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:54
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:58
 msgid "If off, skinnable emojis are neutral. If on, use the settings below."
 msgstr "如果關閉，可換膚表情符號將是中性的。如果打開，請使用以下設定。"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:61
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:65
 msgid "Light"
 msgstr "光"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:62
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:66
 msgid "Medium-Light"
 msgstr "中光"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:63
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:67
 msgid "Medium"
 msgstr "中等的"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:64
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:68
 msgid "Medium-Dark"
 msgstr "中深色"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:65
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:69
 msgid "Dark"
 msgstr "黑暗的"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:71
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:75
 msgid "Primary Tone / Single Emoji"
 msgstr "主色調/單一表情符號"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:72
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:76
 msgid "For single emojis and the first person in pairs."
 msgstr "適用於單一表情符號和成對的第一個人。"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:78
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:82
 msgid "Secondary Tone"
 msgstr "次要音調"
 
-#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:79
+#: gnome-extensions/extension/features/Emoji/preferences/emojiPreferenceGroup.js:83
 msgid "For the second person in pairs."
 msgstr "對於第二個人來說。"
 
 #: gnome-extensions/extension/features/GIF/integrations/gifMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:24
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:26
 msgid "GIF"
 msgstr "動圖"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:24
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:25
 msgid "GIF Settings"
 msgstr "GIF 設定"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:25
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:26
 msgid "To search for GIFs, you must select a provider and provide your own API key."
 msgstr "要搜尋 GIF，您必須選擇提供者並提供您自己的 API 金鑰。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:37
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:37
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:39
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:38
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:40
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:43
 msgid "Disabled"
 msgstr "殘障人士"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:44
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
 msgid "GIF Provider"
 msgstr "動圖提供者"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:46
 msgid "Select the service to use for fetching GIFs."
 msgstr "選擇用於取得 GIF 的服務。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:69
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:70
 msgid "API Key"
 msgstr "API金鑰"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:84
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
 msgid "API Key (Optional)"
 msgstr "API 金鑰（可選）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:86
 msgid "Leave blank to use the built-in default key."
 msgstr "留空以使用內建預設密鑰。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:87
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
 msgid "API Key (Required)"
 msgstr "API 金鑰（必填）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:89
 msgid "You must provide an API key to use this provider."
 msgstr "您必須提供 API 金鑰才能使用此提供者。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:122
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
 msgid "Paste Behavior"
 msgstr "貼上行為"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:124
 msgid "Choose how GIFs are pasted."
 msgstr "選擇 GIF 的貼上方式。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:127
 msgid "Paste Image"
 msgstr "貼上影像"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:133
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
 msgid "Limit GIF Preview Cache Size"
 msgstr "限制 GIF 預覽快取大小"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:135
 msgid "Turn off for an unlimited cache size."
 msgstr "關閉以獲得無限的快取大小。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:146
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
 msgid "Cache Size Limit (MB)"
 msgstr "快取大小限制 (MB)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:148
 #, javascript-format
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr "範圍：%d-%d MB。預設值：%d MB。"
@@ -1012,7 +1012,7 @@ msgid "Trending GIFs"
 msgstr "熱門 GIF"
 
 #: gnome-extensions/extension/features/Kaomoji/integrations/kaomojiMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:25
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:27
 msgid "Kaomoji"
 msgstr "顏字"
 
@@ -1036,7 +1036,7 @@ msgstr "固定火柴"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:26
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:28
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:83
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:87
 msgid "Recent Emojis"
 msgstr "最近的表情符號"
 
@@ -1046,7 +1046,7 @@ msgstr "表情符號結果"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:38
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:40
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:88
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:92
 msgid "Recent GIFs"
 msgstr "最近的 GIF"
 
@@ -1056,7 +1056,7 @@ msgstr "GIF 結果"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:50
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:52
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:93
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:97
 msgid "Recent Kaomojis"
 msgstr "最近的顏文字"
 
@@ -1066,7 +1066,7 @@ msgstr "顏文字結果"
 
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:62
 #: gnome-extensions/extension/features/RecentlyUsed/definitions/recentlyUsedOrder.js:64
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:98
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:102
 msgid "Recent Symbols"
 msgstr "最近的符號"
 
@@ -1088,30 +1088,30 @@ msgid "Recently Used"
 msgstr "最近使用過"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:52
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:129
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:152
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:165
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:126
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:149
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:162
 msgid "Limited"
 msgstr "有限的"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:53
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:130
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:153
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:166
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:127
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:150
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:163
 msgid "Unlimited"
 msgstr "無限"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:56
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:180
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:205
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:219
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:177
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:202
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:216
 msgid "Fixed Window"
 msgstr "固定視窗"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:57
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:181
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:206
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:220
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:178
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:203
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:217
 msgid "Scroll Window"
 msgstr "捲動視窗"
 
@@ -1137,7 +1137,7 @@ msgid "Using global defaults"
 msgstr "使用全域預設值"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:341
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:58
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:56
 #, javascript-format
 msgid "%s Range: %d-%d. Default: %d."
 msgstr "%s 範圍：%d-%d。預設值：%d。"
@@ -1177,87 +1177,87 @@ msgid "When disabled, this definition uses global policy."
 msgstr "停用時，此定義使用全域策略。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:493
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:126
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:123
 msgid "Global Limit Policy"
 msgstr "全球限額政策"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:494
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:127
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:124
 msgid "Used when custom limit policy by context is disabled."
 msgstr "當禁用上下文的自訂限制策略時使用。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:502
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:137
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:134
 msgid "Customize Limit Policy by Context"
 msgstr "按上下文自訂限制策略"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:503
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:138
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:135
 msgid "Configure browse and search limit policy independently."
 msgstr "獨立配置瀏覽和搜尋限制策略。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:519
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:149
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:146
 msgid "Browse Policy"
 msgstr "瀏覽政策"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:520
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:150
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:147
 msgid "Policy applied while browsing (non-search)."
 msgstr "瀏覽（非搜尋）時套用策略。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:529
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:162
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:159
 msgid "Search Policy"
 msgstr "搜尋政策"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:530
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:163
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:160
 msgid "Policy applied only when search is enabled."
 msgstr "僅當啟用搜尋時才套用策略。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:539
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:177
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:174
 msgid "Global Display Mode"
 msgstr "全域顯示模式"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:540
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:178
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:175
 msgid "Used when custom display mode by view is disabled."
 msgstr "當禁用視圖的自訂顯示模式時使用。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:548
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:188
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:185
 msgid "Customize Display Mode by View"
 msgstr "透過View自訂顯示模式"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:549
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:189
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:186
 msgid "Configure list and grid display mode independently."
 msgstr "獨立配置清單和網格顯示模式。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:565
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:202
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:199
 msgid "List Display Mode"
 msgstr "清單顯示方式"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:566
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:203
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:200
 msgid "Display mode for list view."
 msgstr "清單視圖的顯示模式。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:575
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:216
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:213
 msgid "Grid Display Mode"
 msgstr "網格顯示模式"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:576
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:217
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:214
 msgid "Display mode for grid view."
 msgstr "網格視圖的顯示模式。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:586
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:228
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:225
 msgid "Global Visible Items"
 msgstr "全域可見項目數"
 
@@ -1270,37 +1270,37 @@ msgid "Global item cap for list when custom visible-items by view is disabled."
 msgstr "停用依檢視自訂可見項目時，清單的全域項目上限。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:594
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:235
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:232
 msgid "Customize Visible Items by View"
 msgstr "透過視圖自訂可見項"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:595
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:236
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:233
 msgid "Configure list and grid item caps independently."
 msgstr "分別設定清單和網格的項目上限。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:612
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:247
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:244
 msgid "List Visible Items"
 msgstr "清單可見項目數"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:613
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:248
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:245
 msgid "Item cap for list view."
 msgstr "清單檢視的項目上限。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:622
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:255
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:252
 msgid "Grid Visible Items"
 msgstr "網格可見項目數"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:623
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:256
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:253
 msgid "Item cap for grid view."
 msgstr "網格檢視的項目上限。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:632
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:263
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:260
 msgid "Global Window Rows"
 msgstr "全域視窗行"
 
@@ -1313,52 +1313,52 @@ msgid "Global row limit for list when custom window limits by view is disabled."
 msgstr "停用按視圖自訂視窗限制時清單的全域行限制。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:640
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:270
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:267
 msgid "Customize Window Limits by View"
 msgstr "按視圖自訂視窗限制"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:641
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:271
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:268
 msgid "Configure list and grid window rows and grid columns independently."
 msgstr "獨立配置清單和網格視窗的行和網格列。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:658
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:282
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:279
 msgid "List Window Rows"
 msgstr "清單視窗行"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:659
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:283
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:280
 msgid "Row limit for list view window."
 msgstr "清單檢視視窗的行限制。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:668
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:290
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:287
 msgid "Grid Window Rows"
 msgstr "網格視窗行"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:669
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:291
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:288
 msgid "Row limit for grid view window."
 msgstr "網格視圖視窗的行限制。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:678
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:298
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:295
 msgid "Grid Window Columns"
 msgstr "網格視窗列"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:679
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:299
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:296
 msgid "Column value for grid view window."
 msgstr "網格視圖視窗的列值。"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:688
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:307
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:304
 msgid "Unlimited Safety Cap"
 msgstr "無限制模式安全上限"
 
 #: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedAdvancedOverridesPrefs.js:689
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:308
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:305
 msgid "Hard cap for unlimited mode to protect shell responsiveness."
 msgstr "無限制模式的強制上限，以保護 Shell 回應能力。"
 
@@ -1370,30 +1370,30 @@ msgstr "最近使用的設定"
 msgid "Behavior settings for the Recently Used tab."
 msgstr "最近使用分頁的行為設定。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:115
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:112
 msgid "Enable Search in Recently Used"
 msgstr "在最近使用中啟用搜尋"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:116
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:113
 msgid "Show a global search bar to filter items across Recently Used sections."
 msgstr "顯示全域搜尋列以篩選「最近使用」部分中的項目。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:229
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:226
 msgid "Global item cap for list and grid when custom visible-items by view is disabled."
 msgstr "停用依檢視自訂可見項目時，清單和網格的全域項目上限。"
 
-#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:264
+#: gnome-extensions/extension/features/RecentlyUsed/preferences/recentlyUsedPreferenceGroup.js:261
 msgid "Global row limit for list and grid when custom window limits by view is disabled."
 msgstr "停用按視圖自訂視窗限制時清單和網格的全域行限制。"
 
 #: gnome-extensions/extension/features/Symbols/integrations/symbolsMenuDefinition.js:10
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:26
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:28
 #: gnome-extensions/extension/assets/data/emoji/emojis.json
 msgid "Symbols"
 msgstr "符號"
 
 #: gnome-extensions/extension/prefs.js:74
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:19
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
 msgid "General"
 msgstr "一般"
 
@@ -1442,274 +1442,274 @@ msgstr "自動貼上符號"
 msgid "Auto-Paste from Clipboard History"
 msgstr "從剪貼簿歷史記錄自動貼上"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:19
 msgid "Data Management"
 msgstr "資料管理"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:17
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:20
 msgid "Manage stored data and configure automatic cleanup. Manual actions cannot be undone."
 msgstr "管理儲存的資料並配置自動清理。手動操作無法撤銷。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:23
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:26
 msgid "Clear Data at Login"
 msgstr "登入時清除數據"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:24
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:27
 msgid "Automatically clear selected data at every login."
 msgstr "每次登入時自動清除所選資料。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:35
 msgid "Clear Clipboard History"
 msgstr "清除剪貼簿歷史記錄"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:36
 msgid "Clear Recent Emojis"
 msgstr "清除最近的表情符號"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:34
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:37
 msgid "Clear Recent GIFs"
 msgstr "清除最近的 GIF"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:38
 msgid "Clear Recent Kaomojis"
 msgstr "清除最近的顏文字"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:39
 msgid "Clear Recent Symbols"
 msgstr "清除最近的符號"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:47
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:50
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:62
 msgid "Clear"
 msgstr "清除"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:53
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:56
 msgid "Are you sure?"
 msgstr "你確定嗎？"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:57
 msgid "The selected data will be permanently deleted."
 msgstr "所選資料將會永久刪除。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:58
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:200
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:61
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:201
 msgid "Cancel"
 msgstr "取消"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:75
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:79
 msgid "Recent Item History"
 msgstr "最近的專案歷史記錄"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:80
 msgid "Clear lists of recently used items."
 msgstr "清除最近使用過的項目的清單。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:84
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:88
 msgid "Permanently clears the list of recent emojis."
 msgstr "永久清除最近的表情符號清單。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:89
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:93
 msgid "Permanently clears the list of recent GIFs."
 msgstr "永久清除最近的 GIF 清單。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:94
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:98
 msgid "Permanently clears the list of recent kaomojis."
 msgstr "永久清除最近的顏文字清單。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:99
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:103
 msgid "Permanently clears the list of recent symbols."
 msgstr "永久清除最近的符號清單。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:108
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:112
 msgid "All Recent Items"
 msgstr "所有最近的項目"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:109
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:113
 msgid "Permanently clears all of the above lists at once."
 msgstr "一次性永久清除上述所有清單。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:116
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:120
 msgid "Clipboard Data"
 msgstr "剪貼簿數據"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:117
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:121
 msgid "Permanently delete your saved clipboard history and pinned items."
 msgstr "永久刪除您已儲存的剪貼簿歷史記錄和固定項目。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:122
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:126
 msgid "Clipboard History"
 msgstr "剪貼簿歷史記錄"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:123
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:127
 msgid "Permanently clears all saved unpinned clipboard items."
 msgstr "永久清除所有已儲存的未固定剪貼簿項目。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:129
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:133
 msgid "Pinned Items"
 msgstr "固定項目"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:130
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:134
 msgid "Permanently clears all saved pinned clipboard items."
 msgstr "永久清除所有已儲存的固定剪貼簿項目。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:137
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:141
 msgid "Performance Caches"
 msgstr "效能快取"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:138
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:142
 msgid "Clear temporary data used to improve loading speed."
 msgstr "清除用於提高載入速度的臨時資料。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:143
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:147
 msgid "GIF Preview Cache"
 msgstr "GIF 預覽快取"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:144
+#: gnome-extensions/extension/shared/preferences/preferenceGroupDataManagement.js:148
 msgid "Permanently clears all downloaded GIF preview images."
 msgstr "永久清除所有下載的 GIF 預覽影像。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:15
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:19
 msgid "Exclusions Management"
 msgstr "排除管理"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:20
 msgid "Manage content that should be ignored by the clipboard manager."
 msgstr "管理剪貼簿管理器應忽略的內容。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:22
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:26
 msgid "Enhanced Exclusion Detection"
 msgstr "增強的排除檢測"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:23
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:27
 msgid "Detects excluded applications inside browser windows and enables the system accessibility service if needed."
 msgstr "偵測瀏覽器視窗內排除的應用程序，並在需要時啟用系統輔助功能服務。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:39
 msgid "Applications"
 msgstr "應用領域"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:40
 msgid "Prevent specific applications from being captured."
 msgstr "防止特定應用程式被捕獲。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:39
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:43
 msgid "Application Name or ID"
 msgstr "應用程式名稱或 ID"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:47
 msgid "Addresses"
 msgstr "地址"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:44
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:48
 msgid "Prevent specific links or emails from being crawled."
 msgstr "防止特定連結或電子郵件被抓取。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:47
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:51
 msgid "Link or Email Address"
 msgstr "連結或電子郵件地址"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:51
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:55
 msgid "Paths"
 msgstr "路徑"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:52
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:56
 msgid "Prevent specific files, directories, or URI patterns from being captured."
 msgstr "防止捕獲特定檔案、目錄或 URI 模式。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:55
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:59
 msgid "/path/to/folder or file://..."
 msgstr "/路徑/到/資料夾或檔案://..."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:105
+#: gnome-extensions/extension/shared/preferences/preferenceGroupExclusions.js:115
 msgid "Add New Exclusion"
 msgstr "新增新的排除項"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:21
 msgid "General settings for the extension."
 msgstr "擴充程式的常規設定。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:26
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:27
 msgid "Extension Dimensions"
 msgstr "擴充尺寸"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:27
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:28
 msgid "Set custom width and height for the extension menu."
 msgstr "設定擴展選單的自訂寬度和高度。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:37
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:38
 msgid "Width"
 msgstr "寬度"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:38
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:55
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:44
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:39
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:56
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:46
 #: gnome-extensions/extension/shared/preferences/preferenceGroupRecentItems.js:36
 #, javascript-format
 msgid "Range: %d-%d. Default: %d."
 msgstr "範圍：%d-%d。預設值：%d。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:55
 msgid "Height"
 msgstr "高度"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:67
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:68
 msgid "Hide Panel Icon"
 msgstr "隱藏面板圖標"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:68
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:69
 msgid "The menu can still be opened with shortcuts."
 msgstr "選單仍然可以使用快捷方式開啟。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:77
 msgid "Remember Last Opened Tab"
 msgstr "記住上次開啟的分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:77
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:78
 msgid "Re-open the menu to the last used tab."
 msgstr "重新開啟選單時回到上次使用的分頁。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:87
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:88
 msgid "Mouse Cursor"
 msgstr "滑鼠遊標"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:88
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:89
 msgid "Screen Center"
 msgstr "螢幕中心"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:89
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:90
 msgid "Active Window"
 msgstr "活動視窗"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:95
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:96
 msgid "Menu Position"
 msgstr "選單位置"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:17
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:19
 msgid "Grid Columns"
 msgstr "網格列"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:18
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:20
 msgid "Control column counts for grid and masonry views. Turn off for automatic sizing."
 msgstr "控制網格和砌體視圖的列數。關閉自動調整大小。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:34
 #, javascript-format
 msgid "%s Columns"
 msgstr "%s 列"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:35
 msgid "Automatic when off."
 msgstr "關閉時自動。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupGridLayout.js:45
 msgid "Maximum Columns"
 msgstr "最大列數"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:47
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:50
 msgid "Set Shortcut"
 msgstr "設定快捷方式"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:57
 msgid ""
 "Press a key combination\n"
 "Backspace to Clear, Escape to Cancel"
@@ -1717,135 +1717,135 @@ msgstr ""
 "按組合鍵\n"
 "退格鍵清除，退出鍵取消"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:128
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:134
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:129
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:135
 msgid "Click on a shortcut to change it. Press Backspace to clear."
 msgstr "單擊快捷方式即可更改它。按退格鍵清除。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:135
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:141
 msgid "Global Shortcuts"
 msgstr "全域快速鍵"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:136
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:142
 msgid "These work even when the menu is closed."
 msgstr "即使選單關閉，這些功能仍然有效。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:141
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:147
 msgid "Toggle Main Menu"
 msgstr "切換主選單"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:142
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:148
 msgid "Open Recently Used Tab"
 msgstr "開啟最近使用分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:143
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:149
 msgid "Open Emoji Tab"
 msgstr "開啟表情符號分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:144
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:150
 msgid "Open GIF Tab"
 msgstr "開啟 GIF 分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:145
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:151
 msgid "Open Kaomoji Tab"
 msgstr "開啟顏文字分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:146
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:152
 msgid "Open Symbols Tab"
 msgstr "開啟符號分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:147
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:153
 msgid "Open Clipboard Tab"
 msgstr "開啟剪貼簿分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:157
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:163
 msgid "Main Tab Navigation"
 msgstr "主分頁導覽"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:158
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:164
 msgid "Switch between the main tabs within the menu."
 msgstr "在選單內的主分頁之間切換。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:163
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:169
 msgid "Next Tab"
 msgstr "下一個分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:164
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:170
 msgid "Previous Tab"
 msgstr "上一個分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:174
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:180
 msgid "Category Navigation"
 msgstr "分類導航"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:175
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:181
 msgid "Switch between the categories within the tabs."
 msgstr "在分頁內的類別之間切換。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:180
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:186
 msgid "Next Category"
 msgstr "下一個類別"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:181
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:187
 msgid "Previous Category"
 msgstr "上一類別"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:191
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:197
 msgid "Clipboard Item Actions"
 msgstr "剪貼簿項目操作"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:192
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:198
 msgid "Shortcuts for items in the grid/list view."
 msgstr "網格/清單檢視中項目的捷徑。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:197
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:203
 msgid "Select Item"
 msgstr "選擇項目"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:198
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:204
 msgid "Pin Item"
 msgstr "固定項目"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:199
+#: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:205
 msgid "Delete Item"
 msgstr "刪除項目"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:36
 msgid "Multi-Selection Settings"
 msgstr "多選設定"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:37
 msgid "Configure how multiple items are selected before copying or pasting."
 msgstr "配置在複製或貼上之前如何選擇多個項目。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:41
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
 msgid "Manual"
 msgstr "手動的"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:41
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
 msgid "Multi-selection is activated manually."
 msgstr "多重選擇是手動啟動的。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:43
 msgid "Automatic"
 msgstr "自動的"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:43
 msgid "Multi-selection is activated automatically."
 msgstr "多重選擇會自動啟動。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:60
 msgid "Activation Mode"
 msgstr "啟動模式"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:67
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:68
 msgid "Each selected item is copied or pasted immediately."
 msgstr "每個選定的項目都會立即複製或貼上。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:72
+#: gnome-extensions/extension/shared/preferences/preferenceGroupMultiSelection.js:73
 msgid "Unknown activation mode."
 msgstr "未知的激活模式。"
 
@@ -1873,170 +1873,170 @@ msgstr "最近最多的顏文字"
 msgid "Maximum Recent Symbols"
 msgstr "最大最近符號"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:21
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:22
 msgid "Settings Management"
 msgstr "設定管理"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:22
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:23
 msgid "Manage your extension preferences."
 msgstr "管理您的擴充功能偏好設定。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:28
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:75
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:29
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:76
 msgid "Export Settings"
 msgstr "匯出設定"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:29
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:30
 msgid "Export your preferences to a JSON file."
 msgstr "將您的偏好設定匯出為 JSON 檔案。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:32
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:33
 msgid "Export"
 msgstr "匯出"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:41
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:142
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:143
 msgid "Import Settings"
 msgstr "匯入設定"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:43
 msgid "Import your preferences from a JSON file."
 msgstr "從 JSON 檔案匯入您的偏好設定。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:45
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:46
 msgid "Import"
 msgstr "匯入"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:54
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:55
 msgid "Reset Settings"
 msgstr "重設設定"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:55
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:56
 msgid "Restore all extension settings back to their default values."
 msgstr "將所有擴充功能設定恢復為預設值。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:82
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:148
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:83
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:149
 msgid "JSON Files"
 msgstr "JSON 文件"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:120
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:121
 msgid "Settings successfully exported."
 msgstr "設定已成功匯出。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:123
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:124
 msgid "Failed to export settings."
 msgstr "匯出設定失敗。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:172
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:173
 msgid "Settings successfully imported."
 msgstr "設定已成功匯入。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:175
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:176
 msgid "Failed to import settings. Invalid file."
 msgstr "匯入設定失敗。無效的檔案。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:194
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:195
 msgid "Reset All Settings?"
 msgstr "重設所有設定？"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:195
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:196
 msgid "Are you sure you want to restore all extension settings to their defaults? This action cannot be undone."
 msgstr "您確定要將所有擴充功能設定恢復為預設值嗎？此操作無法復原。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:211
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:213
 msgid "Settings successfully reset to defaults."
 msgstr "設定已成功重設為預設值。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:214
+#: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:216
 msgid "Failed to reset settings."
 msgstr "無法重設設定。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:16
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:19
 msgid "Tab Management"
 msgstr "標籤管理"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:17
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:20
 msgid "Customize the visibility, order, and default tab."
 msgstr "自訂可見性、順序和預設標籤。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:30
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:27
 msgid "Recently Used Tab"
 msgstr "最近使用分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:31
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:28
 msgid "Required when Always Show Main Tabs is off."
 msgstr "當「一律顯示主分頁」關閉時需要。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:33
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:30
 msgid "Emoji Tab"
 msgstr "表情符號分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:34
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:31
 msgid "GIF Tab"
 msgstr "GIF 分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:35
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:32
 msgid "Kaomoji Tab"
 msgstr "顏文字分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:36
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:33
 msgid "Symbols Tab"
 msgstr "符號分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:37
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:34
 msgid "Clipboard Tab"
 msgstr "剪貼簿分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:42
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:39
 msgid "Visible Tabs"
 msgstr "可見分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:43
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:40
 msgid "Show or hide individual tabs from the main bar."
 msgstr "顯示或隱藏主列中的個別分頁。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:61
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:58
 msgid "Tab Bar Behavior"
 msgstr "分頁列行為"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:62
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:59
 msgid "Configure when the top tab bar is visible."
 msgstr "設定頂部分頁列何時可見。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:68
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:65
 msgid "Always Show Main Tabs"
 msgstr "一律顯示主分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:69
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:66
 msgid "Keep the main tab buttons visible in every tab."
 msgstr "在每個分頁中保持主分頁按鈕可見。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:76
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:73
 msgid "Hide Last Main Tab"
 msgstr "隱藏最後一個主分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:77
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:74
 msgid "Automatically hide the last main tab visible."
 msgstr "自動隱藏最後一個可見的主分頁。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:84
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:81
 msgid "Default Tab"
 msgstr "預設分頁"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:85
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:82
 msgid "The tab that opens when you first open the menu."
 msgstr "首次開啟選單時開啟的分頁。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:171
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:168
 msgid "Tab Order"
 msgstr "分頁順序"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:172
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:169
 msgid "Use the buttons to reorder tabs in the main bar."
 msgstr "使用按鈕重新排列主列中的分頁順序。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:231
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
 msgid "Restore the original tab order."
 msgstr "恢復原始分頁順序。"
 
