@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-24 03:05+0000\n"
+"POT-Creation-Date: 2026-12-25 15:28+0000\n"
 "PO-Revision-Date: 2026-06-26 15:50+0800\n"
 "Last-Translator: adinlead <adinlead@sina.cn>\n"
 "Language-Team: none\n"
@@ -48,7 +48,7 @@ msgstr "打开链接"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:129
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:340
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:115
 msgid "Paste Link"
 msgstr "粘贴链接"
 
@@ -278,7 +278,7 @@ msgstr "使用按钮对卡片上的操作按钮重新排序。"
 
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:256
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:644
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:229
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:233
 msgid "Reset Order"
 msgstr "重置顺序"
 
@@ -291,7 +291,7 @@ msgstr "恢复原始操作按钮顺序。"
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:651
 #: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:59
 #: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:202
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:236
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:240
 msgid "Reset"
 msgstr "重置"
 
@@ -893,93 +893,93 @@ msgstr "GIF 设置"
 msgid "To search for GIFs, you must select a provider and provide your own API key."
 msgstr "搜索动图必须选择提供商并提供自己的 API 密钥。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:38
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:31
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:40
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:42
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:43
 msgid "Disabled"
 msgstr "已禁用"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:36
 msgid "GIF Provider"
 msgstr "GIF 提供商"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:46
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:37
 msgid "Select the service to use for fetching GIFs."
 msgstr "选择用于获取动图的服务。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:70
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
 msgid "API Key"
 msgstr "API 密钥"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:96
 msgid "API Key (Optional)"
 msgstr "API 密钥（可选）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:86
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:97
 msgid "Leave blank to use the built-in default key."
 msgstr "留空则使用内置默认密钥。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:99
 msgid "API Key (Required)"
 msgstr "API 密钥（必填）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:89
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:100
 msgid "You must provide an API key to use this provider."
 msgstr "使用此提供商必须提供 API 密钥。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:112
 msgid "Paste Behavior"
 msgstr "粘贴行为"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:124
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:113
 msgid "Choose how GIFs are pasted."
 msgstr "选择动图的粘贴方式。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:127
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:116
 msgid "Paste Image"
 msgstr "粘贴图片"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
 msgid "Limit GIF Preview Cache Size"
 msgstr "限制动图预览缓存大小"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:135
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:124
 msgid "Turn off for an unlimited cache size."
 msgstr "关闭则不限制缓存大小。"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:136
 msgid "Cache Size Limit (MB)"
 msgstr "缓存大小限制（MB）"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:148
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:137
 #, javascript-format
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr "范围：%d-%d MB。默认值：%d MB。"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:125
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:127
 msgid "No categories available."
 msgstr "无可用分类。"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:211
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:223
 msgid "No trending GIFs found."
 msgstr "未找到热门动图。"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:259
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:271
 msgid "Search"
 msgstr "搜索"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:277
 #, javascript-format
 msgid "Search %s..."
 msgstr "搜索 %s..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:277
 #: gnome-extensions/extension/shared/utilities/utilitySearch.js:57
 msgid "Search..."
 msgstr "搜索..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:353
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:365
 msgid "No recent GIFs."
 msgstr "无最近动图。"
 
@@ -998,7 +998,7 @@ msgstr ""
 
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:188
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:197
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:861
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:860
 msgid "Recents"
 msgstr "最近"
 
@@ -1017,7 +1017,7 @@ msgid "Kaomoji"
 msgstr "颜文字"
 
 #: gnome-extensions/extension/features/RecentlyUsed/constants/recentlyUsedConstants.js:40
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1081
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1084
 msgid "No recent items yet."
 msgstr "暂无最近项目。"
 
@@ -1392,16 +1392,16 @@ msgstr "自定义视图窗口限制禁用时的列表和网格全局行数上限
 msgid "Symbols"
 msgstr "符号"
 
-#: gnome-extensions/extension/prefs.js:74
+#: gnome-extensions/extension/prefs.js:80
 #: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
 msgid "General"
 msgstr "常规"
 
-#: gnome-extensions/extension/prefs.js:86
+#: gnome-extensions/extension/prefs.js:92
 msgid "Features"
 msgstr "功能"
 
-#: gnome-extensions/extension/prefs.js:101
+#: gnome-extensions/extension/prefs.js:107
 msgid "Advanced"
 msgstr "高级"
 
@@ -1996,47 +1996,47 @@ msgstr "可见标签页"
 msgid "Show or hide individual tabs from the main bar."
 msgstr "在主栏中显示或隐藏各个标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:58
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:83
 msgid "Tab Bar Behavior"
 msgstr "标签栏行为"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:84
 msgid "Configure when the top tab bar is visible."
 msgstr "配置顶部标签栏的显示时机。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:65
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:90
 msgid "Always Show Main Tabs"
 msgstr "始终显示主标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:66
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:91
 msgid "Keep the main tab buttons visible in every tab."
 msgstr "在每个标签页中保持主标签按钮可见。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:73
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:98
 msgid "Hide Last Main Tab"
 msgstr "隐藏最后一个主标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:74
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:99
 msgid "Automatically hide the last main tab visible."
 msgstr "自动隐藏最后一个可见的主标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:81
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:109
 msgid "Default Tab"
 msgstr "默认标签页"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:82
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:110
 msgid "The tab that opens when you first open the menu."
 msgstr "首次打开菜单时显示的标签页。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:168
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:172
 msgid "Tab Order"
 msgstr "标签页顺序"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:169
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:173
 msgid "Use the buttons to reorder tabs in the main bar."
 msgstr "使用按钮重新排列主栏中的标签页顺序。"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:234
 msgid "Restore the original tab order."
 msgstr "恢复原始标签页顺序。"
 
@@ -2044,15 +2044,15 @@ msgstr "恢复原始标签页顺序。"
 msgid "Component configuration is invalid. Check logs."
 msgstr "组件配置无效。请检查日志。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:786
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:785
 msgid "Error loading data. Check logs."
 msgstr "数据加载错误。请检查日志。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1079
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1082
 msgid "No items available."
 msgstr "无可用项目。"
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1080
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1083
 msgid "No items match your search."
 msgstr "没有项目匹配您的搜索。"
 

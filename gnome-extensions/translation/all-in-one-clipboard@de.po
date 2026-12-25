@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: all-in-one-clipboard\n"
 "Report-Msgid-Bugs-To: https://github.com/NiffirgkcaJ/all-in-one-clipboard/issues\n"
-"POT-Creation-Date: 2026-12-24 03:05+0000\n"
+"POT-Creation-Date: 2026-12-25 15:28+0000\n"
 "PO-Revision-Date: 2026-01-18 13:06+0100\n"
 "Last-Translator: Lenny Angst <lenny@familie-angst.ch>\n"
 "Language-Team: <translation-team-de@lists.sourceforge.net>\n"
@@ -48,7 +48,7 @@ msgstr "Link öffnen"
 
 #: gnome-extensions/extension/features/Clipboard/definitions/clipboardDefinitionLink.js:129
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:340
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:126
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:115
 msgid "Paste Link"
 msgstr "Link einfügen"
 
@@ -284,7 +284,7 @@ msgstr "Verwenden Sie Schaltflächen, um Aktionsschaltflächen auf Karten neu an
 
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:256
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:644
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:229
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:233
 msgid "Reset Order"
 msgstr "Reihenfolge zurücksetzen"
 
@@ -297,7 +297,7 @@ msgstr "Stellen Sie die ursprüngliche Reihenfolge der Aktionsschaltflächen wie
 #: gnome-extensions/extension/features/Clipboard/preferences/clipboardContentPrefs.js:651
 #: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:59
 #: gnome-extensions/extension/shared/preferences/preferenceGroupSettingsManagement.js:202
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:236
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:240
 msgid "Reset"
 msgstr "Zurücksetzen"
 
@@ -899,93 +899,93 @@ msgstr "GIF-Einstellungen"
 msgid "To search for GIFs, you must select a provider and provide your own API key."
 msgstr "Um nach GIFs zu suchen, müssen Sie einen Anbieter wählen und Ihren eigenen API-Schlüssel angeben."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:38
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:31
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:40
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:42
 #: gnome-extensions/extension/shared/preferences/preferenceGroupKeyboardShortcuts.js:43
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:45
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:36
 msgid "GIF Provider"
 msgstr "GIF-Anbieter"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:46
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:37
 msgid "Select the service to use for fetching GIFs."
 msgstr "Wählen Sie den Dienst zum Laden von GIFs aus."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:70
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
 msgid "API Key"
 msgstr "API-Schlüssel"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:85
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:96
 msgid "API Key (Optional)"
 msgstr " API-Schlüssel (Optional)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:86
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:97
 msgid "Leave blank to use the built-in default key."
 msgstr "Leer lassen, um den eingebauten Standardschküssel zu nutzen."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:88
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:99
 msgid "API Key (Required)"
 msgstr "API-Schlüssel (Erforderlich)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:89
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:100
 msgid "You must provide an API key to use this provider."
 msgstr "Sie müssen einen API-Schlüssel angeben, um diesen Anbieter zu nutzen."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:112
 msgid "Paste Behavior"
 msgstr "Verhalten beim Einfügen"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:124
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:113
 msgid "Choose how GIFs are pasted."
 msgstr "Wählen, wie GIFs eingefügt werden."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:127
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:116
 msgid "Paste Image"
 msgstr "Bild einfügen"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:134
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:123
 msgid "Limit GIF Preview Cache Size"
 msgstr "Zwischenspeicher-Größe für GIF-Vorschau limitieren"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:135
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:124
 msgid "Turn off for an unlimited cache size."
 msgstr "Ausschalten für eine unlimitierte Zwischenspeicher-Größe."
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:147
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:136
 msgid "Cache Size Limit (MB)"
 msgstr "Limit für Zwischenspeicher-Größe (MB)"
 
-#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:148
+#: gnome-extensions/extension/features/GIF/preferences/gifPreferenceGroup.js:137
 #, javascript-format
 msgid "Range: %d-%d MB. Default: %d MB."
 msgstr "Bereich: %d–%d MB. Standard: %d MB"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:125
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:127
 msgid "No categories available."
 msgstr "Keine Kategorien verfügbar."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:211
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:223
 msgid "No trending GIFs found."
 msgstr "Keine beliebten GIFs gefunden."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:259
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:271
 msgid "Search"
 msgstr "Suche"
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:277
 #, javascript-format
 msgid "Search %s..."
 msgstr "Suche %s..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:265
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:277
 #: gnome-extensions/extension/shared/utilities/utilitySearch.js:57
 msgid "Search..."
 msgstr "Suche..."
 
-#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:353
+#: gnome-extensions/extension/features/GIF/services/gifRuntimeService.js:365
 msgid "No recent GIFs."
 msgstr "Keine letzten GIFs."
 
@@ -1004,7 +1004,7 @@ msgstr ""
 
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:188
 #: gnome-extensions/extension/features/GIF/view/gifHeaderView.js:197
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:861
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:860
 msgid "Recents"
 msgstr "Letzte"
 
@@ -1023,7 +1023,7 @@ msgid "Kaomoji"
 msgstr "Kaomoji"
 
 #: gnome-extensions/extension/features/RecentlyUsed/constants/recentlyUsedConstants.js:40
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1081
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1084
 msgid "No recent items yet."
 msgstr "Bisher keine letzten Elemente."
 
@@ -1398,16 +1398,16 @@ msgstr "Globales Zeilenlimit für Liste und Raster wenn benutzerdefinierte Fenst
 msgid "Symbols"
 msgstr "Symbole"
 
-#: gnome-extensions/extension/prefs.js:74
+#: gnome-extensions/extension/prefs.js:80
 #: gnome-extensions/extension/shared/preferences/preferenceGroupGeneral.js:20
 msgid "General"
 msgstr "Allgemein"
 
-#: gnome-extensions/extension/prefs.js:86
+#: gnome-extensions/extension/prefs.js:92
 msgid "Features"
 msgstr "Funktionen"
 
-#: gnome-extensions/extension/prefs.js:101
+#: gnome-extensions/extension/prefs.js:107
 msgid "Advanced"
 msgstr "Erweitert"
 
@@ -2002,47 +2002,47 @@ msgstr "Sichtbare Reiter"
 msgid "Show or hide individual tabs from the main bar."
 msgstr "Einzelne Reiter in der Hauptleiste ein- oder ausblenden."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:58
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:83
 msgid "Tab Bar Behavior"
 msgstr "Verhalten der Reiterleiste"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:59
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:84
 msgid "Configure when the top tab bar is visible."
 msgstr "Einstellen, wann die oberste Leiste sichtbar ist."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:65
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:90
 msgid "Always Show Main Tabs"
 msgstr "Hauptreiter immer anzeigen"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:66
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:91
 msgid "Keep the main tab buttons visible in every tab."
 msgstr "Hauptreiterknöpfe in jedem Reiter sichtbar lassen."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:73
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:98
 msgid "Hide Last Main Tab"
 msgstr "Letzter Hauptreiter verstecken"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:74
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:99
 msgid "Automatically hide the last main tab visible."
 msgstr "Den letzten sichtbaren Hauptreiter automatisch verstecken."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:81
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:109
 msgid "Default Tab"
 msgstr "Standardreiter"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:82
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:110
 msgid "The tab that opens when you first open the menu."
 msgstr "Der Reiter, der geöffnet wird, wenn Sie das Menü zum ersten Mal öffnen."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:168
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:172
 msgid "Tab Order"
 msgstr "Reiter-Reihenfolge"
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:169
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:173
 msgid "Use the buttons to reorder tabs in the main bar."
 msgstr "Die Knöpfe nutzen, um Reiter in der Hauptleiste neu zu ordnen."
 
-#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:230
+#: gnome-extensions/extension/shared/preferences/preferenceGroupTabManagement.js:234
 msgid "Restore the original tab order."
 msgstr "Ursprüngliche Reiter-Reihenfolge wiederherstellen."
 
@@ -2050,15 +2050,15 @@ msgstr "Ursprüngliche Reiter-Reihenfolge wiederherstellen."
 msgid "Component configuration is invalid. Check logs."
 msgstr "Komponentenkonfiguration ist ungültig. Logs prüfen."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:786
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:785
 msgid "Error loading data. Check logs."
 msgstr "Fehler beim Laden von Daten. Logs prüfen."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1079
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1082
 msgid "No items available."
 msgstr "Keine Elemente verfügbar."
 
-#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1080
+#: gnome-extensions/extension/shared/utilities/utilityCategorizedItemViewer.js:1083
 msgid "No items match your search."
 msgstr "Keine Elemente stimmen mit Ihrer Suche überein."
 
